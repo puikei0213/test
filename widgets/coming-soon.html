@@ -103,6 +103,7 @@
         }
         .btn-back-home span { margin-right: 8px; font-size: 1.2rem; }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
 
@@ -128,5 +129,12 @@
         </div>
     </div>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

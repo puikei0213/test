@@ -31,6 +31,7 @@
         .modal-content h2 { margin-top: 0; color: #8B5CF6; }
         .close-btn { width: 100%; background: #8B5CF6; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     <div class="top-nav">
@@ -136,5 +137,12 @@
             }
         }
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

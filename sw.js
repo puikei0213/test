@@ -1,0 +1,118 @@
+// 配記 service worker — 離線支援（PWA）
+// 策略：頁面/CSS/JS 用 network-first（有網睇最新版，無網用快取）；圖片用 cache-first。
+// 只處理同源 GET 請求；第三方請求（字體、廣告）一律放行唔經手。
+const CACHE = 'puikei-v1';
+const CORE = [
+  "./",
+  "./index.html",
+  "./about.html",
+  "./ai-hub.html",
+  "./articles/tips-01.html",
+  "./articles/tips-02.html",
+  "./articles/tips-03.html",
+  "./articles/tips-04.html",
+  "./articles/tips-05.html",
+  "./articles/tips-06.html",
+  "./articles/tips-07.html",
+  "./articles/tips-08.html",
+  "./articles/tips-09.html",
+  "./articles/tips-10.html",
+  "./articles/tips-11.html",
+  "./articles/tips-12.html",
+  "./articles/tips-13.html",
+  "./articles/tips-14.html",
+  "./articles/tips-15.html",
+  "./privacy.html",
+  "./widgets/HKtwmjapp.html",
+  "./widgets/HKtwmjrule.html",
+  "./widgets/abyssal-sensory-calmer.html",
+  "./widgets/breathe.html",
+  "./widgets/bubble-icebreaker.html",
+  "./widgets/color-tracker.html",
+  "./widgets/coming-soon.html",
+  "./widgets/dopamine-scroll-braker.html",
+  "./widgets/draw.html",
+  "./widgets/game_artifact.html",
+  "./widgets/game_memory.html",
+  "./widgets/group.html",
+  "./widgets/life-pulse.html",
+  "./widgets/luckydraw.html",
+  "./widgets/mindmap.html",
+  "./widgets/mood-palette.html",
+  "./widgets/neon-aim-matrix.html",
+  "./widgets/ppt_prompt.html",
+  "./widgets/reaction.html",
+  "./widgets/relax001.html",
+  "./widgets/scoreboard.html",
+  "./widgets/social-cue-tuner.html",
+  "./widgets/soundboard.html",
+  "./widgets/traffic.html",
+  "./widgets/whatsapp.html",
+  "./widgets/whiteboard.html",
+  "./widgets/worry-shredder.html",
+  "./widgets/youthcorner.html",
+  "./style.css",
+  "./components.js",
+  "./guard.js"
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.allSettled(CORE.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isImage = req.destination === 'image' || /\.(png|jpe?g|webp|gif|svg|ico)$/i.test(url.pathname);
+
+  if (isImage) {
+    // cache-first：圖入咗快取就唔使再上網
+    event.respondWith(
+      caches.match(req, { ignoreSearch: true }).then((hit) => {
+        if (hit) return hit;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // network-first：有網用最新版並順手更新快取；無網用快取頂上
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((hit) => {
+          if (hit) return hit;
+          if (req.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
+        })
+      )
+  );
+});

@@ -238,6 +238,7 @@
         .close-btn:active { background: rgba(255,255,255,0.2); }
 
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
 
@@ -402,5 +403,12 @@
             `;
         }
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

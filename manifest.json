@@ -1,0 +1,26 @@
+{
+  "name": "配記 | 數碼活動小工具與社福同工資源",
+  "short_name": "配記",
+  "description": "配記為香港社福同工整理即開即用的活動小工具、帶領貼士和數碼資源，方便在中心、小組或戶外活動使用。",
+  "lang": "zh-HK",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0066FF",
+  "icons": [
+    {
+      "src": "icon-app.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

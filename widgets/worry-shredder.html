@@ -200,6 +200,7 @@
         }
         .close-btn { background: white; color: black; border: none; padding: 12px; width: 100%; border-radius: 10px; margin-top: 20px; font-weight: bold; cursor:pointer;}
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
 
@@ -330,5 +331,12 @@
             statusMsg.style.opacity = "0";
         }
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

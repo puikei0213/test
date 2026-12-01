@@ -46,6 +46,7 @@
             color: var(--text-main);
         }
     </style>
+    <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -86,5 +87,12 @@
 
     <pui-kei-footer></pui-kei-footer>
 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

@@ -35,6 +35,7 @@
         .btn-outline:hover { background: #0066FF; color: white; }
         @media (max-width: 600px) { .article-wrapper { padding: 30px 20px; margin: 20px; } h1 { font-size: 1.8rem !important; } }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     
@@ -61,8 +62,8 @@
             <p>以前居家復康最驚家長不懂看姿勢而整親兒童。2026 年最新智慧護理晶片實現了 **「邊緣視覺 AI 骨架追蹤」**。AI 在本地裝置內以每秒 60 次的頻率精確辨識使用者的肢體角度。當系統偵測到仔仔因為疲倦而姿勢歪斜、或者發力點錯誤時，AI 代理會即時透過虛擬小寵物的聲音給予溫柔的語音提示：「小勇士，手要舉高啲先拿到金幣喔！」。這種情感適應型介面還能根據使用者的焦慮或心率變化，主動調整實時遊戲難度，確保訓練既具備成效又不會帶來過大挫敗感。</p>
 
             <div class="highlight-box">
-                <strong>📊 2026 年年中技術報告數據：</strong><br>
-                臨床實驗數據顯示，引入了邊緣 AI 輔助的 MR 居家訓練系統，特殊需要兒童的運動依從性 (Adherence) 大幅提升了 <span class="data-point">48%</span>，高達 92% 的家長表示不再需要為了訓練而與子女發生爭執。透過去識別化數據雲端化，治療師或社工可在後台遠程監控進度。
+                <strong>📊 業界觀察：</strong><br>
+                研究與試行經驗普遍指出，互動性強的 MR 訓練較傳統紙本教具更能維持 SEN 兒童的參與和依從性，不少家長亦反映訓練時的拉鋸減少；實際成效因兒童的需要和訓練設計而異，同工引入前宜先參考原始研究，並由小規模試行開始。透過去識別化數據雲端化，治療師或社工可在後台遠程監控進度。
             </div>
 
             <h2>3. 緩解人手荒：從被動救援到前瞻資源投放</h2>
@@ -82,5 +83,12 @@
 
     <pui-kei-footer></pui-kei-footer>
     
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

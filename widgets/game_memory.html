@@ -46,6 +46,7 @@
         .modal-content h2 { margin-top: 0; color: #F59E0B; }
         .close-btn { width: 100%; background: #F59E0B; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     <div class="top-nav">
@@ -212,5 +213,12 @@
         // 初始化遊戲
         initGame();
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

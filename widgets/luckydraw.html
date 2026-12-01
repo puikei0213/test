@@ -20,6 +20,7 @@
     
     <!-- 引入 SheetJS 處理 Excel 檔案 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     <!-- React 應用程式會掛載到這個 div 中 -->
@@ -358,5 +359,12 @@
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

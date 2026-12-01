@@ -32,6 +32,7 @@
         }
         .btn-load-more:hover { background-color: #E2E8F0; color: #334155; }
     </style>
+    <link rel="manifest" href="manifest.json">
 </head>
 <body>
 
@@ -82,8 +83,8 @@
                 </div>
                 <div class="usp-card">
                     <div class="usp-icon">📴</div>
-                    <h3>主畫面捷徑不等於離線 App</h3>
-                    <p>加入主畫面只方便再次開啟網站；配記目前未有完整離線快取，活動前請先確認場地網絡。</p>
+                    <h3>無網絡都用得</h3>
+                    <p>第一次開啟網站需要網絡，全部工具會自動快取到裝置；之後去到無 Wi-Fi 嘅場地，都照樣開到嚟用。</p>
                 </div>
                 <div class="usp-card">
                     <div class="usp-icon">⚡</div>
@@ -108,7 +109,7 @@
                     <p>2. 選擇 <strong>「加到主畫面」</strong> (Add to Home screen) <span class="icon">📲</span></p>
                     <p>3. 按 <strong>「新增」</strong>，完成！</p>
                 </div>
-                <p class="guide-note">💡 小貼士：加入主畫面會建立網站捷徑；顯示方式視乎裝置和瀏覽器，也不代表可以離線使用。</p>
+                <p class="guide-note">💡 小貼士：加入主畫面會建立網站捷徑，方便隨時開啟；第一次開啟需要網絡，其後工具會自動快取，離線都可以使用。</p>
             </div>
         </details>
 
@@ -266,7 +267,7 @@
                 <div class="card-icon-bg color-yellow">🔊</div>
                 <div class="card-content">
                     <h3>活動音效板</h3>
-                    <p>掌聲、歡呼、答錯音效一鍵播放，帶動全場氣氛。</p>
+                    <p>答中、答錯、升級、注意音效一鍵播放，帶動全場氣氛。</p>
                 </div>
                 <a href="/widgets/soundboard.html" class="btn">立即開啟</a>
             </article>
@@ -393,7 +394,7 @@
                  <article class="article-card">
                     <div class="article-tag">小貼士</div>
                     <h3>如何將配記加到手機主畫面？</h3>
-                    <p class="article-desc">主畫面捷徑方便下次開啟，但不會自動令網站支援離線；了解使用前要留意甚麼。</p>
+                    <p class="article-desc">主畫面捷徑方便下次開啟；網站支援離線使用，第一次開啟後會自動快取。</p>
                     <div class="article-meta">
                         <span>2026/01/05</span>
                         <a href="/articles/tips-05.html" class="read-more">閱讀全文 &rarr;</a>
@@ -756,5 +757,12 @@
             }
         }
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

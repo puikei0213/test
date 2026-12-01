@@ -45,6 +45,7 @@
         .modal-content h2 { margin-top: 0; color: #0066FF; }
         .close-btn { width: 100%; background: #0066FF; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     <div class="top-nav">
@@ -201,5 +202,12 @@
         canvas.addEventListener('mouseleave', () => { cursor.style.display = 'none'; });
         canvas.addEventListener('touchend', () => { cursor.style.display = 'none'; });
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

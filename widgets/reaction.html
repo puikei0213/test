@@ -36,6 +36,7 @@
         .close-btn { display: block; width: 100%; background: #0066FF; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; transition: 0.2s;}
         .close-btn:active { transform: scale(0.95); }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     
@@ -134,5 +135,12 @@
         document.body.addEventListener('touchstart', handleClick, {passive: false});
         document.body.addEventListener('mousedown', handleClick);
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

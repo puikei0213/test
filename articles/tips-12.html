@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <title>用 Claude-Computer-Use 2.0 打破社福「行政高牆」：前線同工跨老舊系統自動化實操指南 | 配記</title>
+    <title>用 Claude Computer Use 打破社福「行政高牆」：前線同工跨老舊系統自動化實操指南 | 配記</title>
     <meta name="robots" content="noindex, follow">
     
     <link rel="icon" type="image/png" href="/icon.png">
@@ -35,6 +35,7 @@
         .btn-outline:hover { background: #0066FF; color: white; }
         @media (max-width: 600px) { .article-wrapper { padding: 30px 20px; margin: 20px; } h1 { font-size: 1.8rem !important; } }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     
@@ -43,19 +44,19 @@
     <main class="article-wrapper">
         <header class="article-header">
             <span class="article-tag" style="background:#FDF2F8; color:#9D174D;">行政賦能</span>
-            <h1 style="font-size: 2.5rem; margin: 20px 0; color: #1E293B; font-weight: 700; line-height: 1.3;">用 Claude-Computer-Use 2.0 打破社福「行政高牆」：前線同工跨老舊系統自動化實操指南</h1>
+            <h1 style="font-size: 2.5rem; margin: 20px 0; color: #1E293B; font-weight: 700; line-height: 1.3;">用 Claude Computer Use 打破社福「行政高牆」：前線同工跨老舊系統自動化實操指南</h1>
             <div style="color:#94A3B8; font-size: 0.95rem;">📅 2026年5月21日 | ✍ Lentils / 配記總編輯</div>
         </header>
 
         <div class="article-content">
             <p><strong>【痛點故事開場】</strong> 逢星期四下午，入職安老院舍做助理幹事嘅 Tiffany 就會陷入極度痛苦嘅「滑鼠循環」。佢需要將社署資助系統、機構內部極之老舊嘅網頁版 EPR 系統，以及一個由上幾代同工留落嚟嘅 Excel 資源清單進行對接。由於呢三個系統無任何 API（應用程式介面）可以互相通訊，Tiffany 唯有一邊開住三個視窗，一邊瘋狂撳 `Ctrl+C`、`Ctrl+V`。一旦漏咗複製某個長者嘅特殊飲食標籤，後續嘅編餐就會出大錯。這種被笑稱為「高級打字員」嘅機械式冷勞動，正喺度日復一日咁消磨前線同工服務社會嘅熱情。</p>
 
-            <p>面對缺乏 API、系統老舊、改動成本高昂嘅社福資訊高牆，2026 年 5 月 Anthropic 推出嘅 **Claude 3.6 Computer-Use 2.0（電腦使用特徵 2.0）** 技術帶來了解放雙手嘅終極曙光。新一代技術突破了屏幕感知障礙，AI 依家唔單止能「睇明」畫面，仲可以模擬人類點擊滑鼠、開關視窗，跨越老舊系統幫前線處理繁瑣嘅重覆程序。今日，配記就同大家 Step-by-step 實測點樣認用呢項黑科技！</p>
+            <p>面對缺乏 API、系統老舊、改動成本高昂嘅社福資訊高牆，Anthropic 為 Claude 加入嘅 **Computer Use（電腦操控）** 功能，帶來了解放雙手嘅曙光。新一代技術突破了屏幕感知障礙，AI 依家唔單止能「睇明」畫面，仲可以模擬人類點擊滑鼠、開關視窗，跨越老舊系統幫前線處理繁瑣嘅重覆程序。今日，配記就同大家 Step-by-step 實測點樣認用呢項黑科技！</p>
 
             <img src="/images/tips-12-01.png" alt="Claude 跨系統資料對接概念圖" style="width:100%; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.05); margin:30px 0; border: 1px solid #E2E8F0;">
 
             <h2>什麼是「Computer-Use」？當 AI 懂得像你一樣用滑鼠</h2>
-            <p>傳統嘅 AI 自動化（例如 RPA 機器人流程自動化）需要精準設定網頁元素嘅路徑（XPath），只要網頁稍微改版或者彈出一個新廣告，系統就會直接崩潰。而 2026 年嘅 Computer-Use 2.0 採用咗 **「純視覺感知代理 (Visual-Based Agentic Workflow)」** 技術。佢可以像人類一樣看著螢幕、辨識按鈕位置、移到對應坐標、點擊，甚至可以識別系統報錯嘅彈窗，並自己想辦法修正路徑。</p>
+            <p>傳統嘅 AI 自動化（例如 RPA 機器人流程自動化）需要精準設定網頁元素嘅路徑（XPath），只要網頁稍微改版或者彈出一個新廣告，系統就會直接崩潰。而 Computer Use 採用咗 **「純視覺感知代理 (Visual-Based Agentic Workflow)」** 技術。佢可以像人類一樣看著螢幕、辨識按鈕位置、移到對應坐標、點擊，甚至可以識別系統報錯嘅彈窗，並自己想辦法修正路徑。</p>
 
             <h2>Step-by-step 手把手操作教學</h2>
 
@@ -77,8 +78,8 @@
             </div>
 
             <div class="highlight-box">
-                <strong>📊 效率提升數據：</strong><br>
-                配記在小型安老院舍實測結果顯示，引入 Claude-Computer-Use 2.0 處理跨系統對接後，每週個案行政審核時間從 <span class="data-point">4.5 小時</span> 暴跌至僅需 <span class="data-point">15 分鐘</span>（主要為人工覆核時間）。
+                <strong>📊 情景推算（非實測數據）：</strong><br>
+                以下時間節省純屬情景示範，並非配記的實測結果：假如引入 Computer Use 處理跨系統對接，將重覆的抄寫與對核自動化，每週花在個案行政審核的人手時間有望大幅減少，餘下主要為人工覆核。實際效果視乎系統、流程與資料質素而定，引入前宜先做小規模試行。
             </div>
 
             <h2>結論：配合己用，己得所用</h2>
@@ -86,12 +87,19 @@
         </div>
 
         <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #E2E8F0; text-align: center;">
-            <p style="margin-bottom: 20px; color: #64748B;">想為你的中心引入「Claude-Computer-Use 2.0 行政自動化」工作流？歡迎喺許願池留言！</p>
+            <p style="margin-bottom: 20px; color: #64748B;">想為你的中心引入「Claude Computer Use 行政自動化」工作流？歡迎喺許願池留言！</p>
             <a href="/index.html" class="btn-outline">🏠 回到首頁</a>
         </div>
     </main>
 
     <pui-kei-footer></pui-kei-footer>
     
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

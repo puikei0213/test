@@ -255,6 +255,7 @@
         .close-btn:active { transform: scale(0.98); }
 
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
 
@@ -410,5 +411,12 @@
         window.onload = startGame;
 
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

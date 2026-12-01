@@ -24,6 +24,7 @@
     /* 移除所有預設 focus 外框，令介面更乾淨 */
     [contenteditable]:focus { outline: none; }
   </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
   <!-- React 應用程式的掛載點 -->
@@ -432,5 +433,12 @@
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<App />);
   </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

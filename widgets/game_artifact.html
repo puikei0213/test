@@ -60,6 +60,7 @@
             display: flex !important; 
         }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body class="min-h-screen flex items-center justify-center p-4 pt-24">
 
@@ -465,5 +466,12 @@
         window.addEventListener('DOMContentLoaded', initGame);
 
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

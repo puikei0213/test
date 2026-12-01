@@ -108,6 +108,7 @@
             background: transparent;
         }
     </style>
+    <link rel="manifest" href="../manifest.json">
 </head>
 <body>
 
@@ -305,5 +306,12 @@
         }
         requestAnimationFrame(renderLoop);
     </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
