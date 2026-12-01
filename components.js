@@ -2,6 +2,9 @@
    配記 Pui-Kei - 全站共用組件庫 (Web Components)
    ========================================= */
 
+// 部署基底路徑：由本檔案自身位置推導，令站內連結喺 puikei.com（根目錄）同 GitHub Pages 預覽（/test/ 子路徑）都正確
+const PUIKEI_BASE = new URL('.', document.currentScript.src).pathname;
+
 // 1. 全站主導航列
 class PuiKeiNav extends HTMLElement {
     connectedCallback() {
@@ -13,15 +16,15 @@ class PuiKeiNav extends HTMLElement {
         this.innerHTML = `
             <nav class="top-navbar">
                 <div class="nav-container">
-                    <a href="/index.html" class="nav-logo">
-                        <img src="/logo.png" alt="配記 Logo">
+                    <a href="${PUIKEI_BASE}index.html" class="nav-logo">
+                        <img src="${PUIKEI_BASE}logo.png" alt="配記 Logo">
                     </a>
                     <div class="nav-links">
-                        <a href="/index.html#tools" class="menu-item">小工具</a>
-                        <a href="/ai-hub.html" class="menu-item ${isAiHub}">AI 雲端工具</a>
-                        <a href="/index.html#articles" class="menu-item ${isArticles}">文章專欄</a>
-                        <a href="/index.html#ai-prompts" class="menu-item">AI 筆記</a>
-                        <a href="/about.html" class="menu-item ${isAbout}">關於我們</a>
+                        <a href="${PUIKEI_BASE}index.html#tools" class="menu-item">小工具</a>
+                        <a href="${PUIKEI_BASE}ai-hub.html" class="menu-item ${isAiHub}">AI 雲端工具</a>
+                        <a href="${PUIKEI_BASE}index.html#articles" class="menu-item ${isArticles}">文章專欄</a>
+                        <a href="${PUIKEI_BASE}index.html#ai-prompts" class="menu-item">AI 筆記</a>
+                        <a href="${PUIKEI_BASE}about.html" class="menu-item ${isAbout}">關於我們</a>
                         <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="menu-item">許願池</a>
                     </div>
                 </div>
@@ -36,8 +39,8 @@ class PuiKeiFooter extends HTMLElement {
         this.innerHTML = `
             <footer class="site-footer" style="text-align:center; padding:40px; color:#94A3B8; font-size:0.9rem; border-top: 1px solid #E2E8F0;">
                 <nav aria-label="頁尾導覽" style="display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin-bottom:16px;">
-                    <a href="/about.html" style="color:#64748B;">關於配記</a>
-                    <a href="/privacy.html" style="color:#64748B;">私隱政策</a>
+                    <a href="${PUIKEI_BASE}about.html" style="color:#64748B;">關於配記</a>
+                    <a href="${PUIKEI_BASE}privacy.html" style="color:#64748B;">私隱政策</a>
                     <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" style="color:#64748B;">聯絡／許願</a>
                 </nav>
                 <p>© 2026 Puikei. All rights reserved.</p>
