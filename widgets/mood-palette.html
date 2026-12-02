@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>心情調色盤 | 配記</title>
+<title>小組心情簽到牆 | 配記</title>
+    <link rel="stylesheet" href="widget-shell.css">
+    <style>
+        /* 心情牆 */
+        #wall-panel { display: none; background: rgba(15,23,42,0.88); border-top: 1px solid rgba(255,255,255,0.15); padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); max-height: 34vh; overflow-y: auto; z-index: 20; }
+        #wall-panel.show { display: block; }
+        #wall-panel h3 { font-size: 1rem; margin-bottom: 10px; letter-spacing: 1px; }
+        #wall-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .wall-tile { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+        #wall-prompt { font-size: 0.95rem; opacity: 0.9; line-height: 1.6; }
+        #wall-clear { margin-top: 8px; background: none; border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 999px; padding: 5px 16px; cursor: pointer; font-family: inherit; }
+    </style>
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -169,7 +180,7 @@
 <body>
 
     <div class="top-nav-layer">
-        <a href="../index.html" class="nav-btn">← 首頁</a>
+        <a href="../tools.html" class="nav-btn">← 小工具</a>
         <button class="nav-btn" onclick="document.getElementById('modal').style.display='flex'">ℹ️ 說明書</button>
     </div>
 
@@ -188,14 +199,21 @@
                 <input type="range" id="positivity" min="0" max="100" value="50">
             </div>
             
-            <button class="nav-btn" style="margin-top: 30px; width: 100%; padding: 15px;" onclick="saveMood()">📸 生成心情紀錄</button>
+            <button class="nav-btn" style="margin-top: 30px; width: 100%; padding: 15px;" onclick="addToWall()">📌 加入心情牆（下一位組員請繼續）</button>
         </div>
+    </div>
+
+    <div id="wall-panel">
+        <h3>🧱 今日小組心情牆（<span id="wall-count">0</span> 位組員）</h3>
+        <div id="wall-grid"></div>
+        <p id="wall-prompt"></p>
+        <button id="wall-clear" onclick="clearWall()">清除心情牆</button>
     </div>
 
     <div class="modal-overlay" id="modal">
         <div class="modal-content">
-            <h2 style="color: #38bdf8; margin-bottom: 15px;">🎨 心情調色盤說明</h2>
-            <p>這是一個非言語的情緒表達工具，特別為以下場景設計：</p>
+            <h2 style="color: #38bdf8; margin-bottom: 15px;">🎨 小組心情簽到牆說明</h2>
+            <p><strong>開組玩法：</strong>組員逐個上前拖動滑桿，調出最貼近自己當下心情嘅顏色，㩒「加入心情牆」，逐格砌成全組嘅心情牆；最後用牆下面嘅討論問題帶分享。呢個非言語情緒表達工具，特別為以下場景設計：</p>
             <ul style="margin: 15px 0; padding-left: 20px; line-height: 1.6;">
                 <li><strong>輔導開場：</strong> 作為破冰，讓服務對象用色彩描述當下感受。</li>
                 <li><strong>兒童小組：</strong> 幫助難以言喻情緒的孩子直觀地「調出」心情。</li>
@@ -287,8 +305,34 @@
             requestAnimationFrame(animate);
         }
 
-        function saveMood() {
-            alert(`心情已記錄！\n當前狀態：${moodText.innerText}\n這是一個很棒的覺察開始。`);
+        const wallPrompts = [
+            '💬 傾吓偈：今日面牆邊隻顏色最多？我哋組今日整體係咩氣氛？',
+            '💬 傾吓偈：邊一格顏色最吸引你注意？你估嗰位組員今日發生咩事？',
+            '💬 傾吓偈：如果要為今日嘅小組揀一隻代表色，你會揀邊格？點解？',
+            '💬 傾吓偈：邊位組員嘅顏色同你最似？你哋今日有咩共通點？'
+        ];
+        let wallCount = 0;
+        function addToWall() {
+            const panel = document.getElementById('wall-panel');
+            const grid = document.getElementById('wall-grid');
+            const tile = document.createElement('div');
+            tile.className = 'wall-tile';
+            tile.style.background = document.body.style.backgroundColor;
+            tile.textContent = emojiDisplay.innerText;
+            tile.title = moodText.innerText;
+            grid.appendChild(tile);
+            wallCount++;
+            document.getElementById('wall-count').innerText = wallCount;
+            document.getElementById('wall-prompt').innerText = wallPrompts[Math.floor(Math.random() * wallPrompts.length)];
+            panel.classList.add('show');
+            if (navigator.vibrate) navigator.vibrate(20);
+        }
+        function clearWall() {
+            if (!confirm('確定要清除成幅心情牆嗎？')) return;
+            document.getElementById('wall-grid').innerHTML = '';
+            wallCount = 0;
+            document.getElementById('wall-count').innerText = '0';
+            document.getElementById('wall-panel').classList.remove('show');
         }
 
         window.addEventListener('resize', init);

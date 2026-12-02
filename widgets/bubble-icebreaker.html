@@ -3,7 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>破冰波波池 | 配記</title>
+<title>破冰波波池 2.0 | 配記</title>
+    <link rel="stylesheet" href="widget-shell.css">
+    <style>
+        /* 2.0 控制列 + 計分 HUD */
+        .control-bar { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 90; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: max-content; max-width: 94vw; }
+        .control-bar select, .control-bar button { pointer-events: auto; background: rgba(255,255,255,0.75); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.9); color: #1e293b; border-radius: 999px; padding: 9px 16px; font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .control-bar button.on { background: #1B75BC; color: #fff; border-color: #1B75BC; }
+        #scoreHud { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 90; display: none; gap: 10px; }
+        #scoreHud.show { display: flex; }
+        .score-chip { border-radius: 999px; padding: 8px 20px; font-weight: 800; color: #fff; font-size: 1.05rem; box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+        .score-chip.red { background: #EF4444; } .score-chip.blue { background: #2563EB; }
+        .award-row { display: none; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; justify-content: center; }
+        .award-row.show { display: flex; }
+        .award-btn { border: none; border-radius: 999px; padding: 10px 22px; font-weight: 800; font-size: 1rem; color: #fff; cursor: pointer; font-family: inherit; }
+        #customModal textarea { width: 100%; min-height: 130px; border: 1px solid #CBD5E1; border-radius: 12px; padding: 10px; font-family: inherit; font-size: 0.95rem; }
+    </style>
     <style>
         :root {
             /* 歡樂明亮主題配色 */
@@ -260,17 +275,49 @@
 <body>
 
     <div class="top-nav-layer">
-        <a href="../index.html" class="nav-btn">← 首頁</a>
+        <a href="../tools.html" class="nav-btn">← 小工具</a>
         <button class="nav-btn" onclick="toggleModal(true)">ℹ️ 說明書</button>
     </div>
 
+    <div id="scoreHud">
+        <span class="score-chip red">🔴 紅隊 <span id="scoreRed">0</span></span>
+        <span class="score-chip blue">🔵 藍隊 <span id="scoreBlue">0</span></span>
+    </div>
+
     <div id="pool-container"></div>
+
+    <div class="control-bar">
+        <select id="packSelect" title="題庫分類">
+            <option value="mixed">🎲 混合題庫</option>
+            <option value="kids">🧒 兒童</option>
+            <option value="youth">🧑‍🎓 青年</option>
+            <option value="family">👨‍👩‍👧 親子家庭</option>
+            <option value="volunteer">🤝 義工</option>
+        </select>
+        <button id="modeBtn" onclick="toggleScoreMode()">🏆 分隊計分：關</button>
+        <button onclick="toggleCustom(true)">✏️ 自訂題目</button>
+    </div>
+
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-content">
+            <h2>✏️ 自訂題目</h2>
+            <p>一行一條，儲存後會加入而家用緊嘅題庫一齊隨機出。只存喺呢部裝置，唔會上傳。</p>
+            <textarea id="customText" placeholder="例如：講一個你最近學識嘅新技能"></textarea>
+            <button class="close-btn" onclick="saveCustom()">儲存題目</button>
+            <button class="close-btn" style="background:#64748B;" onclick="toggleCustom(false)">取消</button>
+        </div>
+    </div>
 
     <div id="question-board">
         <div class="question-card">
             <div class="emoji-header" id="q-emoji">🤔</div>
             <div class="question-text" id="q-text">準備好破冰了嗎？</div>
-            <button class="btn-continue" onclick="resumeGame()">✨ 繼續戳氣泡</button>
+            <div class="award-row" id="awardRow">
+                <button class="award-btn" style="background:#EF4444;" onclick="award('red')">🔴 紅隊 +1</button>
+                <button class="award-btn" style="background:#2563EB;" onclick="award('blue')">🔵 藍隊 +1</button>
+                <button class="award-btn" style="background:#64748B;" onclick="resumeGame()">跳過</button>
+            </div>
+            <button class="btn-continue" id="continueBtn" onclick="resumeGame()">✨ 繼續戳氣泡</button>
         </div>
     </div>
 
@@ -285,6 +332,7 @@
             </ul>
             <hr style="margin: 15px 0; border: 0; border-top: 2px dashed #e2e8f0;">
             <p><strong>💡 玩法：</strong> 點擊螢幕上飄浮的任何一顆彩色氣泡，戳破後會隨機彈出一個破冰問題或小任務！</p>
+            <p><strong>🆕 2.0 新功能：</strong>下面控制列可以揀題庫（兒童／青年／親子／義工）、加入自訂題目，同埋開「分隊計分」模式——答完題即場畀分，兩隊鬥高分。</p>
             <button class="close-btn" onclick="toggleModal(false)">開始玩樂！</button>
         </div>
     </div>
@@ -312,6 +360,77 @@
             { text: "分享你最喜歡的一首歌或電影", emoji: "🎬" },
             { text: "用三個詞語形容一下現在的心情", emoji: "💬" }
         ];
+
+        // 2.0 分類題庫
+        const packs = {
+            kids: [
+                { text: "如果你可以養一隻神奇寵物，你想養咩？", emoji: "🐶" },
+                { text: "做一個你最鍾意嘅卡通人物動作！", emoji: "🦸" },
+                { text: "你最鍾意食嘅雪糕係咩味？", emoji: "🍦" },
+                { text: "如果你有一對翼，你會飛去邊度？", emoji: "🪽" },
+                { text: "講一個你覺得最好笑嘅笑話", emoji: "😂" },
+                { text: "你長大想做咩工作？點解？", emoji: "🚀" }
+            ],
+            youth: [
+                { text: "最近令你最上癮嘅一首歌係咩？", emoji: "🎧" },
+                { text: "如果你中咗一千蚊，你會點使？", emoji: "💸" },
+                { text: "分享一個你手機入面最常用嘅 App，點解？", emoji: "📱" },
+                { text: "用一個 emoji 形容你今日嘅狀態", emoji: "🫠" },
+                { text: "如果你可以同任何人食一餐飯，你會揀邊個？", emoji: "🍽️" },
+                { text: "講一件你最近先學識嘅事", emoji: "💡" }
+            ],
+            family: [
+                { text: "小朋友講一次屋企人做過最令你開心嘅事", emoji: "💖" },
+                { text: "家長分享小朋友細個一件趣事", emoji: "📸" },
+                { text: "一齊做一個全家福招牌動作！", emoji: "👨‍👩‍👧" },
+                { text: "講一個你哋屋企獨有嘅習慣或規矩", emoji: "🏠" },
+                { text: "互相講一句欣賞對方嘅說話", emoji: "🌟" },
+                { text: "如果你哋屋企係一隊組合，隊名會叫咩？", emoji: "🎤" }
+            ],
+            volunteer: [
+                { text: "講一次你做義工最難忘嘅經歷", emoji: "🧡" },
+                { text: "你覺得自己最大嘅強項係咩？點樣幫到團隊？", emoji: "💪" },
+                { text: "用三個詞形容你心目中嘅好義工", emoji: "🏷️" },
+                { text: "講一個你想喺服務入面學到嘅技能", emoji: "🎯" },
+                { text: "同隔籬位握手，講一句鼓勵佢嘅話", emoji: "🤝" },
+                { text: "如果你要設計一個服務活動，你會做咩主題？", emoji: "🗺️" }
+            ]
+        };
+        let customQuestions = [];
+        try { customQuestions = JSON.parse(localStorage.getItem('puikei_bubble_custom') || '[]'); } catch (e) { customQuestions = []; }
+        let scoreMode = false;
+        let teamScores = { red: 0, blue: 0 };
+
+        function activeQuestions() {
+            const sel = document.getElementById('packSelect').value;
+            let pool = sel === 'mixed' ? questions.slice() : (packs[sel] || []).slice();
+            return pool.concat(customQuestions);
+        }
+        function toggleScoreMode() {
+            scoreMode = !scoreMode;
+            document.getElementById('modeBtn').textContent = scoreMode ? '🏆 分隊計分：開' : '🏆 分隊計分：關';
+            document.getElementById('modeBtn').classList.toggle('on', scoreMode);
+            document.getElementById('scoreHud').classList.toggle('show', scoreMode);
+        }
+        function award(team) {
+            teamScores[team]++;
+            document.getElementById(team === 'red' ? 'scoreRed' : 'scoreBlue').innerText = teamScores[team];
+            if (navigator.vibrate) navigator.vibrate(30);
+            resumeGame();
+        }
+        function toggleCustom(show) {
+            const m = document.getElementById('customModal');
+            if (show) {
+                document.getElementById('customText').value = customQuestions.map(q => q.text).join('\n');
+                m.classList.add('show');
+            } else m.classList.remove('show');
+        }
+        function saveCustom() {
+            const lines = document.getElementById('customText').value.split('\n').map(s => s.trim()).filter(Boolean);
+            customQuestions = lines.map(t => ({ text: t, emoji: '✏️' }));
+            try { localStorage.setItem('puikei_bubble_custom', JSON.stringify(customQuestions)); } catch (e) {}
+            toggleCustom(false);
+        }
 
         const colors = [
             'linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%)', // 粉紅
@@ -377,8 +496,9 @@
             void bubble.offsetWidth; // 觸發重繪
             bubble.classList.add('pop-anim');
             
-            // 隨機抽取問題
-            const randomQ = questions[Math.floor(Math.random() * questions.length)];
+            // 隨機抽取問題（按揀選題庫＋自訂題目）
+            const pool = activeQuestions();
+            const randomQ = pool[Math.floor(Math.random() * pool.length)];
             qText.innerText = randomQ.text;
             qEmoji.innerText = randomQ.emoji;
 
@@ -390,10 +510,13 @@
         }
 
         function showQuestion() {
+            document.getElementById('awardRow').classList.toggle('show', scoreMode);
+            document.getElementById('continueBtn').style.display = scoreMode ? 'none' : '';
             questionBoard.classList.add('show');
         }
 
         function resumeGame() {
+            document.getElementById('awardRow').classList.remove('show');
             questionBoard.classList.remove('show');
             // 清理場上太舊的氣泡
             container.innerHTML = '';

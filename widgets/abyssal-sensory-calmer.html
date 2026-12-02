@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>寂靜深海解壓儀 | 配記</title>
+    <title>深海尋寶・舒緩 | 配記</title>
 <script src="../components.js" defer></script>
     
     <style>
@@ -107,6 +107,24 @@
             border-color: rgba(255,255,255,0.15);
             background: transparent;
         }
+
+        /* 🎯 尋寶模式 HUD */
+        #gameHud {
+            position: absolute;
+            top: 84px; left: 50%; transform: translateX(-50%);
+            z-index: 60; display: none;
+            flex-direction: column; align-items: center; gap: 6px;
+            pointer-events: none; text-align: center; width: max-content; max-width: 92vw;
+        }
+        #gameHud.show { display: flex; }
+        #gameHud .hud-line {
+            background: rgba(12, 33, 70, 0.8); color: #E0F2FE;
+            border: 1px solid rgba(56,189,248,0.35);
+            border-radius: 999px; padding: 8px 20px;
+            font-weight: 700; font-size: 0.95rem;
+        }
+        #gameHud .hud-score { font-size: 1.5rem; font-weight: 900; color: #FDE68A; }
+        .mode-btn.active { background: var(--primary); color: #082f49; border-color: var(--primary); }
     </style>
     <link rel="manifest" href="../manifest.json">
 </head>
@@ -116,8 +134,15 @@
 
     <div id="app-container">
         <canvas id="abyssCanvas"></canvas>
-        
+
+        <div id="gameHud">
+            <div class="hud-line">🎯 搵 <span style="color:#FDE68A;">金色水母</span> 㩒中 +10｜㩒錯其他水母 −2</div>
+            <div class="hud-line"><span class="hud-score" id="gameScore">0</span> 分　⏱ <span id="gameTime">60</span> 秒</div>
+            <div class="hud-line" id="gameMsg" style="display:none;"></div>
+        </div>
+
         <div class="calm-console">
+            <button class="audio-toggle-btn mode-btn" id="mode-btn" onclick="toggleGameMode()">🎯 尋寶模式</button>
             <span class="row-label">水母浮力</span>
             <input type="range" id="buoyancy-slider" min="5" max="30" value="12">
             <button class="audio-toggle-btn muted" id="audio-btn" onclick="toggleAudio()">🔇 海浪聲</button>
@@ -125,10 +150,10 @@
     </div>
 
     <widget-modal>
-        <p><strong>社福應用場景：</strong></p>
+        <p><strong>兩個模式：</strong></p>
         <ul>
-            <li style="margin-bottom: 8px;"><strong>感官過載舒緩：</strong> 專為 ADHD/ASD 學童設計。畫面無競爭、無數字，手指隨意滑動即可孕育低速浮動的發光水母，轉移焦慮注意力。</li>
-            <li style="margin-bottom: 8px;"><strong>聽覺遮蔽效應：</strong> 內建 Web Audio 生成的深海粉紅噪聲（Pink Noise），能溫和覆蓋外界尖銳雜音，協助神經冷卻（需手動點擊開啟聲音）。</li>
+            <li style="margin-bottom: 8px;"><strong>🌊 舒緩模式（預設）：</strong> 專為 ADHD/ASD 學童設計嘅感官舒緩。畫面無競爭、無數字，手指隨意滑動即可孕育低速浮動的發光水母，轉移焦慮注意力；配合內建深海粉紅噪聲（Pink Noise）溫和覆蓋外界雜音，協助神經冷卻（需手動開啟海浪聲）。</li>
+            <li style="margin-bottom: 8px;"><strong>🎯 尋寶模式：</strong> 60 秒專注力遊戲——海入面會游出水母，只準㩒金色嗰隻（+10 分），㩒錯其他水母扣 2 分。啱用於兒童／SEN 專注力訓練同小組熱身；玩完㩒多次個掣就返去舒緩模式做冷靜角。</li>
         </ul>
     </widget-modal>
 
@@ -206,18 +231,23 @@
         }
 
         class AbyssalJellyfish {
-            constructor(x, y) {
+            constructor(x, y, opts) {
+                opts = opts || {};
                 this.x = x;
                 this.y = y;
-                this.baseSize = Math.random() * 15 + 12; 
+                this.baseSize = opts.size || (Math.random() * 15 + 12);
                 this.size = this.baseSize;
-                this.life = 200 + Math.random() * 100;
+                this.life = opts.life || (200 + Math.random() * 100);
                 this.maxLife = this.life;
                 this.angleOffset = Math.random() * Math.PI * 2;
                 this.speedX = (Math.random() - 0.5) * 0.4;
-                
-                const hues = [190, 220, 280];
-                this.hue = hues[Math.floor(Math.random() * hues.length)];
+                this.isTarget = !!opts.isTarget;
+                if (this.isTarget) {
+                    this.hue = 45; // 金色目標
+                } else {
+                    const hues = [190, 220, 280];
+                    this.hue = hues[Math.floor(Math.random() * hues.length)];
+                }
             }
 
             update(tick) {
@@ -258,16 +288,99 @@
             }
         }
 
+        /* ===== 🎯 尋寶模式 ===== */
+        let gameMode = false, gameScore = 0, gameTimeLeft = 60, gameTimerInt = null, creatureSpawnInt = null;
+        let creatures = [];
+        let sfxCtx = null;
+        function sfx(freq, dur) {
+            try {
+                if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (sfxCtx.state === 'suspended') sfxCtx.resume();
+                const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+                o.type = 'sine'; o.frequency.value = freq;
+                g.gain.setValueAtTime(0.22, sfxCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + dur);
+                o.connect(g); g.connect(sfxCtx.destination);
+                o.start(); o.stop(sfxCtx.currentTime + dur);
+            } catch (e) {}
+        }
+        function spawnCreature() {
+            if (creatures.length > 14) return;
+            const x = 40 + Math.random() * (width - 80);
+            const isTarget = Math.random() < 0.28;
+            creatures.push(new AbyssalJellyfish(x, height + 40, { isTarget: isTarget, size: isTarget ? 26 : (18 + Math.random() * 14), life: 900 }));
+        }
+        function toggleGameMode() {
+            const btn = document.getElementById('mode-btn');
+            const hud = document.getElementById('gameHud');
+            if (gameMode) { stopGame(); return; }
+            gameMode = true;
+            gameScore = 0; gameTimeLeft = 60;
+            creatures = [];
+            document.getElementById('gameScore').innerText = '0';
+            document.getElementById('gameTime').innerText = '60';
+            document.getElementById('gameMsg').style.display = 'none';
+            hud.classList.add('show');
+            btn.classList.add('active');
+            btn.innerText = '🌊 返回舒緩';
+            creatureSpawnInt = setInterval(spawnCreature, 1100);
+            spawnCreature(); spawnCreature();
+            gameTimerInt = setInterval(function () {
+                gameTimeLeft--;
+                document.getElementById('gameTime').innerText = Math.max(0, gameTimeLeft);
+                if (gameTimeLeft <= 0) {
+                    clearInterval(gameTimerInt); gameTimerInt = null;
+                    clearInterval(creatureSpawnInt); creatureSpawnInt = null;
+                    const msg = document.getElementById('gameMsg');
+                    msg.innerHTML = '🏁 時間到！你搵到 <strong>' + gameScore + '</strong> 分——㩒「返回舒緩」休息吓，或者再㩒「尋寶模式」玩多局。';
+                    msg.style.display = '';
+                    sfx(1047, 0.4);
+                    gameMode = false;
+                    btn.classList.remove('active');
+                    btn.innerText = '🎯 尋寶模式';
+                }
+            }, 1000);
+        }
+        function stopGame() {
+            gameMode = false;
+            if (gameTimerInt) { clearInterval(gameTimerInt); gameTimerInt = null; }
+            if (creatureSpawnInt) { clearInterval(creatureSpawnInt); creatureSpawnInt = null; }
+            creatures = [];
+            document.getElementById('gameHud').classList.remove('show');
+            const btn = document.getElementById('mode-btn');
+            btn.classList.remove('active');
+            btn.innerText = '🎯 尋寶模式';
+        }
+        function gameTap(x, y) {
+            for (let i = creatures.length - 1; i >= 0; i--) {
+                const c = creatures[i];
+                const dx = x - c.x, dy = y - (c.y + c.size);
+                if (Math.sqrt(dx * dx + dy * dy) < c.size * 2.1) {
+                    if (c.isTarget) { gameScore += 10; sfx(1180, 0.25); }
+                    else { gameScore = Math.max(0, gameScore - 2); sfx(180, 0.2); }
+                    document.getElementById('gameScore').innerText = gameScore;
+                    creatures.splice(i, 1);
+                    if (navigator.vibrate) navigator.vibrate(25);
+                    return;
+                }
+            }
+        }
+
         let lastSpawnTime = 0;
-        
+
         function handleInput(e) {
-            if (e.target.closest('.calm-console') || e.target.closest('widget-nav') || e.target.closest('widget-modal')) return;
-            e.preventDefault(); 
+            if (e.target.closest('.calm-console') || e.target.closest('widget-nav') || e.target.closest('widget-modal') || e.target.closest('#gameHud')) return;
+            e.preventDefault();
 
             if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 
             const x = e.clientX || (e.touches && e.touches[0].clientX);
             const y = e.clientY || (e.touches && e.touches[0].clientY);
+
+            if (gameMode) {
+                if (e.type === 'touchstart' || e.type === 'mousedown') gameTap(x, y);
+                return;
+            }
 
             const now = Date.now();
             if (now - lastSpawnTime > 100) {
@@ -301,6 +414,12 @@
                 j.update(tick);
                 j.draw();
                 if (j.life <= 0 || j.y < -50) jellyfishGroup.splice(i, 1);
+            }
+            for (let i = creatures.length - 1; i >= 0; i--) {
+                const c = creatures[i];
+                c.update(tick);
+                c.draw();
+                if (c.life <= 0 || c.y < -80) creatures.splice(i, 1);
             }
             requestAnimationFrame(renderLoop);
         }

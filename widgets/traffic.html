@@ -3,70 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>遊戲交通燈 | 配記</title>
+    <title>123 紅綠燈主持版 | 配記</title>
+    <link rel="stylesheet" href="widget-shell.css">
     <style>
-        body { margin:0; background:#1A1A1A; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; font-family: sans-serif; user-select:none; }
-        
-        .top-nav { position: fixed; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; z-index: 100; pointer-events: none; }
-        .nav-btn { pointer-events: auto; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; font-size: 1rem; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
-        
-        .traffic-box { background: #333; padding: 40px; border-radius: 50px; border: 4px solid #444; box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.5); cursor: pointer; transition: transform 0.1s; }
-        .traffic-box:active { transform: scale(0.98); }
-
-        .light { width: clamp(120px, 30vw, 200px); height: clamp(120px, 30vw, 200px); border-radius: 50%; margin: 20px 0; opacity: 0.15; transition: all 0.2s; border: 6px solid #222; box-shadow: inset 0 0 20px rgba(0,0,0,0.8); }
-        .red { background-color: #FF3B30; }
-        .green { background-color: #34C759; }
-        
-        /* 發光狀態 */
-        .active.red { opacity: 1; background-color: #FF453A; box-shadow: 0 0 80px #FF3B30, inset 0 0 20px #fff; border-color: #FF453A; }
-        .active.green { opacity: 1; background-color: #32D74B; box-shadow: 0 0 80px #34C759, inset 0 0 20px #fff; border-color: #32D74B; }
-
-        .hint { color: #666; margin-top: 30px; font-size: 1.2rem; letter-spacing: 2px; }
-
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
-        .modal-content { background: white; color: #333; padding: 30px; border-radius: 20px; max-width: 400px; }
-        .modal-content h2 { margin-top: 0; color: #34C759; }
-        .close-btn { width: 100%; background: #333; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        :root { --bg: linear-gradient(160deg, #0f2027 0%, #203a43 55%, #2c5364 100%); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); min-height: 100dvh; color: #fff; overflow: hidden; user-select: none; -webkit-user-select: none; }
+        .stage { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 90px 16px 30px; }
+        .status-word { font-size: clamp(3rem, 14vw, 6.5rem); font-weight: 900; letter-spacing: 4px; line-height: 1; text-shadow: 0 6px 30px rgba(0,0,0,0.45); min-height: 1.1em; }
+        .status-word.go { color: #4ade80; }
+        .status-word.slow { color: #facc15; }
+        .status-word.stop { color: #f87171; }
+        .housing { background: #111827; border-radius: 36px; padding: 26px 30px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 0 0 2px rgba(255,255,255,0.06); cursor: pointer; }
+        .lamp { width: clamp(84px, 22vw, 128px); height: clamp(84px, 22vw, 128px); border-radius: 50%; background: #1f2937; transition: all 0.25s ease; }
+        .lamp.red.on { background: #ef4444; box-shadow: 0 0 55px 12px rgba(239,68,68,0.55); }
+        .lamp.yellow.on { background: #eab308; box-shadow: 0 0 55px 12px rgba(234,179,8,0.5); }
+        .lamp.green.on { background: #22c55e; box-shadow: 0 0 55px 12px rgba(34,197,94,0.55); }
+        .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+        .mode-note { color: #cbd5e1; font-size: 0.95rem; text-align: center; }
+        .auto-badge { display: none; background: #F59E0B; color: #111827; font-weight: 800; border-radius: 999px; padding: 4px 16px; font-size: 0.9rem; }
+        .auto-badge.show { display: inline-block; }
     </style>
     <link rel="manifest" href="../manifest.json">
 </head>
 <body>
 
-    <div class="top-nav">
-        <a href="../index.html" class="nav-btn">← 首頁</a>
-        <button class="nav-btn" onclick="toggleInfo(event)">ℹ️ 說明書</button>
+    <div class="pk-topbar">
+        <a href="../tools.html" class="pk-nav-btn">← 小工具</a>
+        <button class="pk-nav-btn" onclick="pkToggleModal(true)">ℹ️ 說明書</button>
     </div>
 
-    <div class="traffic-box" onclick="toggleLight()">
-        <div id="red" class="light red active"></div>
-        <div id="green" class="light green"></div>
-    </div>
-    
-    <div class="hint">👆 點擊切換燈號</div>
+    <main class="stage">
+        <div class="status-word stop" id="statusWord">停！</div>
+        <div class="housing" id="housing" title="㩒燈可以手動轉燈">
+            <div class="lamp red on" id="lampRed"></div>
+            <div class="lamp yellow" id="lampYellow"></div>
+            <div class="lamp green" id="lampGreen"></div>
+        </div>
+        <span class="auto-badge" id="autoBadge">🤖 自動主持中…</span>
+        <div class="controls">
+            <button class="pk-btn" id="btnNext">下一盞燈 ➜</button>
+            <button class="pk-btn secondary" id="btnAuto">▶ 自動模式</button>
+            <button class="pk-btn secondary" id="btnSound">🔊 音效：開</button>
+        </div>
+        <p class="mode-note">手動模式：㩒燈或者㩒「下一盞燈」轉燈｜自動模式：綠燈隨機 3–8 秒，主持唔使睇住㩒</p>
+    </main>
 
-    <div id="infoModal" class="modal" onclick="toggleInfo(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <h2>🚦 視覺化遊戲交通燈</h2>
-            <p><strong>應用場景：</strong></p>
-            <p>1. <strong>特殊需要學童 (SEN)：</strong> 運用清晰的視覺信號（紅停、綠行）代替口頭指令，協助建立規則意識。<br>
-               2. <strong>聽障人士活動：</strong> 克服環境噪音或聽力障礙，作為大會的無障礙視覺提示工具。<br>
-               3. <strong>集體遊戲：</strong> 經典「123紅綠燈」的數碼輔助工具，只需一部 iPad 即可控制全場節奏。</p>
-            <button class="close-btn" onclick="toggleInfo(event)">開始控制</button>
+    <div class="pk-modal-overlay" id="pkModal">
+        <div class="pk-modal-content">
+            <h2>🚦 123 紅綠燈主持版</h2>
+            <p><strong>點用嚟開組：</strong></p>
+            <ul>
+                <li><strong>集體遊戲「123 紅綠燈」：</strong> 開自動模式，iPad 投上大螢幕，綠燈行、紅燈停，邊個喺紅燈郁就出局——主持唔使再用口嗌到聲沙。</li>
+                <li><strong>SEN／聽障活動：</strong> 用清晰視覺信號（紅停、綠行）代替口頭指令，建立規則意識，克服環境噪音。</li>
+                <li><strong>課室／小組秩序：</strong> 手動模式做提示燈：綠＝自由活動、黃＝收拾準備、紅＝安靜集合。</li>
+            </ul>
+            <p><strong>操作：</strong>㩒燈箱或「下一盞燈」手動轉燈；自動模式會隨機時間轉燈並有音效提示（可關）。</p>
+            <button class="pk-modal-close" onclick="pkToggleModal(false)">明白，開始！</button>
         </div>
     </div>
 
     <script>
-        let isRed = true;
-        function toggleInfo(e) {
-            if(e) e.stopPropagation();
-            const modal = document.getElementById('infoModal');
-            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        function pkToggleModal(show) {
+            document.getElementById('pkModal').classList.toggle('show', show);
         }
-        function toggleLight() {
-            isRed = !isRed;
-            document.getElementById('red').className = isRed ? 'light red active' : 'light red';
-            document.getElementById('green').className = isRed ? 'light green' : 'light green active';
+
+        var lamps = { red: document.getElementById('lampRed'), yellow: document.getElementById('lampYellow'), green: document.getElementById('lampGreen') };
+        var statusWord = document.getElementById('statusWord');
+        var order = ['red', 'green', 'yellow'];
+        var current = 'red';
+        var autoTimer = null;
+        var soundOn = true;
+        var audioCtx = null;
+
+        function beep(freq, dur, type) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                var osc = audioCtx.createOscillator();
+                var gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
         }
+
+        function setLight(color) {
+            current = color;
+            lamps.red.classList.toggle('on', color === 'red');
+            lamps.yellow.classList.toggle('on', color === 'yellow');
+            lamps.green.classList.toggle('on', color === 'green');
+            if (color === 'green') { statusWord.textContent = '行！'; statusWord.className = 'status-word go'; beep(880, 0.25, 'sine'); }
+            if (color === 'yellow') { statusWord.textContent = '準備…'; statusWord.className = 'status-word slow'; beep(520, 0.2, 'sine'); }
+            if (color === 'red') { statusWord.textContent = '停！'; statusWord.className = 'status-word stop'; beep(220, 0.35, 'square'); }
+            if (navigator.vibrate) navigator.vibrate(25);
+        }
+
+        function nextLight() {
+            var i = order.indexOf(current);
+            setLight(order[(i + 1) % order.length]);
+        }
+
+        function scheduleAuto() {
+            var delay;
+            if (current === 'green') delay = 3000 + Math.random() * 5000;
+            else if (current === 'yellow') delay = 1200;
+            else delay = 2000 + Math.random() * 3000;
+            autoTimer = setTimeout(function () {
+                nextLight();
+                scheduleAuto();
+            }, delay);
+        }
+
+        var btnAuto = document.getElementById('btnAuto');
+        function stopAuto() {
+            if (autoTimer !== null) { clearTimeout(autoTimer); autoTimer = null; }
+            btnAuto.textContent = '▶ 自動模式';
+            document.getElementById('autoBadge').classList.remove('show');
+        }
+        btnAuto.addEventListener('click', function () {
+            if (autoTimer !== null) { stopAuto(); return; }
+            btnAuto.textContent = '⏸ 停止自動';
+            document.getElementById('autoBadge').classList.add('show');
+            scheduleAuto();
+        });
+
+        document.getElementById('btnNext').addEventListener('click', function () { stopAuto(); nextLight(); });
+        document.getElementById('housing').addEventListener('click', function () { stopAuto(); nextLight(); });
+        document.getElementById('btnSound').addEventListener('click', function () {
+            soundOn = !soundOn;
+            this.textContent = soundOn ? '🔊 音效：開' : '🔇 音效：關';
+            if (soundOn) beep(880, 0.15, 'sine');
+        });
     </script>
 <script>
 if ('serviceWorker' in navigator) {

@@ -1,0 +1,71 @@
+/* =========================================
+   配記小工具共用骨架 (Widget Shell) v1
+   統一：頂欄、返回掣、說明書彈窗、基本掣、字體
+   工具本身嘅玩法樣式仍然寫喺各頁面自己嘅 <style>
+   ========================================= */
+:root {
+    --pk-blue: #1B75BC;
+    --pk-ink: #1e293b;
+    --pk-glass: rgba(255, 255, 255, 0.65);
+    --pk-glass-border: rgba(255, 255, 255, 0.8);
+}
+* { -webkit-tap-highlight-color: transparent; }
+body { font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+.pk-topbar {
+    position: absolute;
+    top: 20px; left: 20px; right: 20px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    z-index: 100; pointer-events: none;
+}
+.pk-nav-btn {
+    pointer-events: auto;
+    background: var(--pk-glass);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--pk-glass-border);
+    color: var(--pk-ink); text-decoration: none;
+    padding: 10px 20px; border-radius: 50px;
+    font-size: clamp(14px, 4vw, 16px); font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    cursor: pointer; transition: all 0.2s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit;
+}
+.pk-nav-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.92); }
+
+.pk-modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; justify-content: center; align-items: center;
+    z-index: 1000; padding: 20px;
+}
+.pk-modal-overlay.show { display: flex; }
+.pk-modal-content {
+    background: rgba(255, 255, 255, 0.97); color: var(--pk-ink);
+    padding: clamp(22px, 5vw, 36px); border-radius: 24px;
+    max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+.pk-modal-content h2 { color: var(--pk-blue); margin: 0 0 14px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+.pk-modal-content p { line-height: 1.65; margin-bottom: 10px; }
+.pk-modal-content ul { padding-left: 20px; line-height: 1.65; }
+.pk-modal-content li { margin-bottom: 8px; }
+.pk-modal-close {
+    background: var(--pk-ink); color: #fff; border: none;
+    padding: 12px; border-radius: 12px; width: 100%;
+    font-size: 1.05rem; font-weight: bold; cursor: pointer; margin-top: 16px;
+    font-family: inherit;
+}
+.pk-modal-close:active { transform: scale(0.98); }
+
+.pk-btn {
+    background: var(--pk-blue); color: #fff; border: none;
+    padding: 12px 26px; border-radius: 999px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(27, 117, 188, 0.3);
+    transition: transform 0.15s ease; font-family: inherit;
+}
+.pk-btn:active { transform: scale(0.95); }
+.pk-btn.secondary { background: #fff; color: var(--pk-ink); border: 1px solid #E2E8F0; box-shadow: none; }
+.pk-btn.danger { background: #DC2626; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3); }

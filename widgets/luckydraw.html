@@ -20,9 +20,28 @@
     
     <!-- 引入 SheetJS 處理 Excel 檔案 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="widget-shell.css">
     <link rel="manifest" href="../manifest.json">
 </head>
 <body>
+    
+    <div class="pk-topbar">
+        <a href="../tools.html" class="pk-nav-btn">← 小工具</a>
+        <button class="pk-nav-btn" onclick="document.getElementById('pkModal').classList.add('show')">ℹ️ 說明書</button>
+    </div>
+    <div class="pk-modal-overlay" id="pkModal">
+        <div class="pk-modal-content">
+            <h2>🗂 一鍵抽籤排序工具（行政用）</h2>
+            <p><strong>用途：</strong>將名單 Excel／CSV 上載，系統隨機洗牌並加上「抽籤次序」，再匯出新 Excel，全程喺你部裝置處理，檔案唔會上傳任何伺服器。</p>
+            <ul>
+                <li><strong>活動入籤抽籤：</strong> 報名人數多過名額嗰陣，公平抽出入選次序同後補次序，有檔案紀錄可稽。</li>
+                <li><strong>次序編排：</strong> 表演出場序、攤位位置、面見／領取物資先後，一次過隨機排好。</li>
+                <li><strong>分組前置：</strong> 先隨機排序，再按次序切組，避免人手排俾人話唔公平。</li>
+            </ul>
+            <p><strong>步驟：</strong>① 上載名單（第一列係標題）→ ② 預覽無誤㩒「一鍵抽籤」→ ③ 匯出 Excel 存檔。</p>
+            <button class="pk-modal-close" onclick="document.getElementById('pkModal').classList.remove('show')">明白，開始！</button>
+        </div>
+    </div>
     <!-- React 應用程式會掛載到這個 div 中 -->
     <div id="root"></div>
 
@@ -198,12 +217,12 @@
             };
 
             return (
-                <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+                <div className="min-h-screen bg-slate-50 pt-24 pb-8 px-4 sm:px-6 lg:px-8 font-sans">
                     <div className="max-w-4xl mx-auto">
                         
                         <div className="text-center mb-10">
-                            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
-                                <i className="fa-solid fa-shuffle text-3xl text-blue-600"></i>
+                            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#E3EFFA] rounded-full mb-4">
+                                <i className="fa-solid fa-shuffle text-3xl text-[#1B75BC]"></i>
                             </div>
                             <h1 className="text-3xl font-bold text-gray-900 mb-2">一鍵抽籤排序工具</h1>
                             <p className="text-gray-500 max-w-xl mx-auto">
@@ -220,13 +239,13 @@
 
                         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                             <div className="flex border-b border-gray-100 bg-gray-50/50">
-                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step >= 1 ? 'text-blue-600' : 'text-gray-400'}`}>
+                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step >= 1 ? 'text-[#1B75BC]' : 'text-gray-400'}`}>
                                     1. 上載名單
                                 </div>
-                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step >= 2 ? 'text-blue-600' : 'text-gray-400'}`}>
+                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step >= 2 ? 'text-[#1B75BC]' : 'text-gray-400'}`}>
                                     2. 預覽及抽籤
                                 </div>
-                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step === 3 ? 'text-blue-600' : 'text-gray-400'}`}>
+                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step === 3 ? 'text-[#1B75BC]' : 'text-gray-400'}`}>
                                     3. 完成及匯出
                                 </div>
                             </div>
@@ -259,7 +278,7 @@
                                             <div className="py-20 flex flex-col items-center justify-center space-y-8 bg-blue-50/50 rounded-2xl border border-blue-100">
                                                 <div className="relative">
                                                     <div className="absolute inset-0 bg-blue-400 rounded-full blur-xl opacity-20 animate-pulse"></div>
-                                                    <i className="fa-solid fa-rotate text-6xl text-blue-600 animate-spin relative z-10"></i>
+                                                    <i className="fa-solid fa-rotate text-6xl text-[#1B75BC] animate-spin relative z-10"></i>
                                                 </div>
                                                 <div className="text-center space-y-4">
                                                     <h3 className="text-2xl font-bold text-gray-800">正在為 {rows.length} 筆資料進行隨機大洗牌...</h3>
@@ -285,13 +304,13 @@
                                                     <div className="flex gap-2 w-full sm:w-auto">
                                                         <button 
                                                             onClick={resetTool}
-                                                            className="px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex-1 sm:flex-none flex justify-center items-center"
+                                                            className="px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-full hover:bg-gray-50 flex-1 sm:flex-none flex justify-center items-center"
                                                         >
                                                             重新上載
                                                         </button>
                                                         <button 
                                                             onClick={handleShuffle}
-                                                            className="px-6 py-2 text-sm font-bold text-white bg-blue-600 rounded-lg hover:bg-blue-700 shadow-sm flex-1 sm:flex-none flex justify-center items-center transition-colors"
+                                                            className="px-6 py-2 text-sm font-bold text-white bg-[#1B75BC] rounded-full hover:bg-[#1666a5] shadow-sm flex-1 sm:flex-none flex justify-center items-center transition-colors"
                                                         >
                                                             <i className="fa-solid fa-shuffle mr-2"></i>
                                                             一鍵抽籤
@@ -323,13 +342,13 @@
                                             <div className="flex gap-2 w-full sm:w-auto">
                                                 <button 
                                                     onClick={resetTool}
-                                                    className="px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 flex-1 sm:flex-none flex justify-center items-center"
+                                                    className="px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-full hover:bg-gray-50 flex-1 sm:flex-none flex justify-center items-center"
                                                 >
                                                     重新開始
                                                 </button>
                                                 <button 
                                                     onClick={handleExport}
-                                                    className="px-6 py-2 text-sm font-bold text-white bg-green-600 rounded-lg hover:bg-green-700 shadow-sm flex-1 sm:flex-none flex justify-center items-center transition-colors"
+                                                    className="px-6 py-2 text-sm font-bold text-white bg-green-600 rounded-full hover:bg-green-700 shadow-sm flex-1 sm:flex-none flex justify-center items-center transition-colors"
                                                 >
                                                     <i className="fa-solid fa-download mr-2"></i>
                                                     匯出 Excel
