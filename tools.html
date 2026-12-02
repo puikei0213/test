@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>小工具 | 配記</title>
+    <meta name="description" content="配記全部 23 個免安裝活動小工具：抽獎、分組、計分、反應遊戲、情緒放鬆與 SEN 工具，開啟即用，支援離線。">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-app.png">
+    <script src="components.js?v=8.3" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7.7">
+    <style>
+        .card-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
+        .article-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
+        .card.filter-hide { display: none; }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <pui-kei-nav></pui-kei-nav>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="brand-title">🧰 小工具</h1>
+            <div class="brand-slogan">免安裝・即開即用・離線都得</div>
+        </div>
+    </header>
+    <main class="container" style="padding-bottom: 60px;">
+        <div class="category-filters">
+            <button class="filter-btn active" data-filter="all">全部顯示</button>
+            <button class="filter-btn" data-filter="mini-game">小遊戲</button>
+            <button class="filter-btn" data-filter="group">抽獎分組</button>
+            <button class="filter-btn" data-filter="game">遊戲工具</button>
+            <button class="filter-btn" data-filter="reaction">反應計分</button>
+            <button class="filter-btn" data-filter="relax">情緒放鬆</button>
+            <button class="filter-btn" data-filter="utility">實用行政</button>
+            <button class="filter-btn" data-filter="sen-mental">SEN</button>
+        </div>
+
+        <div class="grid-container" id="tools">
+            <article class="card" data-category="group">
+                <img class="card-thumb" src="images/thumbs-draw.webp" alt="幸運號碼抽獎">
+                <div class="card-content">
+                    <h3>幸運號碼抽獎</h3>
+                    <p>全螢幕大字體，支援 1-100 自訂範圍。</p>
+                </div>
+                <a href="widgets/draw.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="utility">
+                <img class="card-thumb" src="images/thumbs-whatsapp.webp" alt="WhatsApp 連結">
+                <div class="card-content">
+                    <h3>WhatsApp 連結</h3>
+                    <p>輸入電話，自動生成連結方便發送。</p>
+                </div>
+                <a href="widgets/whatsapp.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="utility">
+                <img class="card-thumb" src="images/thumbs-ppt_prompt.webp" alt="「PPT」內容提示詞產生器">
+                <div class="card-content">
+                    <h3>「PPT」內容提示詞產生器</h3>
+                    <p>選擇想要的風格，生成專業提示詞！</p>
+                </div>
+                <a href="widgets/ppt_prompt.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="utility">
+                <img class="card-thumb" src="images/thumbs-mindmap.webp" alt="簡易 MindMap 神器">
+                <div class="card-content">
+                    <h3>簡易 MindMap 神器</h3>
+                    <p>拖拉分支、自動擴展嘅心智圖，可匯出高清圖。</p>
+                </div>
+                <a href="widgets/mindmap.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="reaction">
+                <img class="card-thumb" src="images/thumbs-scoreboard.webp" alt="紅藍大對決">
+                <div class="card-content">
+                    <h3>紅藍大對決</h3>
+                    <p>雙隊伍計分，超大數字，點擊即加分。</p>
+                </div>
+                <a href="widgets/scoreboard.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="reaction">
+                <img class="card-thumb" src="images/thumbs-reaction.webp" alt="反應速度測試">
+                <div class="card-content">
+                    <h3>反應速度測試</h3>
+                    <p>看到綠燈立即按！訓練手眼協調。</p>
+                </div>
+                <a href="widgets/reaction.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="game">
+                <img class="card-thumb" src="images/thumbs-traffic.webp" alt="遊戲交通燈">
+                <div class="card-content">
+                    <h3>遊戲交通燈</h3>
+                    <p>視覺化指令，紅燈停、綠燈行。</p>
+                </div>
+                <a href="widgets/traffic.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="relax">
+                <img class="card-thumb" src="images/thumbs-breathe.webp" alt="4-7-8 呼吸">
+                <div class="card-content">
+                    <h3>4-7-8 呼吸</h3>
+                    <p>跟隨圓圈縮放深呼吸，放鬆情緒。</p>
+                </div>
+                <a href="widgets/breathe.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="reaction">
+                <img class="card-thumb" src="images/thumbs-color-tracker.webp" alt="幻彩追蹤">
+                <div class="card-content">
+                    <h3>幻彩追蹤</h3>
+                    <p>鍛鍊手眼協調與視覺專注的反應力挑戰。</p>
+                </div>
+                <a href="widgets/color-tracker.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="game">
+                <img class="card-thumb" src="images/thumbs-whiteboard.webp" alt="網上白板">
+                <div class="card-content">
+                    <h3>網上白板</h3>
+                    <p>簡單的網上畫板，方便在 iPad 上寫字展示或畫猜。</p>
+                </div>
+                <a href="widgets/whiteboard.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="relax">
+                <img class="card-thumb" src="images/thumbs-relax001.webp" alt="星塵流體">
+                <div class="card-content">
+                    <h3>星塵流體</h3>
+                    <p>輕滑指尖星塵，AI 專屬聲光療癒，讓疲憊大腦深呼吸。</p>
+                </div>
+                <a href="widgets/relax001.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="relax">
+                <img class="card-thumb" src="images/thumbs-worry-shredder.webp" alt="煩惱碎紙機">
+                <div class="card-content">
+                    <h3>煩惱碎紙機</h3>
+                    <p>寫低負面情緒，透過視覺粉碎進行心理外化與釋放。</p>
+                </div>
+                <a href="widgets/worry-shredder.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="game">
+                <img class="card-thumb" src="images/thumbs-bubble-icebreaker.webp" alt="破冰波波池">
+                <div class="card-content">
+                    <h3>破冰波波池</h3>
+                    <p>戳破氣泡隨機回答有趣問題，帶動小組熱烈氣氛！</p>
+                </div>
+                <a href="widgets/bubble-icebreaker.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="relax">
+                <img class="card-thumb" src="images/thumbs-mood-palette.webp" alt="心情調色盤">
+                <div class="card-content">
+                    <h3>心情調色盤</h3>
+                    <p>直覺色彩滑動，將複雜情緒化為可見光譜。</p>
+                </div>
+                <a href="widgets/mood-palette.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="group">
+                <img class="card-thumb" src="images/thumbs-group.webp" alt="隨機分組器">
+                <div class="card-content">
+                    <h3>隨機分組器</h3>
+                    <p>輸入名單自動平均分組，公平公正節省時間。</p>
+                </div>
+                <a href="widgets/group.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="mini-game">
+                <img class="card-thumb" src="images/thumbs-game_memory.webp" alt="記憶翻牌遊戲">
+                <div class="card-content">
+                    <h3>記憶翻牌遊戲</h3>
+                    <p>訓練短期記憶，可自訂難度，認知訓練必備。</p>
+                </div>
+                <a href="widgets/game_memory.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="mini-game">
+            <img class="card-thumb" src="images/thumbs-game_artifact.webp" alt="數字密碼邏輯推理">
+            <div class="card-content">
+            <h3>數字密碼邏輯推理</h3>
+                <p>根據線索推斷 3 位數密碼，訓練邏輯推理與解難能力。</p>
+            </div>
+                <a href="widgets/game_artifact.html" class="btn">立即開啟</a>
+            </article>
+                <article class="card" data-category="game">
+                <img class="card-thumb" src="images/thumbs-soundboard.webp" alt="活動音效板">
+                <div class="card-content">
+                    <h3>活動音效板</h3>
+                    <p>答中、答錯、升級、注意音效一鍵播放，帶動全場氣氛。</p>
+                </div>
+                <a href="widgets/soundboard.html" class="btn">立即開啟</a>
+            </article>
+            
+           <article class="card" data-category="utility">
+                <img class="card-thumb" src="images/thumbs-luckydraw.webp" alt="一鍵抽籤">
+                <div class="card-content">
+                    <h3>一鍵抽籤</h3>
+                    <p>系統將會隨機抽籤並列出次序，最後一鍵匯出結果。</p>
+                </div>
+                <a href="widgets/luckydraw.html" class="btn">立即開啟</a>
+            </article>
+
+            <article class="card" data-category="relax">
+                <img class="card-thumb" src="images/thumbs-life-pulse.webp" alt="生命波頻">
+                <div class="card-content">
+                    <h3>生命波頻</h3>
+                    <p>敘事輔導工具，用動態波形畫出人生起伏。</p>
+                </div>
+                <a href="widgets/life-pulse.html" class="btn">立即開啟</a>
+            </article>
+
+            <article class="card" data-category="sen-mental">
+                <img class="card-thumb" src="images/thumbs-social-cue-tuner.webp" alt="社交微調解碼儀">
+                <div class="card-content">
+                    <h3>社交微調解碼儀</h3>
+                    <p>用光譜滑桿拆解微表情，幫 SEN 學童讀懂社交線索。</p>
+                </div>
+                <a href="widgets/social-cue-tuner.html" class="btn">立即開啟</a>
+            </article>
+
+            <article class="card" data-category="sen-mental">
+                <img class="card-thumb" src="images/thumbs-abyssal-sensory-calmer.webp" alt="寂靜深海解壓儀">
+                <div class="card-content">
+                    <h3>寂靜深海解壓儀</h3>
+                    <p>水母流體＋深海噪音，幫手平復感官過載。</p>
+                </div>
+                <a href="widgets/abyssal-sensory-calmer.html" class="btn">立即開啟</a>
+            </article>
+
+            <article class="card" data-category="youth-addiction">
+                <img class="card-thumb" src="images/thumbs-dopamine-scroll-braker.webp" alt="多巴胺彈簧阻斷儀">
+                <div class="card-content">
+                    <h3>多巴胺彈簧阻斷儀</h3>
+                    <p>用彈簧物理打斷無意識碌手機，攞返注意力。</p>
+                </div>
+                <a href="widgets/dopamine-scroll-braker.html" class="btn">立即開啟</a>
+            </article>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const toolCards = document.querySelectorAll('#tools .card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const f = btn.getAttribute('data-filter');
+                    toolCards.forEach(card => {
+                        if (f === 'all' || card.getAttribute('data-category') === f) {
+                            card.classList.remove('filter-hide');
+                        } else {
+                            card.classList.add('filter-hide');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <pui-kei-footer></pui-kei-footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

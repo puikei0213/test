@@ -25,6 +25,21 @@
         .article-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
         .card.widget-hidden { display: none; }
         
+
+        /* 最新消息彈出視窗 */
+        .news-popup-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 18px; }
+        .news-popup-overlay.show { display: flex; animation: npFade .3s ease; }
+        .news-popup-card { background: #fff; border-radius: 22px; max-width: 430px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: npUp .38s cubic-bezier(.2,.9,.3,1.2); position: relative; }
+        .news-popup-head { background: linear-gradient(120deg, #1B75BC, #2563EB 55%, #7C3AED); color: #fff; padding: 18px 22px; font-weight: 900; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+        .news-popup-close { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.25); color: #fff; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.05rem; cursor: pointer; line-height: 1; }
+        .news-popup-body { padding: 16px 20px 20px; }
+        .news-popup-body img { width: 100%; border-radius: 12px; display: block; }
+        .news-popup-item { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; font-size: .95rem; color: #334155; }
+        .news-popup-item .dl { color: #DC2626; font-weight: 800; white-space: nowrap; }
+        .news-popup-cta { display: block; text-align: center; background: #2563EB; color: #fff; font-weight: 800; padding: 13px; border-radius: 12px; margin-top: 18px; text-decoration: none; }
+        .news-popup-later { display: block; width: 100%; text-align: center; background: none; border: none; color: #94A3B8; padding: 10px; cursor: pointer; font-size: .9rem; }
+        @keyframes npFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes npUp { from { transform: translateY(26px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
         .load-more-container { text-align: center; margin-top: 30px; }
         .btn-load-more {
             background-color: #F1F5F9; color: #64748B; border: none;
@@ -457,6 +472,21 @@
 
     <pui-kei-footer></pui-kei-footer>
 
+    <div class="news-popup-overlay" id="newsPopup" role="dialog" aria-label="最新消息">
+        <div class="news-popup-card">
+            <div class="news-popup-head">📡 最新消息・社福動向<button class="news-popup-close" id="newsPopupClose" aria-label="關閉">✕</button></div>
+            <div class="news-popup-body">
+                <a href="sector.html"><img src="images/sector-weekly-2026-12-02.png" alt="社福動向本週重點資訊圖"></a>
+                <div class="news-popup-item"><span class="dl">12月3日截止</span><span>攜手社創：跨界培育與共創之道（報名）</span></div>
+                <div class="news-popup-item"><span class="dl">12月4日截止</span><span>防騙同盟培訓計劃講座（報名）</span></div>
+                <div class="news-popup-item"><span class="dl">12月8日</span><span>SocTech Symposium 社創及科技研討會</span></div>
+                <a href="sector.html" class="news-popup-cta">查看全部社福動向 &rarr;</a>
+                <button class="news-popup-later" id="newsPopupLater">知道了</button>
+            </div>
+        </div>
+    </div>
+
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // --- 文章的載入更多邏輯 ---
@@ -571,6 +601,31 @@
         });
 
     </script>
+
+<script>
+    // 最新消息彈窗：每期一個 key；關閉後 3 日內唔再彈，新一期資訊圖會換新 key
+    (function() {
+        var KEY = 'puikei_news_popup_2026-12-02';
+        var SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
+        function closePopup() {
+            document.getElementById('newsPopup').classList.remove('show');
+            try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            var seen = 0;
+            try { seen = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+            if (Date.now() - seen < SNOOZE_MS) return;
+            setTimeout(function() {
+                document.getElementById('newsPopup').classList.add('show');
+            }, 700);
+            document.getElementById('newsPopupClose').addEventListener('click', closePopup);
+            document.getElementById('newsPopupLater').addEventListener('click', closePopup);
+            document.getElementById('newsPopup').addEventListener('click', function(e) {
+                if (e.target === this) closePopup();
+            });
+        });
+    })();
+</script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
