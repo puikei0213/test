@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WhatsApp 連結產生器（Mac/Windows 通用版）</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="vendor/tailwind.min.js"></script>
   <!-- 引入 SheetJS 用於讀取 Excel -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
 
   <style>
     /* 加入 -apple-system 以優化 Mac 顯示效果 */
@@ -71,7 +70,7 @@
     
     <!-- 標題區 -->
     <div class="text-center mb-8">
-      <h1 class="text-3xl font-bold text-gray-800"><i class="fab fa-whatsapp text-green-500 mr-2"></i>WhatsApp 連結產生器</h1>
+      <h1 class="text-3xl font-bold text-gray-800"><span aria-hidden="true">💬</span>WhatsApp 連結產生器</h1>
       <p class="text-gray-500 mt-2">只要上載有姓名＆電話號碼的Excel表，便可生成「快速連結」，whatsapp對方，<br>
       工具只會幫你即時生成連結，唔會有任何留底，放心上載使用！
       </p>
@@ -116,8 +115,8 @@
             
             <!-- 進階設定切換按鈕 -->
             <button id="toggleAdvancedBtn" class="text-xs text-gray-500 hover:text-green-600 flex items-center transition-colors focus:outline-none">
-              <i class="fas fa-cog mr-1"></i> 進階設定 
-              <i id="advancedIcon" class="fas fa-chevron-down ml-1 transition-transform duration-300"></i>
+              <span aria-hidden="true">⚙️</span> 進階設定 
+              <span id="advancedIcon" class="ml-1 transition-transform duration-300" style="display:inline-block;">▼</span>
             </button>
           </div>
           
@@ -135,7 +134,7 @@
 
           <!-- 常用範本快捷選擇 -->
           <div>
-            <label class="block text-xs font-medium text-gray-600 mb-1.5"><i class="fas fa-bolt text-amber-500 mr-1"></i>常用範本（點擊即時套用）：</label>
+            <label class="block text-xs font-medium text-gray-600 mb-1.5"><span aria-hidden="true">⚡</span>常用範本（點擊即時套用）：</label>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="applyTemplate('refund')" class="text-xs bg-red-50 text-red-600 border border-red-200 px-2.5 py-1 rounded-full hover:bg-red-100 transition shadow-sm font-medium">
                 💳 退款通知
@@ -153,7 +152,7 @@
           <div class="relative">
             <div class="flex justify-between items-center mb-1">
               <label class="block text-sm font-medium text-gray-700">預設訊息</label>
-              <span id="saveStatusTip" class="text-xs text-green-600 font-medium transition-opacity opacity-0"><i class="fas fa-check-circle mr-1"></i>已自動儲存</span>
+              <span id="saveStatusTip" class="text-xs text-green-600 font-medium transition-opacity opacity-0"><span aria-hidden="true">✅</span>已自動儲存</span>
             </div>
             
             <div class="relative">
@@ -161,18 +160,18 @@
               
               <!-- Emoji Trigger Button -->
               <button id="emojiBtn" class="absolute bottom-2 left-2 text-gray-500 hover:text-yellow-500 text-xl transition-colors focus:outline-none">
-                <i class="far fa-smile"></i>
+                <span aria-hidden="true">•</span>
               </button>
 
               <!-- Emoji Picker Popup -->
               <div id="emojiPicker" class="emoji-picker-container">
                 <!-- Categories -->
                 <div class="flex border-b bg-gray-50 px-2 pt-1 text-sm justify-between">
-                  <button class="emoji-category-btn active" data-cat="smileys"><i class="far fa-smile"></i></button>
-                  <button class="emoji-category-btn" data-cat="people"><i class="fas fa-hand-paper"></i></button>
-                  <button class="emoji-category-btn" data-cat="nature"><i class="fas fa-leaf"></i></button>
-                  <button class="emoji-category-btn" data-cat="objects"><i class="fas fa-gift"></i></button>
-                  <button class="emoji-category-btn" data-cat="symbols"><i class="fas fa-check"></i></button>
+                  <button class="emoji-category-btn active" data-cat="smileys"><span aria-hidden="true">•</span></button>
+                  <button class="emoji-category-btn" data-cat="people"><span aria-hidden="true">•</span></button>
+                  <button class="emoji-category-btn" data-cat="nature"><span aria-hidden="true">•</span></button>
+                  <button class="emoji-category-btn" data-cat="objects"><span aria-hidden="true">🎁</span></button>
+                  <button class="emoji-category-btn" data-cat="symbols"><span aria-hidden="true">✓</span></button>
                 </div>
                 <!-- Grid -->
                 <div id="emojiGrid" class="emoji-grid">
@@ -183,7 +182,7 @@
 
             <!-- 動態變數區域 -->
             <div class="mt-2 border rounded p-3 bg-gray-50">
-              <p class="text-xs text-gray-600 mb-2 font-medium"><i class="fas fa-magic text-yellow-500 mr-1"></i> 點擊下方變數插入至訊息（自動替換為 Excel 資料）：</p>
+              <p class="text-xs text-gray-600 mb-2 font-medium"><span aria-hidden="true">✨</span> 點擊下方變數插入至訊息（自動替換為 Excel 資料）：</p>
               <div id="variableTags" class="flex flex-wrap gap-2">
                 <span class="text-xs text-gray-400">請先上載 Excel 檔案讀取欄位</span>
               </div>
@@ -229,7 +228,7 @@
             <input type="text" id="searchInput" placeholder="搜尋..." class="border rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-green-500 w-32 md:w-auto">
             
             <button id="downloadBtn" class="btn-secondary py-1 px-3 rounded shadow disabled:opacity-50 disabled:cursor-not-allowed text-sm" disabled>
-              <i class="fas fa-download mr-1"></i> 下載 Excel
+              <span aria-hidden="true">⬇️</span> 下載 Excel
             </button>
           </div>
         </div>
@@ -247,7 +246,7 @@
             </tbody>
           </table>
           <div id="emptyState" class="absolute inset-0 flex items-center justify-center text-gray-400 flex-col pointer-events-none">
-            <i class="fas fa-file-excel text-6xl mb-4 opacity-20"></i>
+            <span aria-hidden="true">📊</span>
             <p>等待資料輸入...</p>
           </div>
         </div>
@@ -670,17 +669,17 @@
               <td class="px-4 py-2 border-b flex items-center space-x-2">
                 <!-- 開啟連結 (自動標記為已發送) -->
                 <a href="${row['generatedLink']}" target="_blank" rel="noopener noreferrer" onclick="markAsSent(${row._id})" class="btn-primary px-3 py-1 rounded text-xs no-underline flex items-center font-medium shadow-sm">
-                  <i class="fab fa-whatsapp mr-1"></i> 開啟
+                  <span aria-hidden="true">💬</span> 開啟
                 </a>
 
                 <!-- 複製按鈕 -->
                 <button onclick="copyLink('${row['generatedLink']}', this)" class="btn-copy px-2 py-1 rounded text-xs border" title="複製連結">
-                  <i class="fas fa-copy"></i>
+                  <span aria-hidden="true">📋</span>
                 </button>
 
                 <!-- 手動切換發送標記按鈕 -->
                 <button onclick="toggleSent(${row._id})" class="text-xs px-2 py-1 rounded border transition flex items-center ${isSent ? 'bg-green-100 text-green-700 border-green-300 font-semibold' : 'bg-gray-100 text-gray-500 border-gray-200 hover:bg-gray-200'}">
-                  <i class="fas ${isSent ? 'fa-check-circle text-green-600' : 'fa-circle text-gray-400'} mr-1"></i>
+                  <span aria-hidden="true">•</span>
                   ${isSent ? '已發送' : '未發送'}
                 </button>
               </td>`;
@@ -830,7 +829,7 @@
     window.copyLink = function(text, btnElement) {
       navigator.clipboard.writeText(text).then(() => {
         const originalHTML = btnElement.innerHTML;
-        btnElement.innerHTML = '<i class="fas fa-check"></i>';
+        btnElement.innerHTML = '<span aria-hidden="true">✓</span>';
         btnElement.classList.add('copied');
         
         setTimeout(() => {

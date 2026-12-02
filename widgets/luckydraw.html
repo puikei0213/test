@@ -3,36 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一鍵抽籤排序工具</title>
-    
-    <!-- 引入 Tailwind CSS 以設定樣式 -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- 引入 FontAwesome 圖示庫 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- 引入 React 和 ReactDOM -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    
-    <!-- 引入 Babel 讓瀏覽器即時編譯 JSX (已更新至支援新語法的版本) -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    
-    <!-- 引入 SheetJS 處理 Excel 檔案 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <title>一鍵抽籤排序工具 | 配記</title>
     <link rel="stylesheet" href="widget-shell.css">
+    <script src="vendor/xlsx.full.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #F1F5F9; color: #1E293B; font-family: "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif; }
+        .wrap { max-width: 880px; margin: 0 auto; padding: 96px 16px 48px; }
+        .head { text-align: center; margin-bottom: 28px; }
+        .head .icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: #E3EFFA; border-radius: 50%; font-size: 1.8rem; margin-bottom: 12px; }
+        .head h1 { margin: 0 0 8px; font-size: 1.8rem; }
+        .head p { margin: 0; color: #64748B; line-height: 1.6; }
+        .error { display: none; background: #FEF2F2; border-left: 4px solid #EF4444; color: #B91C1C; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; }
+        .error.show { display: block; }
+        .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(15,23,42,0.05); }
+        .steps { display: flex; background: #F8FAFC; border-bottom: 1px solid #EEF2F7; }
+        .steps div { flex: 1; text-align: center; padding: 14px 4px; font-size: 0.9rem; font-weight: 600; color: #94A3B8; }
+        .steps div.active { color: #1B75BC; }
+        .card-body { padding: 26px; }
+        .upload-zone { display: block; border: 2px dashed #CBD5E1; border-radius: 16px; padding: 46px 20px; text-align: center; cursor: pointer; transition: 0.2s; }
+        .upload-zone:hover { border-color: #1B75BC; background: #F0F7FE; }
+        .upload-zone .big { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+        .upload-zone h3 { margin: 0 0 6px; font-size: 1.05rem; }
+        .upload-zone p { margin: 0; color: #64748B; font-size: 0.9rem; }
+        .upload-zone .hint { margin-top: 12px; font-size: 0.8rem; color: #94A3B8; }
+        .info-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #EFF6FF; border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; }
+        .info-bar.ok { background: #F0FDF4; }
+        .info-bar h3 { margin: 0; font-size: 1rem; }
+        .info-bar p { margin: 4px 0 0; font-size: 0.88rem; color: #475569; }
+        .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .pk-btn.green { background: linear-gradient(135deg, #22C55E, #16A34A); box-shadow: 0 8px 20px rgba(34,197,94,0.35); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .tbl-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 12px; }
+        th { background: #F8FAFC; text-align: left; padding: 10px 16px; font-size: 0.78rem; letter-spacing: 0.5px; color: #334155; white-space: nowrap; border-bottom: 1px solid #E2E8F0; }
+        td { padding: 10px 16px; white-space: nowrap; border-bottom: 1px solid #F1F5F9; color: #475569; }
+        tr:last-child td { border-bottom: none; }
+        .tbl-note { font-size: 0.8rem; color: #94A3B8; text-align: center; margin-top: 8px; }
+        h4.tbl-title { margin: 0 0 10px; font-size: 0.95rem; }
+        .drawing { text-align: center; padding: 52px 16px; background: #F0F7FE; border: 1px solid #DBEAFE; border-radius: 16px; }
+        .spinner { width: 54px; height: 54px; margin: 0 auto 20px; border: 6px solid #BFDBFE; border-top-color: #1B75BC; border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .drawing h3 { margin: 0 0 14px; font-size: 1.2rem; }
+        .drawing .cycling { font-size: 2.2rem; font-weight: 900; color: #1B75BC; min-height: 1.3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .foot { text-align: center; color: #94A3B8; font-size: 0.88rem; margin-top: 26px; }
+        .hidden { display: none !important; }
+    </style>
     <link rel="manifest" href="../manifest.json">
 </head>
 <body>
-    
+
     <div class="pk-topbar">
         <a href="../tools.html" class="pk-nav-btn">← 小工具</a>
         <button class="pk-nav-btn" onclick="document.getElementById('pkModal').classList.add('show')">ℹ️ 說明書</button>
     </div>
+
     <div class="pk-modal-overlay" id="pkModal">
         <div class="pk-modal-content">
             <h2>🗂 一鍵抽籤排序工具（行政用）</h2>
-            <p><strong>用途：</strong>將名單 Excel／CSV 上載，系統隨機洗牌並加上「抽籤次序」，再匯出新 Excel，全程喺你部裝置處理，檔案唔會上傳任何伺服器。</p>
+            <p><strong>用途：</strong>將名單 Excel／CSV 上載，系統隨機洗牌並加上「抽籤次序」，再匯出新 Excel，全程喺你部裝置處理，檔案唔會上傳任何伺服器，冇 WiFi 都用得。</p>
             <ul>
                 <li><strong>活動入籤抽籤：</strong> 報名人數多過名額嗰陣，公平抽出入選次序同後補次序，有檔案紀錄可稽。</li>
                 <li><strong>次序編排：</strong> 表演出場序、攤位位置、面見／領取物資先後，一次過隨機排好。</li>
@@ -42,341 +70,196 @@
             <button class="pk-modal-close" onclick="document.getElementById('pkModal').classList.remove('show')">明白，開始！</button>
         </div>
     </div>
-    <!-- React 應用程式會掛載到這個 div 中 -->
-    <div id="root"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
+    <div class="wrap">
+        <div class="head">
+            <span class="icon">🔀</span>
+            <h1>一鍵抽籤排序工具</h1>
+            <p>上載包含名單的 Excel 或 CSV 檔案，系統將會隨機打亂所有資料並排列出抽籤次序，最後可一鍵匯出結果。</p>
+        </div>
 
-        function App() {
-            const [step, setStep] = useState(1); 
-            const [isDrawing, setIsDrawing] = useState(false);
-            const [currentDrawText, setCurrentDrawText] = useState('');
-            
-            const [fileName, setFileName] = useState('');
-            const [headers, setHeaders] = useState([]);
-            const [rows, setRows] = useState([]);
-            
-            const [shuffledHeaders, setShuffledHeaders] = useState([]);
-            const [shuffledRows, setShuffledRows] = useState([]);
-            
-            const [error, setError] = useState('');
-            const fileInputRef = useRef(null);
+        <div class="error" id="errorBox"></div>
 
-            const handleFileUpload = (e) => {
-                setError('');
-                const file = e.target.files[0];
-                if (!file) return;
+        <div class="card">
+            <div class="steps">
+                <div id="stepTag1" class="active">1. 上載名單</div>
+                <div id="stepTag2">2. 預覽及抽籤</div>
+                <div id="stepTag3">3. 完成及匯出</div>
+            </div>
+            <div class="card-body">
 
-                const fileExt = file.name.split('.').pop().toLowerCase();
-                if (!['xlsx', 'xls', 'csv'].includes(fileExt)) {
-                    setError('請上載支援的檔案格式 (.xlsx, .xls, .csv)');
-                    return;
-                }
+                <!-- Step 1 -->
+                <div id="step1">
+                    <label class="upload-zone">
+                        <span class="big">📊</span>
+                        <h3>點擊選擇檔案</h3>
+                        <p>支援 .xlsx, .xls, .csv 檔案</p>
+                        <p class="hint">注意：第一列將會被視為標題列</p>
+                        <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+                    </label>
+                </div>
 
-                setFileName(file.name);
-
-                const reader = new FileReader();
-                reader.onload = (evt) => {
-                    try {
-                        const data = evt.target.result;
-                        const workbook = window.XLSX.read(data, { type: 'array' });
-                        const firstSheetName = workbook.SheetNames[0];
-                        const worksheet = workbook.Sheets[firstSheetName];
-                        
-                        const jsonData = window.XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
-                        
-                        if (jsonData.length <= 1) {
-                            setError('檔案內容似乎是空的或只有標題列，請檢查檔案內容。');
-                            return;
-                        }
-
-                        const extractedHeaders = jsonData[0];
-                        const extractedRows = jsonData.slice(1).filter(row => 
-                            row.some(cell => cell !== undefined && cell !== null && cell !== "")
-                        );
-
-                        setHeaders(extractedHeaders);
-                        setRows(extractedRows);
-                        setStep(2);
-                    } catch (err) {
-                        console.error(err);
-                        setError('讀取檔案時發生錯誤，請確保檔案格式正確且沒有損壞。');
-                    }
-                };
-                reader.onerror = () => setError('檔案讀取失敗');
-                reader.readAsArrayBuffer(file);
-                
-                if (fileInputRef.current) fileInputRef.current.value = '';
-            };
-
-            const handleShuffle = () => {
-                setIsDrawing(true);
-                
-                let ticks = 0;
-                const maxTicks = 50; 
-                
-                const interval = setInterval(() => {
-                    const randomRow = rows[Math.floor(Math.random() * rows.length)];
-                    const displayText = randomRow ? randomRow.find(cell => cell !== "" && cell !== undefined) : "抽籤中...";
-                    setCurrentDrawText(displayText || "...");
-                    
-                    ticks++;
-                    if (ticks >= maxTicks) {
-                        clearInterval(interval);
-                        finishShuffle();
-                    }
-                }, 50); 
-            };
-
-            const finishShuffle = () => {
-                let array = [...rows];
-                for (let i = array.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [array[i], array[j]] = [array[j], array[i]];
-                }
-
-                const newHeaders = ["抽籤次序", ...headers];
-                const newRows = array.map((row, index) => {
-                    const normalizedRow = headers.map((_, i) => row[i] !== undefined ? row[i] : "");
-                    return [index + 1, ...normalizedRow];
-                });
-
-                setShuffledHeaders(newHeaders);
-                setShuffledRows(newRows);
-                setIsDrawing(false);
-                setStep(3);
-            };
-
-            const handleExport = () => {
-                try {
-                    const wsData = [shuffledHeaders, ...shuffledRows];
-                    const worksheet = window.XLSX.utils.aoa_to_sheet(wsData);
-                    
-                    const wscols = [{ wch: 10 }, ...headers.map(() => ({ wch: 20 }))];
-                    worksheet['!cols'] = wscols;
-
-                    const workbook = window.XLSX.utils.book_new();
-                    window.XLSX.utils.book_append_sheet(workbook, worksheet, "抽籤結果");
-                    
-                    const exportFileName = `抽籤結果_${new Date().toISOString().slice(0,10).replace(/-/g, "")}.xlsx`;
-                    window.XLSX.writeFile(workbook, exportFileName);
-                } catch (err) {
-                    console.error(err);
-                    setError('匯出檔案時發生錯誤。');
-                }
-            };
-
-            const resetTool = () => {
-                setStep(1);
-                setFileName('');
-                setHeaders([]);
-                setRows([]);
-                setShuffledHeaders([]);
-                setShuffledRows([]);
-                setError('');
-            };
-
-            const renderTable = (tableHeaders, tableRows) => {
-                const previewLimit = 100;
-                const previewRows = tableRows.slice(0, previewLimit);
-
-                return (
-                    <div className="w-full">
-                        <div className="overflow-x-auto border border-gray-200 rounded-lg shadow-sm">
-                            <table className="w-full text-sm text-left text-gray-600">
-                                <thead className="text-xs text-gray-700 uppercase bg-gray-50 border-b border-gray-200">
-                                    <tr>
-                                        {tableHeaders.map((header, idx) => (
-                                            <th key={idx} scope="col" className="px-6 py-3 font-semibold whitespace-nowrap">
-                                                {header || `欄位 ${idx + 1}`}
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {previewRows.map((row, rowIdx) => (
-                                        <tr key={rowIdx} className="bg-white border-b hover:bg-gray-50 transition-colors">
-                                            {tableHeaders.map((_, colIdx) => (
-                                                <td key={colIdx} className="px-6 py-4 whitespace-nowrap">
-                                                    {row[colIdx]}
-                                                </td>
-                                            ))}
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                        {tableRows.length > previewLimit && (
-                            <p className="text-xs text-gray-500 mt-2 text-center">
-                                * 僅顯示首 {previewLimit} 筆資料預覽，共 {tableRows.length} 筆資料。匯出時將包含完整資料。
-                            </p>
-                        )}
+                <!-- Step 2 -->
+                <div id="step2" class="hidden">
+                    <div class="drawing hidden" id="drawingBox">
+                        <div class="spinner"></div>
+                        <h3 id="drawingTitle">正在進行隨機大洗牌…</h3>
+                        <div class="cycling" id="cyclingText">…</div>
                     </div>
-                );
-            };
-
-            return (
-                <div className="min-h-screen bg-slate-50 pt-24 pb-8 px-4 sm:px-6 lg:px-8 font-sans">
-                    <div className="max-w-4xl mx-auto">
-                        
-                        <div className="text-center mb-10">
-                            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#E3EFFA] rounded-full mb-4">
-                                <i className="fa-solid fa-shuffle text-3xl text-[#1B75BC]"></i>
+                    <div id="previewBox">
+                        <div class="info-bar">
+                            <div>
+                                <h3>📊 <span id="fileName"></span></h3>
+                                <p id="rowCount"></p>
                             </div>
-                            <h1 className="text-3xl font-bold text-gray-900 mb-2">一鍵抽籤排序工具</h1>
-                            <p className="text-gray-500 max-w-xl mx-auto">
-                                上載包含名單的 Excel 或 CSV 檔案，系統將會隨機打亂所有資料並排列出抽籤次序，最後可一鍵匯出結果。
-                            </p>
-                        </div>
-
-                        {error && (
-                            <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-md flex items-start">
-                                <i className="fa-solid fa-circle-exclamation text-xl text-red-500 mt-0.5 mr-3 flex-shrink-0"></i>
-                                <p className="text-red-700">{error}</p>
-                            </div>
-                        )}
-
-                        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                            <div className="flex border-b border-gray-100 bg-gray-50/50">
-                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step >= 1 ? 'text-[#1B75BC]' : 'text-gray-400'}`}>
-                                    1. 上載名單
-                                </div>
-                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step >= 2 ? 'text-[#1B75BC]' : 'text-gray-400'}`}>
-                                    2. 預覽及抽籤
-                                </div>
-                                <div className={`flex-1 py-4 text-center text-sm font-medium ${step === 3 ? 'text-[#1B75BC]' : 'text-gray-400'}`}>
-                                    3. 完成及匯出
-                                </div>
-                            </div>
-
-                            <div className="p-6 md:p-8">
-                                
-                                {step === 1 && (
-                                    <div className="text-center py-10">
-                                        <label className="cursor-pointer group block max-w-xl mx-auto">
-                                            <div className="border-2 border-dashed border-gray-300 rounded-xl p-12 hover:border-blue-500 hover:bg-blue-50 transition-all duration-200">
-                                                <i className="fa-solid fa-file-excel text-5xl text-gray-400 group-hover:text-blue-500 mx-auto mb-4 block transition-colors"></i>
-                                                <h3 className="text-lg font-semibold text-gray-700 mb-2">點擊選擇檔案</h3>
-                                                <p className="text-sm text-gray-500">支援 .xlsx, .xls, .csv 檔案</p>
-                                                <p className="text-xs text-gray-400 mt-4">注意：第一列將會被視為標題列</p>
-                                            </div>
-                                            <input 
-                                                type="file" 
-                                                className="hidden" 
-                                                accept=".xlsx, .xls, .csv" 
-                                                onChange={handleFileUpload}
-                                                ref={fileInputRef}
-                                            />
-                                        </label>
-                                    </div>
-                                )}
-
-                                {step === 2 && (
-                                    <div className="space-y-6">
-                                        {isDrawing ? (
-                                            <div className="py-20 flex flex-col items-center justify-center space-y-8 bg-blue-50/50 rounded-2xl border border-blue-100">
-                                                <div className="relative">
-                                                    <div className="absolute inset-0 bg-blue-400 rounded-full blur-xl opacity-20 animate-pulse"></div>
-                                                    <i className="fa-solid fa-rotate text-6xl text-[#1B75BC] animate-spin relative z-10"></i>
-                                                </div>
-                                                <div className="text-center space-y-4">
-                                                    <h3 className="text-2xl font-bold text-gray-800">正在為 {rows.length} 筆資料進行隨機大洗牌...</h3>
-                                                    <div className="h-16 flex items-center justify-center overflow-hidden px-4">
-                                                        <span className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 drop-shadow-sm truncate max-w-full">
-                                                            {currentDrawText}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ) : (
-                                            <React.Fragment>
-                                                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-blue-50 p-4 rounded-xl">
-                                                    <div>
-                                                        <h3 className="font-semibold text-blue-900 flex items-center">
-                                                            <i className="fa-solid fa-file-excel mr-2"></i>
-                                                            {fileName}
-                                                        </h3>
-                                                        <p className="text-sm text-blue-700 mt-1">
-                                                            成功讀取 {rows.length} 筆資料
-                                                        </p>
-                                                    </div>
-                                                    <div className="flex gap-2 w-full sm:w-auto">
-                                                        <button 
-                                                            onClick={resetTool}
-                                                            className="px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-full hover:bg-gray-50 flex-1 sm:flex-none flex justify-center items-center"
-                                                        >
-                                                            重新上載
-                                                        </button>
-                                                        <button 
-                                                            onClick={handleShuffle}
-                                                            className="px-6 py-2 text-sm font-bold text-white bg-[#1B75BC] rounded-full hover:bg-[#1666a5] shadow-sm flex-1 sm:flex-none flex justify-center items-center transition-colors"
-                                                        >
-                                                            <i className="fa-solid fa-shuffle mr-2"></i>
-                                                            一鍵抽籤
-                                                        </button>
-                                                    </div>
-                                                </div>
-
-                                                <div>
-                                                    <h4 className="text-sm font-semibold text-gray-700 mb-3">資料預覽（未排序）</h4>
-                                                    {renderTable(headers, rows)}
-                                                </div>
-                                            </React.Fragment>
-                                        )}
-                                    </div>
-                                )}
-
-                                {step === 3 && (
-                                    <div className="space-y-6">
-                                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-green-50 p-4 rounded-xl border border-green-100">
-                                            <div>
-                                                <h3 className="font-semibold text-green-900 flex items-center">
-                                                    <i className="fa-solid fa-circle-check text-green-600 text-xl mr-2"></i>
-                                                    抽籤完成！
-                                                </h3>
-                                                <p className="text-sm text-green-700 mt-1">
-                                                    已為 {rows.length} 筆資料隨機排序，並加上「抽籤次序」。
-                                                </p>
-                                            </div>
-                                            <div className="flex gap-2 w-full sm:w-auto">
-                                                <button 
-                                                    onClick={resetTool}
-                                                    className="px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 rounded-full hover:bg-gray-50 flex-1 sm:flex-none flex justify-center items-center"
-                                                >
-                                                    重新開始
-                                                </button>
-                                                <button 
-                                                    onClick={handleExport}
-                                                    className="px-6 py-2 text-sm font-bold text-white bg-green-600 rounded-full hover:bg-green-700 shadow-sm flex-1 sm:flex-none flex justify-center items-center transition-colors"
-                                                >
-                                                    <i className="fa-solid fa-download mr-2"></i>
-                                                    匯出 Excel
-                                                </button>
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <h4 className="text-sm font-semibold text-gray-700 mb-3">抽籤結果預覽</h4>
-                                            {renderTable(shuffledHeaders, shuffledRows)}
-                                        </div>
-                                    </div>
-                                )}
-
+                            <div class="btn-row">
+                                <button class="pk-btn secondary" style="color:#334155; border-color:#CBD5E1;" onclick="resetTool()">重新上載</button>
+                                <button class="pk-btn" onclick="handleShuffle()">🔀 一鍵抽籤</button>
                             </div>
                         </div>
-
-                        <div className="mt-8 text-center text-sm text-gray-400">
-                            <p>這個工具在您的瀏覽器中運行，檔案不會上傳到任何伺服器，保障您的資料安全。</p>
-                        </div>
-
+                        <h4 class="tbl-title">資料預覽（未排序）</h4>
+                        <div id="previewTable"></div>
                     </div>
                 </div>
-            );
+
+                <!-- Step 3 -->
+                <div id="step3" class="hidden">
+                    <div class="info-bar ok">
+                        <div>
+                            <h3>✅ 抽籤完成！</h3>
+                            <p id="doneCount"></p>
+                        </div>
+                        <div class="btn-row">
+                            <button class="pk-btn secondary" style="color:#334155; border-color:#CBD5E1;" onclick="resetTool()">重新開始</button>
+                            <button class="pk-btn green" onclick="handleExport()">⬇️ 匯出 Excel</button>
+                        </div>
+                    </div>
+                    <h4 class="tbl-title">抽籤結果預覽</h4>
+                    <div id="resultTable"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="foot">這個工具在您的瀏覽器中運行，檔案不會上傳到任何伺服器，保障您的資料安全。</p>
+    </div>
+
+    <script>
+        var headers = [], rows = [], shuffledHeaders = [], shuffledRows = [], fileName = '';
+
+        function showError(msg) {
+            var box = document.getElementById('errorBox');
+            if (!msg) { box.classList.remove('show'); box.textContent = ''; return; }
+            box.textContent = '⚠️ ' + msg;
+            box.classList.add('show');
         }
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        function setStep(n) {
+            [1, 2, 3].forEach(function (i) {
+                document.getElementById('step' + i).classList.toggle('hidden', i !== n);
+                document.getElementById('stepTag' + i).classList.toggle('active', i <= n);
+            });
+        }
+
+        function renderTable(elId, hdrs, data) {
+            var limit = 100;
+            var html = '<div class="tbl-wrap"><table><thead><tr>';
+            hdrs.forEach(function (h, i) { html += '<th>' + escapeHtml(h === '' || h == null ? '欄位 ' + (i + 1) : String(h)) + '</th>'; });
+            html += '</tr></thead><tbody>';
+            data.slice(0, limit).forEach(function (row) {
+                html += '<tr>';
+                hdrs.forEach(function (_, i) { html += '<td>' + escapeHtml(row[i] == null ? '' : String(row[i])) + '</td>'; });
+                html += '</tr>';
+            });
+            html += '</tbody></table></div>';
+            if (data.length > limit) html += '<p class="tbl-note">* 僅顯示首 ' + limit + ' 筆資料預覽，共 ' + data.length + ' 筆資料。匯出時將包含完整資料。</p>';
+            document.getElementById(elId).innerHTML = html;
+        }
+
+        function escapeHtml(s) {
+            return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function (e) {
+            showError('');
+            var file = e.target.files[0];
+            if (!file) return;
+            var ext = file.name.split('.').pop().toLowerCase();
+            if (['xlsx', 'xls', 'csv'].indexOf(ext) < 0) { showError('請上載支援的檔案格式 (.xlsx, .xls, .csv)'); return; }
+            fileName = file.name;
+            var reader = new FileReader();
+            reader.onload = function (evt) {
+                try {
+                    var wb = XLSX.read(evt.target.result, { type: 'array' });
+                    var ws = wb.Sheets[wb.SheetNames[0]];
+                    var json = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+                    if (json.length <= 1) { showError('檔案內容似乎是空的或只有標題列，請檢查檔案內容。'); return; }
+                    headers = json[0];
+                    rows = json.slice(1).filter(function (r) { return r.some(function (c) { return c !== undefined && c !== null && c !== ''; }); });
+                    document.getElementById('fileName').textContent = fileName;
+                    document.getElementById('rowCount').textContent = '成功讀取 ' + rows.length + ' 筆資料';
+                    renderTable('previewTable', headers, rows);
+                    setStep(2);
+                } catch (err) {
+                    showError('讀取檔案時發生錯誤，請確保檔案格式正確且沒有損壞。');
+                }
+            };
+            reader.onerror = function () { showError('檔案讀取失敗'); };
+            reader.readAsArrayBuffer(file);
+            e.target.value = '';
+        });
+
+        function handleShuffle() {
+            document.getElementById('previewBox').classList.add('hidden');
+            var box = document.getElementById('drawingBox');
+            box.classList.remove('hidden');
+            document.getElementById('drawingTitle').textContent = '正在為 ' + rows.length + ' 筆資料進行隨機大洗牌…';
+            var ticks = 0;
+            var int = setInterval(function () {
+                var r = rows[Math.floor(Math.random() * rows.length)];
+                var txt = r ? r.find(function (c) { return c !== '' && c !== undefined && c !== null; }) : '抽籤中…';
+                document.getElementById('cyclingText').textContent = txt || '…';
+                if (++ticks >= 50) { clearInterval(int); finishShuffle(); }
+            }, 50);
+        }
+
+        function finishShuffle() {
+            var arr = rows.slice();
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+            }
+            shuffledHeaders = ['抽籤次序'].concat(headers);
+            shuffledRows = arr.map(function (row, idx) {
+                var norm = headers.map(function (_, i) { return row[i] !== undefined ? row[i] : ''; });
+                return [idx + 1].concat(norm);
+            });
+            document.getElementById('doneCount').textContent = '已為 ' + rows.length + ' 筆資料隨機排序，並加上「抽籤次序」。';
+            renderTable('resultTable', shuffledHeaders, shuffledRows);
+            document.getElementById('drawingBox').classList.add('hidden');
+            document.getElementById('previewBox').classList.remove('hidden');
+            setStep(3);
+        }
+
+        function handleExport() {
+            try {
+                var ws = XLSX.utils.aoa_to_sheet([shuffledHeaders].concat(shuffledRows));
+                ws['!cols'] = [{ wch: 10 }].concat(headers.map(function () { return { wch: 20 }; }));
+                var wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, '抽籤結果');
+                var d = new Date();
+                var stamp = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+                XLSX.writeFile(wb, '抽籤結果_' + stamp + '.xlsx');
+            } catch (err) {
+                showError('匯出檔案時發生錯誤。');
+            }
+        }
+
+        function resetTool() {
+            headers = []; rows = []; shuffledHeaders = []; shuffledRows = []; fileName = '';
+            showError('');
+            setStep(1);
+        }
     </script>
 <script>
 if ('serviceWorker' in navigator) {
