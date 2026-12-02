@@ -24,12 +24,27 @@
     /* 移除所有預設 focus 外框，令介面更乾淨 */
     [contenteditable]:focus { outline: none; }
   </style>
+    <link rel="stylesheet" href="widget-shell.css">
     <link rel="manifest" href="../manifest.json">
 </head>
 <body>
   <!-- React 應用程式的掛載點 -->
   <div id="root"></div>
 
+  
+  <div class="pk-modal-overlay" id="pkModal">
+      <div class="pk-modal-content">
+          <h2>✨ 簡易 MindMap 神器說明</h2>
+          <ul>
+              <li><strong>拖拉：</strong> 拖背景移動成個畫布，拖節點改位置，畫布無限大。</li>
+              <li><strong>編輯：</strong> 㩒一下節點嚟揀選，再㩒文字就改得字；揀選後下面有「新增」（加子分支）同「刪除」。</li>
+              <li><strong>顏色：</strong> 每一層自動轉色，中心主題→第一層→第二層，一眼睇清層級。</li>
+              <li><strong>視角：</strong> 下面工具列可以放大、縮小同置中。</li>
+              <li><strong>出圖：</strong> 右上角「一鍵出圖」會將成張 MindMap 存做 PNG，方便入報告同簡報。</li>
+          </ul>
+          <button class="pk-modal-close" onclick="document.getElementById('pkModal').classList.remove('show')">明白，開始！</button>
+      </div>
+  </div>
   <!-- React 程式碼寫喺度 -->
   <script type="text/babel">
     const { useState, useEffect, useRef, useCallback } = React;
@@ -294,6 +309,7 @@
         <div className="fixed inset-0 w-full flex flex-col bg-[#fafaf9] font-sans text-slate-800 overflow-hidden touch-none z-50">
           
           <div className="bg-white px-4 md:px-6 py-3 md:py-4 shadow-sm border-b border-slate-200 flex justify-between items-center z-20 shrink-0">
+            <div className="flex items-center gap-2"><a href="../tools.html" className="flex items-center gap-1.5 bg-white border border-slate-300 text-slate-600 font-bold text-sm px-3 py-1.5 rounded-full shadow-sm"><svg className="shrink-0" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg> 小工具</a><button onClick={() => document.getElementById('pkModal').classList.add('show')} className="bg-white border border-slate-300 text-slate-600 font-bold text-sm px-3 py-1.5 rounded-full shadow-sm">ℹ️ 說明書</button></div>
             <div>
               <h1 className="text-lg md:text-2xl font-bold flex items-center gap-1 md:gap-2 text-slate-800">
                 <span className="text-amber-500 text-xl md:text-3xl">✨</span> MindMap神器

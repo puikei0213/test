@@ -63,8 +63,27 @@
     .emoji-grid::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
   </style>
     <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="widget-shell.css">
+  <style>body { padding-top: 84px !important; }</style>
 </head>
 <body class="p-4 md:p-8">
+  <div class="pk-topbar">
+      <a href="../tools.html" class="pk-nav-btn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex:none; vertical-align:-2px;"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg> 小工具</a>
+      <button class="pk-nav-btn" onclick="document.getElementById('pkModal').classList.add('show')">ℹ️ 說明書</button>
+  </div>
+  <div class="pk-modal-overlay" id="pkModal">
+      <div class="pk-modal-content">
+          <h2>💬 WhatsApp 連結產生器（行政用）</h2>
+          <p>上載有姓名同電話號碼嘅 Excel 表，工具會即時生成每位聯絡人嘅 WhatsApp 快速連結，㩒一下就開到對話，唔使逐個入電話、加聯絡人。</p>
+          <ul>
+              <li><strong>私隱：</strong> 全部喺你部裝置處理，唔會上傳、唔會留底。</li>
+              <li><strong>格式：</strong> Excel 第一列係標題，要有姓名同電話欄位。</li>
+              <li><strong>用途：</strong> 活動通知、逐個聯絡參加者、跟進提醒最啱用。</li>
+          </ul>
+          <button class="pk-modal-close" onclick="document.getElementById('pkModal').classList.remove('show')">明白，開始！</button>
+      </div>
+  </div>
+
 
   <div class="max-w-6xl mx-auto space-y-6">
     

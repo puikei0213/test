@@ -56,7 +56,7 @@ class WidgetNav extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
             <div class="top-nav-layer" style="position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; z-index: 100; pointer-events: none;">
-                <a href="../tools.html" class="nav-btn" style="pointer-events: auto; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #1e293b; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.2s;">← 小工具</a>
+                <a href="../tools.html" class="nav-btn" style="pointer-events: auto; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #1e293b; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.2s;"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex:none; vertical-align:-2px;"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg> 小工具</a>
                 <button class="nav-btn" onclick="document.getElementById('modal').classList.add('show')" style="pointer-events: auto; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #1e293b; border: none; padding: 10px 20px; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.2s;">ℹ️ 說明書</button>
             </div>
         `;

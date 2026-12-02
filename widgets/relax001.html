@@ -188,12 +188,13 @@
         @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
     <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="widget-shell.css">
 </head>
 <body>
 
-    <div class="top-nav">
-        <a href="../tools.html" class="nav-btn">← 小工具</a>
-        <button class="nav-btn" onclick="toggleInfo()">ℹ️ 說明書</button>
+    <div class="pk-topbar">
+        <a href="../tools.html" class="pk-nav-btn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex:none; vertical-align:-2px;"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg> 小工具</a>
+        <button class="pk-nav-btn" onclick="toggleInfo()">ℹ️ 說明書</button>
     </div>
 
     <div id="ui-layer">
