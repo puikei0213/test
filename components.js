@@ -10,6 +10,7 @@ class PuiKeiNav extends HTMLElement {
     connectedCallback() {
         const currentPath = window.location.pathname;
         const isSector = currentPath.includes('sector.html') ? 'active' : '';
+        const isWall = currentPath.includes('community.html') ? 'active' : '';
         const isTools = currentPath.includes('tools.html') || currentPath.includes('/widgets/') ? 'active' : '';
         const isArticles = currentPath.includes('articles.html') || currentPath.includes('/articles/') ? 'active' : '';
         const isAbout = currentPath.includes('about.html') ? 'active' : ''; // ✨ 新增：判斷關於我們
@@ -24,6 +25,7 @@ class PuiKeiNav extends HTMLElement {
                         <a href="${PUIKEI_BASE}tools.html" class="menu-item ${isTools}">小工具</a>
                         <a href="${PUIKEI_BASE}articles.html" class="menu-item ${isArticles}">文章專欄</a>
                         <a href="${PUIKEI_BASE}sector.html" class="menu-item ${isSector}">社福動向</a>
+                        <a href="${PUIKEI_BASE}community.html" class="menu-item ${isWall}">同工牆</a>
                         <a href="${PUIKEI_BASE}about.html" class="menu-item ${isAbout}">關於我們</a>
                         <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="menu-item">許願池</a>
                     </div>

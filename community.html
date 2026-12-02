@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>同工工具牆 | 配記</title>
+    <meta name="description" content="配記同工工具牆：由香港社福同工推介好用工具，經人手核實精選上牆；另設許願牆收集想要嘅小工具，成為配記嘅研發雷達。">
+
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-app.png">
+
+    <script src="components.js?v=8.3" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=7.7">
+
+    <style>
+        .wall-card.hidden { display: none; }
+        .wall-source { color: #64748B; font-size: 0.9rem; }
+        .verify-note { color: #64748B; font-size: 0.9rem; text-align: center; margin-top: 30px; }
+        .wall-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
+        .wall-tab { border: 2px solid #1B75BC; background: #fff; color: #1B75BC; font-weight: 700; font-size: 1.05rem; padding: 10px 26px; border-radius: 999px; cursor: pointer; }
+        .wall-tab.active { background: #1B75BC; color: #fff; }
+        .like-btn { background: none; border: 1px solid #E2E8F0; border-radius: 999px; padding: 4px 14px; cursor: pointer; font-size: 0.95rem; color: #475569; }
+        .like-btn.liked { border-color: #F472B6; color: #DB2777; background: #FDF2F8; }
+        .status-badge { color: #92400E; background: #FEF3C7; border-radius: 999px; padding: 2px 12px; font-size: 0.85rem; font-weight: 700; }
+        .test-banner { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 12px; padding: 12px 18px; text-align: center; margin-bottom: 28px; font-size: 0.95rem; }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <pui-kei-nav></pui-kei-nav>
+
+    <header class="site-header">
+        <div class="container">
+            <h1 class="brand-title">🧱 同工工具牆</h1>
+            <div class="brand-slogan">同工推介・人手核實・精選上牆</div>
+            <p style="color:#64748B; max-width:640px; margin:14px auto 0;">呢度唔係全自動收錄：每一張卡都經編輯人手核實連結同分類先上牆。推介好工具，或者許願想要咩小工具，都喺呢度。</p>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 60px;">
+
+        <div class="test-banner">🧪 <strong>測試版</strong>：以下係示例卡，用嚟睇版面同玩法；正式版會換上同工投稿，經核實後上牆。</div>
+
+        <div class="wall-tabs">
+            <button class="wall-tab active" data-tab="tools">🛠 工具推介</button>
+            <button class="wall-tab" data-tab="wishes">🌟 許願牆</button>
+        </div>
+
+        <!-- ===== 工具推介 ===== -->
+        <section id="wallTools">
+            <div class="category-filters">
+                <button class="filter-btn active" data-filter="all">全部顯示</button>
+                <button class="filter-btn" data-filter="admin">🗂 行政實務</button>
+                <button class="filter-btn" data-filter="group">🎲 帶組活動</button>
+                <button class="filter-btn" data-filter="design">🎨 文書設計</button>
+                <button class="filter-btn" data-filter="other">✨ 其他</button>
+            </div>
+
+            <div class="articles-grid" id="toolWall">
+
+                <article class="article-card wall-card" data-category="group" data-likekey="padlet">
+                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
+                    <h3>Padlet</h3>
+                    <p class="article-desc">線上互動牆：參加者用手機貼文、貼圖、投票，適合小組分享、意見收集同活動回顧，唔使參加者開帳戶都貼到。</p>
+                    <div class="article-meta">
+                        <button class="like-btn" data-like="padlet">🤍 讚好 <span>0</span></button>
+                        <a href="https://padlet.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
+                    </div>
+                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
+                </article>
+
+                <article class="article-card wall-card" data-category="group" data-likekey="mentimeter">
+                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
+                    <h3>Mentimeter</h3>
+                    <p class="article-desc">即時互動簡報：投票、文字雲、問答即場顯示喺大螢幕，帶組熱身同收集意見一流，參加者入 code 就玩到。</p>
+                    <div class="article-meta">
+                        <button class="like-btn" data-like="mentimeter">🤍 讚好 <span>0</span></button>
+                        <a href="https://www.mentimeter.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
+                    </div>
+                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
+                </article>
+
+                <article class="article-card wall-card" data-category="group" data-likekey="wordwall">
+                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
+                    <h3>Wordwall</h3>
+                    <p class="article-desc">互動遊戲產生器：配對、輪盤、問答等模板套入你嘅題目就出到遊戲，SEN 同兒童小組都啱用。</p>
+                    <div class="article-meta">
+                        <button class="like-btn" data-like="wordwall">🤍 讚好 <span>0</span></button>
+                        <a href="https://wordwall.net" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
+                    </div>
+                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
+                </article>
+
+                <article class="article-card wall-card" data-category="design" data-likekey="canva">
+                    <div class="article-tag" style="background:#F3E8FF; color:#6B21A8;">文書設計</div>
+                    <h3>Canva</h3>
+                    <p class="article-desc">海報、通告、簡報一站式設計，大量免費模板，唔識設計都拉得出見得人嘅活動宣傳品。</p>
+                    <div class="article-meta">
+                        <button class="like-btn" data-like="canva">🤍 讚好 <span>0</span></button>
+                        <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
+                    </div>
+                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
+                </article>
+
+                <article class="article-card wall-card" data-category="admin" data-likekey="smallpdf">
+                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">行政實務</div>
+                    <h3>Smallpdf</h3>
+                    <p class="article-desc">PDF 合併、拆分、轉 Word／圖檔嘅線上工具，處理報名表、通告同報告附件嗰陣慳返唔少時間。</p>
+                    <div class="article-meta">
+                        <button class="like-btn" data-like="smallpdf">🤍 讚好 <span>0</span></button>
+                        <a href="https://smallpdf.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
+                    </div>
+                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
+                </article>
+
+            </div>
+
+            <p class="verify-note">讚好係測試功能：數字只存喺你部裝置，唔會傳去任何伺服器，換機就會清零。正式版會再決定係咪做全站共享讚好。</p>
+        </section>
+
+        <!-- ===== 許願牆 ===== -->
+        <section id="wallWishes" style="display:none;">
+            <div class="articles-grid" id="wishWall">
+
+                <article class="article-card wall-card">
+                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">行政實務</div>
+                    <h3>想要：活動通告產生器</h3>
+                    <p class="article-desc">填活動名、日期、時間、地點同對象，自動砌好一段格式統一嘅通告文字，copy 就貼得去海報同 WhatsApp 群組。</p>
+                    <div class="article-meta">
+                        <span class="status-badge">🔭 研發雷達・收集意見中</span>
+                    </div>
+                    <p class="wall-source">許願：示例卡（測試版）</p>
+                </article>
+
+                <article class="article-card wall-card">
+                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">行政實務</div>
+                    <h3>想要：點名出席小幫手</h3>
+                    <p class="article-desc">開班之前入定名單，逐堂㩒出席，自動計出席率同堂數，唔使再對住 Excel 逐格數。</p>
+                    <div class="article-meta">
+                        <span class="status-badge">🔭 研發雷達・收集意見中</span>
+                    </div>
+                    <p class="wall-source">許願：示例卡（測試版）</p>
+                </article>
+
+                <article class="article-card wall-card">
+                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
+                    <h3>想要：跨堂小組計分排行榜</h3>
+                    <p class="article-desc">成個系列小組逐堂累積分數，有排行榜畀組員追分，唔使每堂重新開過個計分板。</p>
+                    <div class="article-meta">
+                        <span class="status-badge">🔭 研發雷達・收集意見中</span>
+                    </div>
+                    <p class="wall-source">許願：示例卡（測試版）</p>
+                </article>
+
+            </div>
+
+            <p class="verify-note">許願牆唔止係留言板：收集到嘅願望會成為配記小工具嘅研發清單，邊樣多人想要，就優先整邊樣。</p>
+        </section>
+
+        <section style="text-align:center; margin-top: 44px;">
+            <h2 style="margin-bottom: 10px;">你都有好工具／好願望？</h2>
+            <p style="color:#64748B; max-width:560px; margin:0 auto 18px;">填一張表就得，唔使開帳戶。投稿會經人手核實，精選先會上牆，大約逢星期更新一次。</p>
+            <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="margin-right:10px;">🛠 推介工具</a>
+            <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🌟 我要許願</a>
+        </section>
+
+        <p class="verify-note">同工工具牆・測試版（2026年12月）<br>正式版投稿規則：推介請附工具網址同⼀句實用心得；署名可以只寫中心／單位。</p>
+
+    </main>
+
+    <pui-kei-footer></pui-kei-footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 頁籤切換
+            var tabs = document.querySelectorAll('.wall-tab');
+            var secTools = document.getElementById('wallTools');
+            var secWishes = document.getElementById('wallWishes');
+            tabs.forEach(function(tab) {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(function(t) { t.classList.remove('active'); });
+                    tab.classList.add('active');
+                    var which = tab.getAttribute('data-tab');
+                    secTools.style.display = which === 'tools' ? '' : 'none';
+                    secWishes.style.display = which === 'wishes' ? '' : 'none';
+                });
+            });
+
+            // 分類篩選（工具推介）
+            var filterBtns = document.querySelectorAll('#wallTools .filter-btn');
+            var cards = document.querySelectorAll('#toolWall .wall-card');
+            filterBtns.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    var f = btn.getAttribute('data-filter');
+                    cards.forEach(function(card) {
+                        if (f === 'all' || card.getAttribute('data-category') === f) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 本機讚好（只存 localStorage，唔上傳）
+            document.querySelectorAll('.like-btn').forEach(function(btn) {
+                var key = 'puikei_like_' + btn.getAttribute('data-like');
+                var span = btn.querySelector('span');
+                function render() {
+                    var liked = localStorage.getItem(key) === '1';
+                    btn.classList.toggle('liked', liked);
+                    btn.firstChild.textContent = liked ? '❤️ 讚好 ' : '🤍 讚好 ';
+                    span.textContent = liked ? '1' : '0';
+                }
+                btn.addEventListener('click', function() {
+                    if (localStorage.getItem(key) === '1') {
+                        localStorage.removeItem(key);
+                    } else {
+                        localStorage.setItem(key, '1');
+                    }
+                    render();
+                });
+                render();
+            });
+        });
+    </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
