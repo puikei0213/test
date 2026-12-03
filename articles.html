@@ -21,10 +21,8 @@
         .articles-stats { margin-top: 10px; font-weight: 700; color: #1B75BC; letter-spacing: 0.04em; }
         .article-filters { margin: 26px 0 6px; display: flex; flex-direction: column; gap: 10px; }
         .af-row { display: flex; flex-wrap: wrap; gap: 8px; }
-        .af-btn, .aud-btn { border: 1px solid #E2E8F0; background: #fff; color: #334155; font-weight: 700; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 0.95rem; }
+        .af-btn { border: 1px solid #E2E8F0; background: #fff; color: #334155; font-weight: 700; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 0.95rem; }
         .af-btn.active { background: #1B75BC; border-color: #1B75BC; color: #fff; }
-        .aud-btn { padding: 6px 14px; font-size: 0.88rem; font-weight: 500; }
-        .aud-btn.active { background: #0F172A; border-color: #0F172A; color: #fff; }
         .article-card.af-hide { display: none; }
     </style>
     <link rel="manifest" href="manifest.json">
@@ -47,15 +45,6 @@
                 <button class="af-btn" data-filter="lesson">活動教案</button>
                 <button class="af-btn" data-filter="tutorial">工具教學</button>
                 <button class="af-btn" data-filter="knowledge">數位知識</button>
-            </div>
-            <div class="af-row af-aud">
-                <button class="aud-btn active" data-aud="all">全部對象</button>
-                <button class="aud-btn" data-aud="elderly">長者</button>
-                <button class="aud-btn" data-aud="children">兒童</button>
-                <button class="aud-btn" data-aud="youth">青年</button>
-                <button class="aud-btn" data-aud="sen">SEN</button>
-                <button class="aud-btn" data-aud="disability">殘疾人士</button>
-                <button class="aud-btn" data-aud="social-worker">社福工作者</button>
             </div>
         </div>
         <p id="artEmpty" style="display:none; text-align:center; color:#64748B; margin:24px 0;">呢個組合暫時未有文章——試吓放寬分類或者對象。</p>
@@ -240,30 +229,20 @@ if ('serviceWorker' in navigator) {
 
     <script>
         (function () {
-            var type = 'all', aud = 'all';
             var cards = document.querySelectorAll('.article-card');
-            function apply() {
-                var shown = 0;
-                cards.forEach(function (c) {
-                    if (c.getAttribute('data-pinned')) { c.classList.remove('af-hide'); return; }
-                    var okT = type === 'all' || c.getAttribute('data-type') === type;
-                    var okA = aud === 'all' || (c.getAttribute('data-audience') || '').split(' ').indexOf(aud) >= 0;
-                    var show = okT && okA;
-                    c.classList.toggle('af-hide', !show);
-                    if (show) shown++;
-                });
-                document.getElementById('artEmpty').style.display = shown === 0 ? '' : 'none';
-            }
             document.querySelectorAll('.af-btn').forEach(function (b) {
                 b.addEventListener('click', function () {
                     document.querySelectorAll('.af-btn').forEach(function (x) { x.classList.remove('active'); });
-                    b.classList.add('active'); type = b.getAttribute('data-filter'); apply();
-                });
-            });
-            document.querySelectorAll('.aud-btn').forEach(function (b) {
-                b.addEventListener('click', function () {
-                    document.querySelectorAll('.aud-btn').forEach(function (x) { x.classList.remove('active'); });
-                    b.classList.add('active'); aud = b.getAttribute('data-aud'); apply();
+                    b.classList.add('active');
+                    var type = b.getAttribute('data-filter');
+                    var shown = 0;
+                    cards.forEach(function (c) {
+                        if (c.getAttribute('data-pinned')) { c.classList.remove('af-hide'); return; }
+                        var show = type === 'all' || c.getAttribute('data-type') === type;
+                        c.classList.toggle('af-hide', !show);
+                        if (show) shown++;
+                    });
+                    document.getElementById('artEmpty').style.display = shown === 0 ? '' : 'none';
                 });
             });
         })();

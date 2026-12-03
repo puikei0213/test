@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>我的最愛 | 配記</title>
+    <meta name="description" content="配記我的最愛：你收藏嘅常用工具，一次集中查看。收藏只保存在這個瀏覽器內，不需要登入，也不會上傳你的使用紀錄。">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-app.png">
+    <script src="components.js?v=8.3" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7.7">
+    <style>
+        .card { position: relative; }
+        .fav-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(15,23,42,0.08); background: rgba(255,255,255,0.94); color: #94A3B8; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.14); z-index: 3; }
+        .fav-btn.active { color: #E11D48; }
+        .fav-cat { display: inline-block; font-size: 0.82rem; font-weight: 700; color: #1B75BC; background: #E3EFFA; border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
+        .fav-empty { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 56px 24px; text-align: center; }
+        .fav-empty h2 { font-size: 1.6rem; font-weight: 900; margin: 16px 0 8px; }
+        .fav-empty p { color: #64748B; margin-bottom: 22px; }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <pui-kei-nav></pui-kei-nav>
+    <header class="site-header">
+        <div class="container">
+            <div class="brand-slogan" style="letter-spacing:0.3em; font-weight:900; color:#64748B;">我的最愛</div>
+            <h1 class="brand-title">常用內容，一次集中查看</h1>
+            <p style="color:#64748B; max-width:640px; margin:14px auto 0;">收藏只會保存在這個瀏覽器內，不需要登入，也不會上傳你的使用紀錄。</p>
+        </div>
+    </header>
+    <main class="container" style="padding-bottom: 60px;">
+        <div class="fav-empty" id="favEmpty">
+            <svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#E11D48" stroke-width="1.8" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg>
+            <h2>尚未加入任何最愛</h2>
+            <p>在工具卡片按下愛心，即可在這裡快速找到。</p>
+            <a href="tools.html" class="btn" style="display:inline-block;">瀏覽工具庫</a>
+        </div>
+        <div class="grid-container" id="favGrid" style="display:none;"></div>
+    </main>
+    <pui-kei-footer></pui-kei-footer>
+    <script>
+        var CATALOG = [{"slug": "draw", "name": "幸運號碼抽獎", "desc": "全螢幕大字體，支援 1-100 自訂範圍。", "img": "images/thumbs-draw.webp", "cat": "抽籤與分組"}, {"slug": "whatsapp", "name": "WhatsApp 連結", "desc": "輸入電話，自動生成連結方便發送。", "img": "images/thumbs-whatsapp.webp", "cat": "實用行政"}, {"slug": "ppt_prompt", "name": "「PPT」內容提示詞產生器", "desc": "選擇想要的風格，生成專業提示詞！", "img": "images/thumbs-ppt_prompt.webp", "cat": "實用行政"}, {"slug": "mindmap", "name": "簡易 MindMap 神器", "desc": "拖拉分支、自動擴展嘅心智圖，可匯出高清圖。", "img": "images/thumbs-mindmap.webp", "cat": "實用行政"}, {"slug": "scoreboard", "name": "紅藍大對決計分板", "desc": "㩒畫面加分自動出聲，連倒數計時（可自訂時間）。", "img": "images/thumbs-scoreboard.webp", "cat": "反應計分"}, {"slug": "reaction", "name": "反應速度測試", "desc": "看到綠燈立即按！訓練手眼協調。", "img": "images/thumbs-reaction.webp", "cat": "反應計分"}, {"slug": "traffic", "name": "123 紅綠燈主持版", "desc": "自動隨機轉燈，主持集體遊戲唔使嗌到聲沙。", "img": "images/thumbs-traffic.webp", "cat": "遊戲工具"}, {"slug": "breathe", "name": "4-7-8 呼吸", "desc": "跟隨圓圈縮放深呼吸，放鬆情緒。", "img": "images/thumbs-breathe.webp", "cat": "情緒放鬆"}, {"slug": "color-tracker", "name": "幻彩追蹤", "desc": "鍛鍊手眼協調與視覺專注的反應力挑戰。", "img": "images/thumbs-color-tracker.webp", "cat": "反應計分"}, {"slug": "whiteboard", "name": "網上白板", "desc": "簡單的網上畫板，方便在 iPad 上寫字展示或畫猜。", "img": "images/thumbs-whiteboard.webp", "cat": "遊戲工具"}, {"slug": "relax001", "name": "星塵流體", "desc": "輕滑指尖星塵，AI 專屬聲光療癒，讓疲憊大腦深呼吸。", "img": "images/thumbs-relax001.webp", "cat": "情緒放鬆"}, {"slug": "worry-shredder", "name": "煩惱碎紙機", "desc": "寫低負面情緒，透過視覺粉碎進行心理外化與釋放。", "img": "images/thumbs-worry-shredder.webp", "cat": "情緒放鬆"}, {"slug": "bubble-icebreaker", "name": "破冰波波池 2.0", "desc": "分類題庫＋自訂題目＋分隊計分，開組熱身必備。", "img": "images/thumbs-bubble-icebreaker.webp", "cat": "遊戲工具"}, {"slug": "mood-palette", "name": "小組心情簽到牆", "desc": "組員逐個調色簽到，砌成全組心情牆再傾偈。", "img": "images/thumbs-mood-palette.webp", "cat": "情緒放鬆"}, {"slug": "group", "name": "隨機分組器", "desc": "輸入名單自動平均分組，公平公正節省時間。", "img": "images/thumbs-group.webp", "cat": "抽籤與分組"}, {"slug": "game_memory", "name": "記憶翻牌遊戲", "desc": "訓練短期記憶，可自訂難度，認知訓練必備。", "img": "images/thumbs-game_memory.webp", "cat": "遊戲工具"}, {"slug": "game_artifact", "name": "數字密碼邏輯推理", "desc": "根據線索推斷 3 位數密碼，訓練邏輯推理與解難能力。", "img": "images/thumbs-game_artifact.webp", "cat": "遊戲工具"}, {"slug": "luckydraw", "name": "一鍵抽籤排序工具", "desc": "行政用：上載名單隨機洗牌排次序，一鍵匯出 Excel。", "img": "images/thumbs-luckydraw.webp", "cat": "實用行政"}, {"slug": "redactor", "name": "離線脫敏器", "desc": "行政用：將紀錄入面嘅身份證、電話、人名一鍵換成代號，本機處理零上傳，仲可以一鍵還原。", "img": "images/thumbs-redactor.webp", "cat": "實用行政"}, {"slug": "life-pulse", "name": "生命波頻", "desc": "敘事輔導工具，用動態波形畫出人生起伏。", "img": "images/thumbs-life-pulse.webp", "cat": "情緒放鬆"}, {"slug": "social-cue-tuner", "name": "社交微調解碼儀", "desc": "用光譜滑桿拆解微表情，幫 SEN 學童讀懂社交線索。", "img": "images/thumbs-social-cue-tuner.webp", "cat": "SEN 支援"}];
+        (function () {
+            var KEY = 'puikei_favorites';
+            function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+            function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+            function render() {
+                var favs = load();
+                var grid = document.getElementById('favGrid');
+                var empty = document.getElementById('favEmpty');
+                var mine = CATALOG.filter(function (c) { return favs.indexOf(c.slug) >= 0; });
+                if (!mine.length) { grid.style.display = 'none'; empty.style.display = ''; return; }
+                empty.style.display = 'none'; grid.style.display = '';
+                grid.innerHTML = mine.map(function (c) {
+                    return '<article class="card">' +
+                        '<button class="fav-btn active" data-fav="' + c.slug + '" aria-label="取消收藏" title="取消收藏"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>' +
+                        '<img class="card-thumb" src="' + c.img + '" alt="' + c.name + '">' +
+                        '<div class="card-content"><span class="fav-cat">' + c.cat + '</span><h3>' + c.name + '</h3><p>' + c.desc + '</p></div>' +
+                        '<a href="widgets/' + c.slug + '.html" class="btn">立即開啟</a></article>';
+                }).join('');
+                grid.querySelectorAll('.fav-btn').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var a = load(); var i = a.indexOf(b.getAttribute('data-fav'));
+                        if (i >= 0) a.splice(i, 1); save(a); render();
+                    });
+                });
+            }
+            render();
+        })();
+    </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); });
+  });
+}
+</script>
+</body>
+</html>

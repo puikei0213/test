@@ -11,6 +11,7 @@ class PuiKeiNav extends HTMLElement {
         const currentPath = window.location.pathname;
         const isSector = currentPath.includes('sector.html') ? 'active' : '';
         const isWall = currentPath.includes('community.html') ? 'active' : '';
+        const isFav = currentPath.includes('favorites.html') ? 'active' : '';
         const isTools = currentPath.includes('tools.html') || currentPath.includes('/widgets/') ? 'active' : '';
         const isArticles = currentPath.includes('articles.html') || currentPath.includes('/articles/') ? 'active' : '';
         const isAbout = currentPath.includes('about.html') ? 'active' : ''; // ✨ 新增：判斷關於我們
@@ -26,6 +27,7 @@ class PuiKeiNav extends HTMLElement {
                         <a href="${PUIKEI_BASE}articles.html" class="menu-item ${isArticles}">文章專欄</a>
                         <a href="${PUIKEI_BASE}sector.html" class="menu-item ${isSector}">社福動向</a>
                         <a href="${PUIKEI_BASE}community.html" class="menu-item ${isWall}">同工牆</a>
+                        <a href="${PUIKEI_BASE}favorites.html" class="menu-item ${isFav}">我的最愛 <span id="navFavCount" style="display:inline-block; min-width:20px; text-align:center; background:#C22744; color:#fff; border-radius:999px; font-size:0.78rem; font-weight:700; padding:1px 6px; vertical-align:2px;">0</span></a>
                         <a href="${PUIKEI_BASE}about.html" class="menu-item ${isAbout}">關於我們</a>
                         <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="menu-item">許願池</a>
                     </div>
@@ -86,3 +88,12 @@ customElements.define('pui-kei-nav', PuiKeiNav);
 customElements.define('pui-kei-footer', PuiKeiFooter);
 customElements.define('widget-nav', WidgetNav);
 customElements.define('widget-modal', WidgetModal);
+
+// 我的最愛數量徽章
+document.addEventListener('DOMContentLoaded', function () {
+    try {
+        var n = JSON.parse(localStorage.getItem('puikei_favorites') || '[]').length;
+        var el = document.getElementById('navFavCount');
+        if (el) el.textContent = n;
+    } catch (e) {}
+});
