@@ -53,6 +53,27 @@
         .fav-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(15,23,42,0.08); background: rgba(255,255,255,0.94); color: #94A3B8; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.14); z-index: 3; transition: transform 0.15s ease, color 0.15s ease; }
         .fav-btn:active { transform: scale(0.86); }
         .fav-btn.active { color: #E11D48; }
+    
+        /* 輕量版：標語＋數字帶＋精選榜 */
+        .pk-slogan { font-weight: 900; font-size: clamp(24px, 4.6vw, 40px); color: #0F172A; margin: 14px 0 4px; letter-spacing: 0.02em; }
+        .pk-slogan span { color: #38BDF8; margin: 0 4px; }
+        .pk-stats-band { background: #fff; border-bottom: 1px solid #E2E8F0; padding: 30px 0 22px; }
+        .pk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; }
+        .pk-stat b { display: block; font-size: clamp(34px, 5.4vw, 54px); font-weight: 900; line-height: 1.05; color: #0F172A; }
+        .pk-stat b em { font-style: normal; color: #1B75BC; }
+        .pk-stat span { color: #64748B; font-weight: 700; font-size: 0.95rem; }
+        .pk-stats-note { text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 16px; }
+        @media (max-width: 640px) { .pk-stats { grid-template-columns: repeat(2, 1fr); } }
+        .pk-pick-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .pk-pick { display: flex; align-items: center; gap: 18px; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 14px 20px; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .pk-pick:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -10px rgba(15,23,42,0.15); }
+        .pk-pick-rank { font-size: 2.4rem; font-weight: 900; color: #E2E8F0; line-height: 1; min-width: 0.8em; text-align: center; }
+        .pk-pick img { width: 104px; height: 78px; object-fit: cover; border-radius: 10px; flex: none; }
+        .pk-pick-body { display: flex; flex-direction: column; gap: 3px; text-align: left; }
+        .pk-pick-body strong { color: #0F172A; font-size: 1.12rem; }
+        .pk-pick-body small { color: #64748B; font-size: 0.92rem; line-height: 1.55; }
+        .pk-pick-tag { margin-left: auto; flex: none; font-weight: 900; color: #B45309; background: #FEF3C7; padding: 5px 13px; border-radius: 999px; font-size: 0.82rem; }
+        @media (max-width: 640px) { .pk-pick { flex-wrap: wrap; } .pk-pick-tag { margin-left: 0; } }
     </style>
     <link rel="manifest" href="manifest.json">
 </head>
@@ -76,6 +97,7 @@
                 <i class="fas fa-toolbox text-blue-500 mr-2"></i>社福界專屬・免安裝工具箱
             </div>
             <h1 class="hero-headline">一按即用的數碼活動百寶袋</h1>
+            <div class="pk-slogan">即開即用<span>・</span>離線都得<span>・</span>唔留資料</div>
             <p class="brand-story">
                 <span class="story-line">無須下載，即開即用。</span>
                 <span class="story-line">助你輕鬆帶領活動，實踐「配合己用，己得所用」。</span>
@@ -87,6 +109,18 @@
             </div>
         </div>
     </header>
+    <section class="pk-stats-band">
+        <div class="container">
+            <div class="pk-stats">
+                <div class="pk-stat"><b>21<em>個</em></b><span>即開即用小工具</span></div>
+                <div class="pk-stat"><b>15<em>篇</em></b><span>文章・教案・教學</span></div>
+                <div class="pk-stat"><b>100<em>%</em></b><span>工具離線可用</span></div>
+                <div class="pk-stat"><b>每週</b><span>更新社福動向</span></div>
+            </div>
+            <p class="pk-stats-note">數字為本站內容存量，截至 2026 年 12 月 3 日。配記不追蹤使用者，所以冇「使用人次」呢啲數字——呢度只有老實數。</p>
+        </div>
+    </section>
+
 
     <main class="container">
         
@@ -317,6 +351,33 @@
             <button id="loadMoreWidgetsBtn" class="btn-load-more">查看更多工具 ↓</button>
         </div>
         
+        
+        <section class="articles-section pk-picks">
+            <div class="section-header">
+                <h2 class="section-title">⭐ 編輯精選</h2>
+                <p style="text-align:center; color:#64748B;">編輯選，唔係扮人氣榜</p>
+            </div>
+            <div class="pk-pick-list">
+                <a class="pk-pick" href="widgets/redactor.html">
+                    <span class="pk-pick-rank">1</span>
+                    <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
+                    <span class="pk-pick-body"><strong>離線脫敏器</strong><small>行政用：紀錄入面嘅身份證、電話、人名一鍵換成代號，本機處理零上傳，仲可以一鍵還原。</small></span>
+                    <span class="pk-pick-tag">最新工具</span>
+                </a>
+                <a class="pk-pick" href="widgets/scoreboard.html">
+                    <span class="pk-pick-rank">2</span>
+                    <img src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
+                    <span class="pk-pick-body"><strong>紅藍大對決計分板</strong><small>㩒畫面加分自動出聲，連倒數計時（可自訂時間）。</small></span>
+                    <span class="pk-pick-tag">帶組必備</span>
+                </a>
+                <a class="pk-pick" href="widgets/luckydraw.html">
+                    <span class="pk-pick-rank">3</span>
+                    <img src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
+                    <span class="pk-pick-body"><strong>一鍵抽籤排序工具</strong><small>行政用：上載名單隨機洗牌排次序，一鍵匯出 Excel。</small></span>
+                    <span class="pk-pick-tag">行政慳時</span>
+                </a>
+            </div>
+        </section>
         <section class="articles-section" id="sector" style="margin-top: 10px;">
             <h2 class="section-title">📡 社福動向（最新）</h2>
             <div class="articles-grid">
