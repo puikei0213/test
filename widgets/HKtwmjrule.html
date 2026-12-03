@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="vendor/tailwind.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -332,7 +332,7 @@
             if (!fileName) return '';
             
             // 加入了 bg-slate-200 象牙白底色及邊框，大幅提升暗黑背景下的對比度與立體感
-            return `<img src="https://cdn.jsdelivr.net/gh/FluffyStuff/riichi-mahjong-tiles@master/Regular/${fileName}.svg" alt="${tileCode}" class="w-5 h-7 sm:w-6 sm:h-[34px] inline-block shadow-sm rounded-[3px] bg-slate-200 border border-slate-400" />`;
+            return `<img src="tiles/Regular/${fileName}.svg" alt="${tileCode}" class="w-5 h-7 sm:w-6 sm:h-[34px] inline-block shadow-sm rounded-[3px] bg-slate-200 border border-slate-400" />`;
         }
 
         const container = document.getElementById('rulesContainer');
