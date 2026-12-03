@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>離線脫敏器 | 配記</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="widget-shell.css">
+  <style>
+    body { padding-top: 84px !important; background: #f1f5f9; margin: 0; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 48px; }
+    h1.page-title { text-align: center; color: var(--pk-ink); font-size: clamp(1.5rem, 5vw, 2rem); margin: 8px 0 4px; }
+    .subtitle { text-align: center; color: #64748b; margin: 0 0 20px; line-height: 1.6; }
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); padding: 20px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--pk-ink); }
+    textarea {
+      width: 100%; box-sizing: border-box; border: 1.5px solid #e2e8f0; border-radius: 12px;
+      padding: 12px; font-size: 1rem; line-height: 1.6; font-family: inherit; resize: vertical;
+      background: #fbfdff;
+    }
+    textarea:focus { outline: none; border-color: var(--pk-blue); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .checks { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 4px; }
+    .checks label { display: inline-flex; gap: 6px; align-items: center; font-size: 0.95rem; color: var(--pk-ink); cursor: pointer; }
+    .checks input { width: 18px; height: 18px; accent-color: var(--pk-blue); }
+    .term-input { flex: 1; min-width: 200px; border: 1.5px solid #e2e8f0; border-radius: 999px; padding: 10px 16px; font-size: 0.95rem; font-family: inherit; }
+    .term-input:focus { outline: none; border-color: var(--pk-blue); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { background: #e0f2fe; color: #075985; border-radius: 999px; padding: 5px 8px 5px 14px; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .chip button { background: none; border: none; color: #075985; font-size: 1rem; cursor: pointer; padding: 0 4px; line-height: 1; }
+    .hint { font-size: 0.85rem; color: #94a3b8; margin-top: 8px; line-height: 1.5; }
+    .warn {
+      background: #fef3c7; border: 1px solid #fcd34d; color: #92400e;
+      border-radius: 12px; padding: 12px 14px; font-size: 0.92rem; line-height: 1.6; margin-bottom: 18px;
+    }
+    .stats { font-size: 0.92rem; color: #475569; margin-top: 10px; min-height: 1.2em; }
+    table.map { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    table.map th, table.map td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; word-break: break-all; }
+    table.map th { color: #64748b; font-weight: 600; }
+    .code { font-weight: 700; color: var(--pk-blue); white-space: nowrap; }
+    .empty-note { color: #94a3b8; font-size: 0.92rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .copied-tip { font-size: 0.88rem; color: #059669; opacity: 0; transition: opacity 0.2s; }
+    .copied-tip.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="pk-topbar">
+      <a href="../tools.html" class="pk-nav-btn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex:none; vertical-align:-2px;"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg> 小工具</a>
+      <button class="pk-nav-btn" onclick="document.getElementById('pkModal').classList.add('show')">ℹ️ 說明書</button>
+  </div>
+  <div class="pk-modal-overlay" id="pkModal">
+      <div class="pk-modal-content">
+          <h2>🛡️ 離線脫敏器</h2>
+          <p>將個案紀錄、會議紀錄入面嘅個人資料（身份證、電話、電郵、自訂人名）一鍵換成代號，脫敏之後先安心交督導、開會，或者俾 AI 幫手整理摘要。</p>
+          <ul>
+              <li><strong>100% 本機處理：</strong> 所有文字只喺你部裝置運算，唔上傳、唔儲存；對照表只留喺呢一頁嘅記憶體，<strong>關咗頁面即刻清走</strong>。</li>
+              <li><strong>還原功能：</strong> AI 整理完／改完稿之後，將文字貼返入「還原」區，一鍵變返原文。記住：要還原就唔好閂咗呢頁。</li>
+              <li><strong>自訂詞：</strong> 人名、機構名呢啲冇固定格式嘅資料，要自己加入「自訂敏感詞」，工具先會一併遮蔽。</li>
+              <li><strong>唔係 100% 保證：</strong> 自動偵測靠格式規則比對，可能有漏網之魚。交出去之前，務必自己再睇一次全文先好放心。</li>
+          </ul>
+          <button class="pk-modal-close" onclick="document.getElementById('pkModal').classList.remove('show')">明白，開始！</button>
+      </div>
+  </div>
+
+  <div class="wrap">
+    <h1 class="page-title">🛡️ 離線脫敏器</h1>
+    <p class="subtitle">貼上紀錄原文，一鍵將個人資料換成代號。<br>全程本機處理，零上傳、零留底。</p>
+
+    <div class="warn">⚠️ 自動偵測唔係 100% 無漏：人名、地址等冇固定格式嘅資料要靠「自訂敏感詞」先遮到。脫敏後請自己再覆核一次全文，先好交出去。</div>
+
+    <div class="card">
+      <h2>1. 貼上原文</h2>
+      <textarea id="inputText" rows="8" placeholder="例如：個案陳大文（身份證 A123456(7)）今日到中心，聯絡電話 9123 4567，電郵 chantm@example.com……"></textarea>
+      <div class="checks">
+        <label><input type="checkbox" id="chkId" checked> 身份證號碼</label>
+        <label><input type="checkbox" id="chkPhone" checked> 電話號碼</label>
+        <label><input type="checkbox" id="chkEmail" checked> 電郵地址</label>
+      </div>
+      <h2 style="margin-top:18px;">自訂敏感詞（人名／機構名）</h2>
+      <div class="row">
+        <input type="text" id="termInput" class="term-input" placeholder="輸入人名或機構名，按「加入」（可逐個加）">
+        <button class="pk-btn secondary" id="addTermBtn" type="button">＋ 加入</button>
+      </div>
+      <div class="chips" id="termChips"></div>
+      <p class="hint">小貼士：連名帶姓成個加入最穩陣；如果紀錄入面只用姓氏加稱謂（例如「陳先生」），記得另外加埋。</p>
+      <div class="btn-row">
+        <button class="pk-btn" id="redactBtn" type="button">🛡️ 一鍵脫敏</button>
+        <button class="pk-btn danger" id="clearBtn" type="button">清除全部</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. 脫敏後文本</h2>
+      <textarea id="outputText" rows="8" readonly placeholder="脫敏後嘅文本會喺呢度出現，可以成段複製走。"></textarea>
+      <div class="btn-row">
+        <button class="pk-btn" id="copyOutBtn" type="button">📋 複製脫敏文本</button>
+        <span class="copied-tip" id="copyTip1">已複製 ✓</span>
+      </div>
+      <p class="stats" id="statsText"></p>
+    </div>
+
+    <div class="card">
+      <h2>3. 還原對照表（只留喺呢頁，關頁即清）</h2>
+      <div id="mapArea"><p class="empty-note">未有對照資料。做完脫敏之後，代號同原文嘅對照會喺呢度列出。</p></div>
+      <p class="hint">⚠️ 對照表本身就係原文資料，唔好截圖、唔好貼去任何地方。</p>
+    </div>
+
+    <div class="card">
+      <h2>4. 還原原文</h2>
+      <textarea id="restoreInput" rows="6" placeholder="將 AI 處理完／改完稿嘅文本（帶住代號嗰份）貼入嚟。"></textarea>
+      <div class="btn-row">
+        <button class="pk-btn" id="restoreBtn" type="button">↩️ 一鍵還原</button>
+      </div>
+      <textarea id="restoreOutput" rows="6" readonly placeholder="還原後嘅文本會喺呢度出現。" style="margin-top:14px;"></textarea>
+      <div class="btn-row">
+        <button class="pk-btn secondary" id="copyRestoreBtn" type="button">📋 複製還原文本</button>
+        <span class="copied-tip" id="copyTip2">已複製 ✓</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var inputText = document.getElementById('inputText');
+  var outputText = document.getElementById('outputText');
+  var restoreInput = document.getElementById('restoreInput');
+  var restoreOutput = document.getElementById('restoreOutput');
+  var termInput = document.getElementById('termInput');
+  var termChips = document.getElementById('termChips');
+  var statsText = document.getElementById('statsText');
+  var mapArea = document.getElementById('mapArea');
+
+  var customTerms = [];          // 自訂敏感詞
+  var mapping = [];              // [{code, original, type}]
+  var codeByOriginal = {};       // 原文 -> 代號（同一頁內保持一致）
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function renderChips() {
+    termChips.innerHTML = '';
+    customTerms.forEach(function (term, i) {
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+      var label = document.createElement('span');
+      label.textContent = term;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = '×';
+      btn.setAttribute('aria-label', '移除 ' + term);
+      btn.addEventListener('click', function () {
+        customTerms.splice(i, 1);
+        renderChips();
+      });
+      chip.appendChild(label);
+      chip.appendChild(btn);
+      termChips.appendChild(chip);
+    });
+  }
+
+  function addTerm() {
+    var v = termInput.value.trim();
+    if (!v) return;
+    v.split(/[、,，\n]/).forEach(function (part) {
+      var t = part.trim();
+      if (t && customTerms.indexOf(t) === -1) customTerms.push(t);
+    });
+    termInput.value = '';
+    renderChips();
+  }
+
+  document.getElementById('addTermBtn').addEventListener('click', addTerm);
+  termInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addTerm(); }
+  });
+
+  function getCode(original, type, counters) {
+    if (codeByOriginal[original]) return codeByOriginal[original];
+    counters[type] = (counters[type] || 0) + 1;
+    var code = '[' + type + counters[type] + ']';
+    codeByOriginal[original] = code;
+    mapping.push({ code: code, original: original, type: type });
+    return code;
+  }
+
+  function redact() {
+    var text = inputText.value;
+    if (!text.trim()) { alert('請先貼上原文。'); return; }
+    mapping = [];
+    codeByOriginal = {};
+    var counters = {};
+    var out = text;
+
+    // 1) 自訂詞（長嘅先，避免短詞食咗長詞一部分）
+    var terms = customTerms.slice().sort(function (a, b) { return b.length - a.length; });
+    terms.forEach(function (term) {
+      var re = new RegExp(escapeRegExp(term), 'g');
+      out = out.replace(re, function (m) { return getCode(m, '自訂', counters); });
+    });
+
+    // 2) 電郵（喺電話之前做，避免電郵入面嘅數字俾電話規則誤傷）
+    if (document.getElementById('chkEmail').checked) {
+      out = out.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, function (m) {
+        return getCode(m, '電郵', counters);
+      });
+    }
+
+    // 3) 香港身份證：1–2 個英文字母 + 6 位數字 + 校驗位（可連括號）
+    if (document.getElementById('chkId').checked) {
+      out = out.replace(/[A-Za-z]{1,2}[0-9]{6}\s*\(?[0-9Aa]\)?/g, function (m) {
+        return getCode(m, '身份證', counters);
+      });
+    }
+
+    // 4) 香港電話：可連 +852／852 前綴，8 位數字（首位 2/3/5/6/7/8/9），中間可有空格或連字號
+    if (document.getElementById('chkPhone').checked) {
+      out = out.replace(/(?:\+?852[\s-]?)?[2356789][0-9]{3}[\s-]?[0-9]{4}\b/g, function (m) {
+        return getCode(m, '電話', counters);
+      });
+    }
+
+    outputText.value = out;
+    renderMap();
+    if (mapping.length === 0) {
+      statsText.textContent = '冇偵測到符合格式嘅個人資料。人名、地址等要靠自訂敏感詞先遮到，請覆核。';
+    } else {
+      var byType = {};
+      mapping.forEach(function (r) { byType[r.type] = (byType[r.type] || 0) + 1; });
+      var parts = [];
+      Object.keys(byType).forEach(function (t) { parts.push(t + ' ×' + byType[t]); });
+      statsText.textContent = '共遮蔽 ' + mapping.length + ' 項：' + parts.join('、') + '。交出去之前記得再覆核全文。';
+    }
+  }
+
+  function renderMap() {
+    mapArea.innerHTML = '';
+    if (mapping.length === 0) {
+      var p = document.createElement('p');
+      p.className = 'empty-note';
+      p.textContent = '未有對照資料。做完脫敏之後，代號同原文嘅對照會喺呢度列出。';
+      mapArea.appendChild(p);
+      return;
+    }
+    var table = document.createElement('table');
+    table.className = 'map';
+    var thead = document.createElement('tr');
+    ['代號', '原文'].forEach(function (h) {
+      var th = document.createElement('th');
+      th.textContent = h;
+      thead.appendChild(th);
+    });
+    table.appendChild(thead);
+    mapping.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var tdCode = document.createElement('td');
+      tdCode.className = 'code';
+      tdCode.textContent = r.code;
+      var tdOrig = document.createElement('td');
+      tdOrig.textContent = r.original;
+      tr.appendChild(tdCode);
+      tr.appendChild(tdOrig);
+      table.appendChild(tr);
+    });
+    mapArea.appendChild(table);
+  }
+
+  function restore() {
+    var text = restoreInput.value;
+    if (!text.trim()) { alert('請先貼上要還原嘅文本。'); return; }
+    if (mapping.length === 0) { alert('呢一頁未有對照表（可能已經閂過頁或者未做過脫敏），還原唔到。'); return; }
+    var out = text;
+    // 代號連方括號一齊替換，唔會出現 [電話1] 誤傷 [電話10] 嘅問題
+    mapping.forEach(function (r) {
+      out = out.split(r.code).join(r.original);
+    });
+    restoreOutput.value = out;
+  }
+
+  function copyTo(textarea, tipId) {
+    if (!textarea.value) { alert('未有內容可以複製。'); return; }
+    var done = function () {
+      var tip = document.getElementById(tipId);
+      tip.classList.add('show');
+      setTimeout(function () { tip.classList.remove('show'); }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textarea.value).then(done, function () {
+        textarea.select();
+        document.execCommand('copy');
+        done();
+      });
+    } else {
+      textarea.select();
+      document.execCommand('copy');
+      done();
+    }
+  }
+
+  document.getElementById('redactBtn').addEventListener('click', redact);
+  document.getElementById('restoreBtn').addEventListener('click', restore);
+  document.getElementById('copyOutBtn').addEventListener('click', function () { copyTo(outputText, 'copyTip1'); });
+  document.getElementById('copyRestoreBtn').addEventListener('click', function () { copyTo(restoreOutput, 'copyTip2'); });
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    inputText.value = '';
+    outputText.value = '';
+    restoreInput.value = '';
+    restoreOutput.value = '';
+    statsText.textContent = '';
+    mapping = [];
+    codeByOriginal = {};
+    renderMap();
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
