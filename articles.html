@@ -21,6 +21,28 @@
         .articles-stats { margin-top: 10px; font-weight: 700; color: #1B75BC; letter-spacing: 0.04em; }
         .article-filters { margin: 26px 0 6px; display: flex; flex-direction: column; gap: 10px; }
         .af-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .gx-stack { display: block; }
+        .gx-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        @media (max-width: 760px) { .gx-grid { grid-template-columns: 1fr; } }
+        .gx-card, .gx-feature, .gx-pinned { background: #fff; border: 1px solid #E8EDF3; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,23,42,0.06); display: flex; flex-direction: column; padding: 0; align-items: stretch; }
+        .gx-card .gx-media img, .gx-feature .gx-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gx-card .gx-media { display: block; aspect-ratio: 16/9; overflow: hidden; }
+        .gx-feature { flex-direction: row; margin-bottom: 30px; }
+        .gx-feature .gx-media { display: block; flex: 0 0 54%; overflow: hidden; }
+        .gx-feature .gx-body { justify-content: center; }
+        .gx-feature h3 { font-size: 1.7rem !important; }
+        @media (max-width: 760px) { .gx-feature { flex-direction: column; } .gx-feature .gx-media { aspect-ratio: 16/9; } }
+        .gx-pinned { margin-bottom: 30px; border: 2px dashed #BFDBFE; background: #F8FBFF; }
+        .gx-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .gx-top { display: flex; justify-content: space-between; align-items: center; }
+        .gx-type { font-weight: 800; font-size: 0.9rem; border-radius: 8px; padding: 3px 10px; }
+        .gx-date { color: #94A3B8; font-size: 0.9rem; }
+        .gx-card h3, .gx-feature h3, .gx-pinned h3 { font-size: 1.32rem; line-height: 1.45; font-weight: 800; margin: 0; }
+        .gx-desc { color: #64748B; line-height: 1.65; margin: 0; }
+        .gx-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+        .gx-aud { background: #F1F5F9; color: #475569; font-size: 0.88rem; font-weight: 600; border-radius: 8px; padding: 4px 12px; }
+        .gx-read { color: #2563EB; font-weight: 800; text-decoration: none; }
         .af-btn { border: 1px solid #E2E8F0; background: #fff; color: #334155; font-weight: 700; padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 0.95rem; }
         .af-btn.active { background: #1B75BC; border-color: #1B75BC; color: #fff; }
         .article-card.af-hide { display: none; }
@@ -48,174 +70,144 @@
             </div>
         </div>
         <p id="artEmpty" style="display:none; text-align:center; color:#64748B; margin:24px 0;">呢個組合暫時未有文章——試吓放寬分類或者對象。</p>
-        <div class="articles-grid">
-
-                <article class="article-card" data-pinned="1">
-                    <img class="article-thumb" src="images/thumbs-tips-02.webp" alt="分享你的數碼活動教案">
-                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">歡迎投稿</div>
-                    <h3>分享你的數碼活動教案</h3>
-                    <p class="article-desc">如果你有使用這些工具的心得，歡迎投稿！我們會將你的經驗分享給更多同工。</p>
-                    <div class="article-meta">
-                        <span>置頂公告</span>
-                        <a href="articles/tips-02.html" class="read-more">閱讀全文 &rarr;</a>
+        <div class="gx-stack">
+                <article class="article-card gx-pinned" data-pinned="1">
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#DBEAFE; color:#1E40AF;">歡迎投稿</span><span class="gx-date">置頂公告</span></div>
+                        <h3>分享你的數碼活動教案</h3>
+                        <p class="gx-desc">如果你有使用這些工具的心得，歡迎投稿！我們會將你的經驗分享給更多同工。</p>
+                        <div class="gx-foot"><span></span><a href="articles/tips-02.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="elderly">
-                    <img class="article-thumb" src="images/thumbs-tips-15.webp" alt="看不見的守護者：無線電波 AI 如何化解獨居長者的隱私與安全拉鋸？">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>看不見的守護者：無線電波 AI 如何化解獨居長者的隱私與安全拉鋸？</h3>
-                    <p class="article-desc">探討無線電波感測 AI 如何在不裝鏡頭之下守護獨居長者安全，平衡私隱與保障。</p>
-                    <div class="article-meta">
-                        <span>2026/06/14｜對象：長者</span>
-                        <a href="articles/tips-15.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-feature" data-type="knowledge" data-audience="elderly">
+                    <a class="gx-media" href="articles/tips-15.html"><img src="images/thumbs-tips-15.webp" alt="看不見的守護者：無線電波 AI 如何化解獨居長者的隱私與安全拉鋸？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年6月14日</span></div>
+                        <h3>看不見的守護者：無線電波 AI 如何化解獨居長者的隱私與安全拉鋸？</h3>
+                        <p class="gx-desc">探討無線電波感測 AI 如何在不裝鏡頭之下守護獨居長者安全，平衡私隱與保障。</p>
+                        <div class="gx-foot"><span class="gx-aud">長者</span><a href="articles/tips-15.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="social-worker">
-                    <img class="article-thumb" src="images/thumbs-tips-14.webp" alt="當同理心變成罐頭：AI 情緒熱線如何守住危機干預的情感安全網？">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>當同理心變成罐頭：AI 情緒熱線如何守住危機干預的情感安全網？</h3>
-                    <p class="article-desc">討論 AI 情緒支援熱線的角色與界線，以及危機干預中不可取代的人情判斷。</p>
-                    <div class="article-meta">
-                        <span>2026/06/04｜對象：社福工作者</span>
-                        <a href="articles/tips-14.html" class="read-more">閱讀全文 &rarr;</a>
+            </div>
+            <div class="articles-grid gx-grid">
+                <article class="article-card gx-card" data-type="knowledge" data-audience="social-worker">
+                    <a class="gx-media" href="articles/tips-14.html"><img src="images/thumbs-tips-14.webp" alt="當同理心變成罐頭：AI 情緒熱線如何守住危機干預的情感安全網？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年6月4日</span></div>
+                        <h3>當同理心變成罐頭：AI 情緒熱線如何守住危機干預的情感安全網？</h3>
+                        <p class="gx-desc">討論 AI 情緒支援熱線的角色與界線，以及危機干預中不可取代的人情判斷。</p>
+                        <div class="gx-foot"><span class="gx-aud">社福工作者</span><a href="articles/tips-14.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="sen">
-                    <img class="article-thumb" src="images/thumbs-tips-13.webp" alt="客廳即魔法學校：MR 與視覺 AI 如何拯救 SEN 兒童的復康倦怠？">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>客廳即魔法學校：MR 與視覺 AI 如何拯救 SEN 兒童的復康倦怠？</h3>
-                    <p class="article-desc">MR 與視覺 AI 代理為 SEN 兒童復康訓練帶來遊戲化可能，回應復康倦怠問題。</p>
-                    <div class="article-meta">
-                        <span>2026/05/23｜對象：SEN</span>
-                        <a href="articles/tips-13.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="knowledge" data-audience="sen">
+                    <a class="gx-media" href="articles/tips-13.html"><img src="images/thumbs-tips-13.webp" alt="客廳即魔法學校：MR 與視覺 AI 如何拯救 SEN 兒童的復康倦怠？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年5月23日</span></div>
+                        <h3>客廳即魔法學校：MR 與視覺 AI 如何拯救 SEN 兒童的復康倦怠？</h3>
+                        <p class="gx-desc">MR 與視覺 AI 代理為 SEN 兒童復康訓練帶來遊戲化可能，回應復康倦怠問題。</p>
+                        <div class="gx-foot"><span class="gx-aud">SEN</span><a href="articles/tips-13.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="tutorial" data-audience="social-worker">
-                    <img class="article-thumb" src="images/thumbs-tips-12.webp" alt="用 Claude Computer Use 打破社福行政高牆：跨老舊系統自動化實操指南">
-                    <div class="article-tag" style="background:#E3EFFA; color:#1B75BC;">工具教學</div>
-                    <h3>用 Claude Computer Use 打破社福行政高牆：跨老舊系統自動化實操指南</h3>
-                    <p class="article-desc">電腦操控 AI 如何協助同工跨越老舊系統處理行政工作，附實操思路。</p>
-                    <div class="article-meta">
-                        <span>2026/05/21｜對象：社福工作者</span>
-                        <a href="articles/tips-12.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="tutorial" data-audience="social-worker">
+                    <a class="gx-media" href="articles/tips-12.html"><img src="images/thumbs-tips-12.webp" alt="用 Claude Computer Use 打破社福行政高牆：跨老舊系統自動化實操指南" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E3EFFA; color:#1B75BC;">工具教學</span><span class="gx-date">2026年5月21日</span></div>
+                        <h3>用 Claude Computer Use 打破社福行政高牆：跨老舊系統自動化實操指南</h3>
+                        <p class="gx-desc">電腦操控 AI 如何協助同工跨越老舊系統處理行政工作，附實操思路。</p>
+                        <div class="gx-foot"><span class="gx-aud">社福工作者</span><a href="articles/tips-12.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="social-worker">
-                    <img class="article-thumb" src="images/thumbs-tips-11.webp" alt="Google I/O 2026：新一代 Gemini 多模態 AI 對個案紀錄工作的啟示">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>Google I/O 2026：新一代 Gemini 多模態 AI 對個案紀錄工作的啟示</h3>
-                    <p class="article-desc">新一代 Gemini 多模態代理的功能發展，對前線個案紀錄工作流程的可能幫助與限制。</p>
-                    <div class="article-meta">
-                        <span>2026/05/20｜對象：社福工作者</span>
-                        <a href="articles/tips-11.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="knowledge" data-audience="social-worker">
+                    <a class="gx-media" href="articles/tips-11.html"><img src="images/thumbs-tips-11.webp" alt="Google I/O 2026：新一代 Gemini 多模態 AI 對個案紀錄工作的啟示" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年5月20日</span></div>
+                        <h3>Google I/O 2026：新一代 Gemini 多模態 AI 對個案紀錄工作的啟示</h3>
+                        <p class="gx-desc">新一代 Gemini 多模態代理的功能發展，對前線個案紀錄工作流程的可能幫助與限制。</p>
+                        <div class="gx-foot"><span class="gx-aud">社福工作者</span><a href="articles/tips-11.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="elderly">
-                    <img class="article-thumb" src="images/thumbs-tips-10.webp" alt="客廳即醫院：MR 與 AI 如何重塑居家復康？">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>客廳即醫院：MR 與 AI 如何重塑居家復康？</h3>
-                    <p class="article-desc">MR 與 AI 技術走入家居，居家復康服務模式可能出現的變化。</p>
-                    <div class="article-meta">
-                        <span>2026/05/06｜對象：長者</span>
-                        <a href="articles/tips-10.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="knowledge" data-audience="elderly">
+                    <a class="gx-media" href="articles/tips-10.html"><img src="images/thumbs-tips-10.webp" alt="客廳即醫院：MR 與 AI 如何重塑居家復康？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年5月6日</span></div>
+                        <h3>客廳即醫院：MR 與 AI 如何重塑居家復康？</h3>
+                        <p class="gx-desc">MR 與 AI 技術走入家居，居家復康服務模式可能出現的變化。</p>
+                        <div class="gx-foot"><span class="gx-aud">長者</span><a href="articles/tips-10.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="disability">
-                    <img class="article-thumb" src="images/thumbs-tips-09.webp" alt="AI 變身數碼導盲犬：2026 年殘疾人士的活動主權革命">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>AI 變身數碼導盲犬：2026 年殘疾人士的活動主權革命</h3>
-                    <p class="article-desc">AI 輔助工具如何協助殘疾人士更自主地參與活動與日常生活。</p>
-                    <div class="article-meta">
-                        <span>2026/05/02｜對象：殘疾人士</span>
-                        <a href="articles/tips-09.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="knowledge" data-audience="disability">
+                    <a class="gx-media" href="articles/tips-09.html"><img src="images/thumbs-tips-09.webp" alt="AI 變身數碼導盲犬：2026 年殘疾人士的活動主權革命" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年5月2日</span></div>
+                        <h3>AI 變身數碼導盲犬：2026 年殘疾人士的活動主權革命</h3>
+                        <p class="gx-desc">AI 輔助工具如何協助殘疾人士更自主地參與活動與日常生活。</p>
+                        <div class="gx-foot"><span class="gx-aud">殘疾人士</span><a href="articles/tips-09.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="knowledge" data-audience="social-worker">
-                    <img class="article-thumb" src="images/thumbs-tips-08.webp" alt="AI 2.0：當 AI 唔再係工具，而係你的數碼同事">
-                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
-                    <h3>AI 2.0：當 AI 唔再係工具，而係你的數碼同事</h3>
-                    <p class="article-desc">AI 由單次工具走向協作夥伴，同工的工作流程與角色會如何改變。</p>
-                    <div class="article-meta">
-                        <span>2026/05/02｜對象：社福工作者</span>
-                        <a href="articles/tips-08.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="knowledge" data-audience="social-worker">
+                    <a class="gx-media" href="articles/tips-08.html"><img src="images/thumbs-tips-08.webp" alt="AI 2.0：當 AI 唔再係工具，而係你的數碼同事" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#EFE9FB; color:#7C3AED;">數位知識</span><span class="gx-date">2026年5月2日</span></div>
+                        <h3>AI 2.0：當 AI 唔再係工具，而係你的數碼同事</h3>
+                        <p class="gx-desc">AI 由單次工具走向協作夥伴，同工的工作流程與角色會如何改變。</p>
+                        <div class="gx-foot"><span class="gx-aud">社福工作者</span><a href="articles/tips-08.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="lesson" data-audience="children">
-                    <img class="article-thumb" src="images/thumbs-tips-07.webp" alt="不一定要望住螢幕：如何用 AI 幫小朋友學 Coding 邏輯？">
-                    <div class="article-tag" style="background:#E7F0E9; color:#4A7C59;">活動教案</div>
-                    <h3>不一定要望住螢幕：如何用 AI 幫小朋友學 Coding 邏輯？</h3>
-                    <p class="article-desc">用箭頭卡片和故事關卡帶小朋友練習編程邏輯；AI 可協助備課，活動內容仍由帶領者按年齡調整。</p>
-                    <div class="article-meta">
-                        <span>2026/04/24｜對象：兒童</span>
-                        <a href="articles/tips-07.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="lesson" data-audience="children">
+                    <a class="gx-media" href="articles/tips-07.html"><img src="images/thumbs-tips-07.webp" alt="不一定要望住螢幕：如何用 AI 幫小朋友學 Coding 邏輯？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E7F0E9; color:#4A7C59;">活動教案</span><span class="gx-date">2026年4月24日</span></div>
+                        <h3>不一定要望住螢幕：如何用 AI 幫小朋友學 Coding 邏輯？</h3>
+                        <p class="gx-desc">用箭頭卡片和故事關卡帶小朋友練習編程邏輯；AI 可協助備課，活動內容仍由帶領者按年齡調整。</p>
+                        <div class="gx-foot"><span class="gx-aud">兒童</span><a href="articles/tips-07.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="lesson" data-audience="youth">
-                    <img class="article-thumb" src="images/thumbs-tips-06.webp" alt="用 AI 圖像作為青年活動的表達引子">
-                    <div class="article-tag" style="background:#E7F0E9; color:#4A7C59;">活動教案</div>
-                    <h3>用 AI 圖像作為青年活動的表達引子</h3>
-                    <p class="article-desc">以圖像作為可選的對話起點，尊重青年是否參與；文章亦提醒不要把 AI 圖像當成心理評估或輸入個人資料。</p>
-                    <div class="article-meta">
-                        <span>2026/04/23｜對象：青年</span>
-                        <a href="articles/tips-06.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="lesson" data-audience="youth">
+                    <a class="gx-media" href="articles/tips-06.html"><img src="images/thumbs-tips-06.webp" alt="用 AI 圖像作為青年活動的表達引子" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E7F0E9; color:#4A7C59;">活動教案</span><span class="gx-date">2026年4月23日</span></div>
+                        <h3>用 AI 圖像作為青年活動的表達引子</h3>
+                        <p class="gx-desc">以圖像作為可選的對話起點，尊重青年是否參與；文章亦提醒不要把 AI 圖像當成心理評估或輸入個人資料。</p>
+                        <div class="gx-foot"><span class="gx-aud">青年</span><a href="articles/tips-06.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="lesson" data-audience="elderly">
-                    <img class="article-thumb" src="images/thumbs-tips-01.webp" alt="如何利用 iPad 帶領長者進行認知訓練？">
-                    <div class="article-tag" style="background:#E7F0E9; color:#4A7C59;">活動教案</div>
-                    <h3>如何利用 iPad 帶領長者進行認知訓練？</h3>
-                    <p class="article-desc">分享 3 個帶領活動時的小技巧，讓不熟悉科技的長者也能投入數碼遊戲，增加互動樂趣。</p>
-                    <div class="article-meta">
-                        <span>2026/01/12｜對象：長者</span>
-                        <a href="articles/tips-01.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="lesson" data-audience="elderly">
+                    <a class="gx-media" href="articles/tips-01.html"><img src="images/thumbs-tips-01.webp" alt="如何利用 iPad 帶領長者進行認知訓練？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E7F0E9; color:#4A7C59;">活動教案</span><span class="gx-date">2026年1月12日</span></div>
+                        <h3>如何利用 iPad 帶領長者進行認知訓練？</h3>
+                        <p class="gx-desc">分享 3 個帶領活動時的小技巧，讓不熟悉科技的長者也能投入數碼遊戲，增加互動樂趣。</p>
+                        <div class="gx-foot"><span class="gx-aud">長者</span><a href="articles/tips-01.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="tutorial" data-audience="social-worker">
-                    <img class="article-thumb" src="images/thumbs-tips-03.webp" alt="第一次使用 WhatsApp 連結生成器？">
-                    <div class="article-tag" style="background:#E3EFFA; color:#1B75BC;">工具教學</div>
-                    <h3>第一次使用 WhatsApp 連結生成器？</h3>
-                    <p class="article-desc">教你如何將連結發送到 Broadcast List，一次過通知所有會員活動安排。</p>
-                    <div class="article-meta">
-                        <span>2026/01/10｜對象：社福工作者</span>
-                        <a href="articles/tips-03.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="tutorial" data-audience="social-worker">
+                    <a class="gx-media" href="articles/tips-03.html"><img src="images/thumbs-tips-03.webp" alt="第一次使用 WhatsApp 連結生成器？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E3EFFA; color:#1B75BC;">工具教學</span><span class="gx-date">2026年1月10日</span></div>
+                        <h3>第一次使用 WhatsApp 連結生成器？</h3>
+                        <p class="gx-desc">教你如何將連結發送到 Broadcast List，一次過通知所有會員活動安排。</p>
+                        <div class="gx-foot"><span class="gx-aud">社福工作者</span><a href="articles/tips-03.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="lesson" data-audience="disability">
-                    <img class="article-thumb" src="images/thumbs-tips-04.webp" alt="紅藍大對決：適合輪椅使用者的玩法">
-                    <div class="article-tag" style="background:#E7F0E9; color:#4A7C59;">活動教案</div>
-                    <h3>紅藍大對決：適合輪椅使用者的玩法</h3>
-                    <p class="article-desc">不需要跑動，只需要舉手或按鈴，讓行動不便的長者也能享受競技樂趣。</p>
-                    <div class="article-meta">
-                        <span>2026/01/08｜對象：殘疾人士</span>
-                        <a href="articles/tips-04.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="lesson" data-audience="disability">
+                    <a class="gx-media" href="articles/tips-04.html"><img src="images/thumbs-tips-04.webp" alt="紅藍大對決：適合輪椅使用者的玩法" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E7F0E9; color:#4A7C59;">活動教案</span><span class="gx-date">2026年1月8日</span></div>
+                        <h3>紅藍大對決：適合輪椅使用者的玩法</h3>
+                        <p class="gx-desc">不需要跑動，只需要舉手或按鈴，讓行動不便的長者也能享受競技樂趣。</p>
+                        <div class="gx-foot"><span class="gx-aud">殘疾人士</span><a href="articles/tips-04.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-                <article class="article-card" data-type="tutorial" data-audience="social-worker">
-                    <img class="article-thumb" src="images/thumbs-tips-05.webp" alt="如何將配記加到手機主畫面？">
-                    <div class="article-tag" style="background:#E3EFFA; color:#1B75BC;">工具教學</div>
-                    <h3>如何將配記加到手機主畫面？</h3>
-                    <p class="article-desc">主畫面捷徑方便下次開啟；網站支援離線使用，第一次開啟後會自動快取。</p>
-                    <div class="article-meta">
-                        <span>2026/01/05｜對象：社福工作者</span>
-                        <a href="articles/tips-05.html" class="read-more">閱讀全文 &rarr;</a>
+                <article class="article-card gx-card" data-type="tutorial" data-audience="social-worker">
+                    <a class="gx-media" href="articles/tips-05.html"><img src="images/thumbs-tips-05.webp" alt="如何將配記加到手機主畫面？" loading="lazy"></a>
+                    <div class="gx-body">
+                        <div class="gx-top"><span class="gx-type" style="background:#E3EFFA; color:#1B75BC;">工具教學</span><span class="gx-date">2026年1月5日</span></div>
+                        <h3>如何將配記加到手機主畫面？</h3>
+                        <p class="gx-desc">主畫面捷徑方便下次開啟；網站支援離線使用，第一次開啟後會自動快取。</p>
+                        <div class="gx-foot"><span class="gx-aud">社福工作者</span><a href="articles/tips-05.html" class="gx-read">閱讀內容 <span aria-hidden="true">&rarr;</span></a></div>
                     </div>
                 </article>
-
-        </div>
+            </div>
     </main>
 
     <pui-kei-footer></pui-kei-footer>
