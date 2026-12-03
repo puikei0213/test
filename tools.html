@@ -17,6 +17,12 @@
         .card-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
         .article-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
         .card.filter-hide { display: none; }
+    
+        /* 我的最愛 */
+        .card { position: relative; }
+        .fav-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(15,23,42,0.08); background: rgba(255,255,255,0.94); color: #94A3B8; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.14); z-index: 3; transition: transform 0.15s ease, color 0.15s ease; }
+        .fav-btn:active { transform: scale(0.86); }
+        .fav-btn.active { color: #E11D48; }
     </style>
     <link rel="manifest" href="manifest.json">
 </head>
@@ -32,6 +38,7 @@
     <main class="container" style="padding-bottom: 60px;">
         <div class="category-filters">
             <button class="filter-btn active" data-filter="all">全部顯示</button>
+            <button class="filter-btn" data-filter="fav">❤️ 我的最愛</button>
             <button class="filter-btn" data-filter="mini-game">小遊戲</button>
             <button class="filter-btn" data-filter="group">抽獎分組</button>
             <button class="filter-btn" data-filter="game">遊戲工具</button>
@@ -41,8 +48,9 @@
             <button class="filter-btn" data-filter="sen-mental">SEN</button>
         </div>
 
+        <p id="favEmpty" style="display:none; text-align:center; color:#64748B; margin:20px 0 4px;">仲未收藏任何工具——㩒卡片右上角嘅愛心就會加落嚟。收藏只存喺呢部裝置，唔會上傳。</p>
         <div class="grid-container" id="tools">
-            <article class="card" data-category="group">
+            <article class="card" data-category="group"><button class="fav-btn" data-fav="draw" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-draw.webp" alt="幸運號碼抽獎">
                 <div class="card-content">
                     <h3>幸運號碼抽獎</h3>
@@ -50,7 +58,7 @@
                 </div>
                 <a href="widgets/draw.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="utility">
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="whatsapp" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-whatsapp.webp" alt="WhatsApp 連結">
                 <div class="card-content">
                     <h3>WhatsApp 連結</h3>
@@ -58,7 +66,7 @@
                 </div>
                 <a href="widgets/whatsapp.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="utility">
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="ppt_prompt" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-ppt_prompt.webp" alt="「PPT」內容提示詞產生器">
                 <div class="card-content">
                     <h3>「PPT」內容提示詞產生器</h3>
@@ -66,7 +74,7 @@
                 </div>
                 <a href="widgets/ppt_prompt.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="utility">
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="mindmap" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-mindmap.webp" alt="簡易 MindMap 神器">
                 <div class="card-content">
                     <h3>簡易 MindMap 神器</h3>
@@ -74,7 +82,7 @@
                 </div>
                 <a href="widgets/mindmap.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="reaction">
+            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="scoreboard" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
                 <div class="card-content">
                     <h3>紅藍大對決計分板</h3>
@@ -82,7 +90,7 @@
                 </div>
                 <a href="widgets/scoreboard.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="reaction">
+            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="reaction" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-reaction.webp" alt="反應速度測試">
                 <div class="card-content">
                     <h3>反應速度測試</h3>
@@ -90,7 +98,7 @@
                 </div>
                 <a href="widgets/reaction.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="game">
+            <article class="card" data-category="game"><button class="fav-btn" data-fav="traffic" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-traffic.webp" alt="123 紅綠燈主持版">
                 <div class="card-content">
                     <h3>123 紅綠燈主持版</h3>
@@ -98,7 +106,7 @@
                 </div>
                 <a href="widgets/traffic.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="relax">
+            <article class="card" data-category="relax"><button class="fav-btn" data-fav="breathe" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-breathe.webp" alt="4-7-8 呼吸">
                 <div class="card-content">
                     <h3>4-7-8 呼吸</h3>
@@ -106,7 +114,7 @@
                 </div>
                 <a href="widgets/breathe.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="reaction">
+            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="color-tracker" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-color-tracker.webp" alt="幻彩追蹤">
                 <div class="card-content">
                     <h3>幻彩追蹤</h3>
@@ -114,7 +122,7 @@
                 </div>
                 <a href="widgets/color-tracker.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="game">
+            <article class="card" data-category="game"><button class="fav-btn" data-fav="whiteboard" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-whiteboard.webp" alt="網上白板">
                 <div class="card-content">
                     <h3>網上白板</h3>
@@ -122,7 +130,7 @@
                 </div>
                 <a href="widgets/whiteboard.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="relax">
+            <article class="card" data-category="relax"><button class="fav-btn" data-fav="relax001" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-relax001.webp" alt="星塵流體">
                 <div class="card-content">
                     <h3>星塵流體</h3>
@@ -130,7 +138,7 @@
                 </div>
                 <a href="widgets/relax001.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="relax">
+            <article class="card" data-category="relax"><button class="fav-btn" data-fav="worry-shredder" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-worry-shredder.webp" alt="煩惱碎紙機">
                 <div class="card-content">
                     <h3>煩惱碎紙機</h3>
@@ -138,7 +146,7 @@
                 </div>
                 <a href="widgets/worry-shredder.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="game">
+            <article class="card" data-category="game"><button class="fav-btn" data-fav="bubble-icebreaker" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-bubble-icebreaker.webp" alt="破冰波波池 2.0">
                 <div class="card-content">
                     <h3>破冰波波池 2.0</h3>
@@ -146,7 +154,7 @@
                 </div>
                 <a href="widgets/bubble-icebreaker.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="relax">
+            <article class="card" data-category="relax"><button class="fav-btn" data-fav="mood-palette" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-mood-palette.webp" alt="小組心情簽到牆">
                 <div class="card-content">
                     <h3>小組心情簽到牆</h3>
@@ -154,7 +162,7 @@
                 </div>
                 <a href="widgets/mood-palette.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="group">
+            <article class="card" data-category="group"><button class="fav-btn" data-fav="group" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-group.webp" alt="隨機分組器">
                 <div class="card-content">
                     <h3>隨機分組器</h3>
@@ -162,7 +170,7 @@
                 </div>
                 <a href="widgets/group.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="mini-game">
+            <article class="card" data-category="mini-game"><button class="fav-btn" data-fav="game_memory" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-game_memory.webp" alt="記憶翻牌遊戲">
                 <div class="card-content">
                     <h3>記憶翻牌遊戲</h3>
@@ -170,7 +178,7 @@
                 </div>
                 <a href="widgets/game_memory.html" class="btn">立即開啟</a>
             </article>
-            <article class="card" data-category="mini-game">
+            <article class="card" data-category="mini-game"><button class="fav-btn" data-fav="game_artifact" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
             <img class="card-thumb" src="images/thumbs-game_artifact.webp" alt="數字密碼邏輯推理">
             <div class="card-content">
             <h3>數字密碼邏輯推理</h3>
@@ -179,7 +187,7 @@
                 <a href="widgets/game_artifact.html" class="btn">立即開啟</a>
             </article>
             
-           <article class="card" data-category="utility">
+           <article class="card" data-category="utility"><button class="fav-btn" data-fav="luckydraw" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
                 <div class="card-content">
                     <h3>一鍵抽籤排序工具</h3>
@@ -188,7 +196,7 @@
                 <a href="widgets/luckydraw.html" class="btn">立即開啟</a>
             </article>
 
-            <article class="card" data-category="utility">
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="redactor" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-redactor.webp" alt="離線脫敏器">
                 <div class="card-content">
                     <h3>離線脫敏器</h3>
@@ -197,7 +205,7 @@
                 <a href="widgets/redactor.html" class="btn">立即開啟</a>
             </article>
 
-            <article class="card" data-category="relax">
+            <article class="card" data-category="relax"><button class="fav-btn" data-fav="life-pulse" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-life-pulse.webp" alt="生命波頻">
                 <div class="card-content">
                     <h3>生命波頻</h3>
@@ -206,7 +214,7 @@
                 <a href="widgets/life-pulse.html" class="btn">立即開啟</a>
             </article>
 
-            <article class="card" data-category="sen-mental">
+            <article class="card" data-category="sen-mental"><button class="fav-btn" data-fav="social-cue-tuner" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-social-cue-tuner.webp" alt="社交微調解碼儀">
                 <div class="card-content">
                     <h3>社交微調解碼儀</h3>
@@ -218,6 +226,36 @@
         </div>
     </main>
 
+
+    <script>
+        (function () {
+            var KEY = 'puikei_favorites';
+            function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+            function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+            var favs = load();
+            function paint() {
+                document.querySelectorAll('.fav-btn').forEach(function (b) {
+                    var on = favs.indexOf(b.getAttribute('data-fav')) >= 0;
+                    b.classList.toggle('active', on);
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+            }
+            document.querySelectorAll('.fav-btn').forEach(function (b) {
+                b.addEventListener('click', function (ev) {
+                    ev.preventDefault(); ev.stopPropagation();
+                    var id = b.getAttribute('data-fav');
+                    var i = favs.indexOf(id);
+                    if (i >= 0) favs.splice(i, 1); else favs.push(id);
+                    save(favs); paint();
+                    var act = document.querySelector('.filter-btn[data-filter="fav"]');
+                    if (act && act.classList.contains('active')) act.click();
+                });
+            });
+            window.pkGetFavs = function () { return favs.slice(); };
+            paint();
+        })();
+    </script>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const filterBtns = document.querySelectorAll('.filter-btn');
@@ -227,13 +265,19 @@
                     filterBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     const f = btn.getAttribute('data-filter');
+                    let favShown = 0;
                     toolCards.forEach(card => {
-                        if (f === 'all' || card.getAttribute('data-category') === f) {
-                            card.classList.remove('filter-hide');
-                        } else {
-                            card.classList.add('filter-hide');
-                        }
+                        let show;
+                        if (f === 'all') show = true;
+                        else if (f === 'fav') {
+                            const b = card.querySelector('.fav-btn');
+                            show = b && window.pkGetFavs && window.pkGetFavs().indexOf(b.getAttribute('data-fav')) >= 0;
+                            if (show) favShown++;
+                        } else show = card.getAttribute('data-category') === f;
+                        card.classList.toggle('filter-hide', !show);
                     });
+                    const fe = document.getElementById('favEmpty');
+                    if (fe) fe.style.display = (f === 'fav' && favShown === 0) ? '' : 'none';
                 });
             });
         });
