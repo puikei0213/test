@@ -95,6 +95,13 @@ body {
     overflow: hidden;
 }
 
+/* Unified section-page header (2026-12-04) */
+.page-eyebrow { font-size: 0.95rem; letter-spacing: 0.3em; font-weight: 900; color: #64748B; margin-bottom: 16px; }
+.brand-title { font-size: 2rem; font-weight: 900; margin: 0; line-height: 1.3; }
+.page-desc { color: #64748B; max-width: 640px; margin: 16px auto 0; line-height: 1.7; }
+.page-desc.stats { color: #1B75BC; font-weight: 700; letter-spacing: 0.04em; }
+@media (max-width: 768px) { .brand-title { font-size: 1.65rem; } }
+
 .relative-z { position: relative; z-index: 10; }
 .sparkles-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
 .sparkle { position: absolute; opacity: 0; animation: twinkle linear infinite; }
