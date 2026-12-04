@@ -2,7 +2,7 @@
 <html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>美孚青年閣預約系統</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
@@ -24,7 +24,6 @@
         .marquee-content:hover { animation-play-state: paused; }
         @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
     </style>
-    <link rel="manifest" href="../manifest.json">
 </head>
 <body class="bg-slate-50 h-[100dvh] flex flex-col font-sans overflow-hidden">
 
@@ -34,7 +33,7 @@
             <div class="flex items-center gap-1.5 sm:gap-4 shrink-0 max-w-full">
                 <!-- 官方 Logo -->
                 <div onclick="handleLogoClick()" class="bg-white px-1.5 py-1 sm:px-4 sm:py-2 rounded-xl shadow-sm flex items-center shrink-0 cursor-pointer active:scale-95 transition-transform">
-                    <img src="../icons/mflogo.png" alt="BGCA" class="h-6 sm:h-12 md:h-14 object-contain pointer-events-none">
+                    <img src="/icons/mflogo.png" alt="BGCA" class="h-6 sm:h-12 md:h-14 object-contain pointer-events-none">
                 </div>
                 
                 <div class="border-l-2 border-white/30 pl-1.5 sm:pl-4 py-0.5 sm:py-1 shrink-0 flex items-center gap-1.5 sm:gap-4 overflow-hidden">
@@ -44,10 +43,10 @@
                     </div>
                     <!-- IG / FB 按鈕 -->
                     <div class="flex gap-1.5 sm:gap-2 border-l border-white/20 pl-1.5 sm:pl-4 ml-0.5 sm:ml-2 shrink-0">
-                        <a href="https://www.instagram.com/bgca_mf" target="_blank" rel="noopener noreferrer" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 shadow-sm border border-white/20 text-white">
+                        <a href="https://www.instagram.com/bgca_mf" target="_blank" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 shadow-sm border border-white/20 text-white">
                             <i class="fab fa-instagram text-xs sm:text-xl"></i>
                         </a>
-                        <a href="https://www.facebook.com/bgca.mf" target="_blank" rel="noopener noreferrer" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 shadow-sm border border-white/20 text-white">
+                        <a href="https://www.facebook.com/bgca.mf" target="_blank" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-white/30 flex items-center justify-center transition-all hover:scale-110 shadow-sm border border-white/20 text-white">
                             <i class="fab fa-facebook-f text-xs sm:text-xl"></i>
                         </a>
                     </div>
@@ -933,12 +932,5 @@
         
         initDates(); setInterval(updateClock, 1000); updateClock(); syncSchedule();
     </script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('../sw.js').catch(function () {});
-  });
-}
-</script>
 </body>
 </html>
