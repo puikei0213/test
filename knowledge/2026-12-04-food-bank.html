@@ -14,59 +14,79 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css?v=7.7">
     <style>
-        .kb-wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 60px; }
-        .kb-hero { width: 100%; border-radius: 20px; display: block; margin: 26px 0 8px; }
-        .kb-meta { color: #64748B; font-weight: 700; font-size: 0.92rem; margin: 14px 0 6px; }
-        .kb-title { font-size: 2rem; font-weight: 900; line-height: 1.35; color: #0F172A; margin: 0 0 18px; }
-        .kb-points { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 16px; padding: 20px 24px; margin: 0 0 28px; }
-        .kb-points h2 { font-size: 1.05rem; margin: 0 0 10px; color: #9A3412; }
-        .kb-points ul { margin: 0; padding-left: 20px; line-height: 1.8; color: #431407; }
-        .kb-body h2 { font-size: 1.35rem; font-weight: 900; color: #0F172A; margin: 36px 0 12px; }
-        .kb-body p { line-height: 1.9; color: #334155; margin: 0 0 16px; }
-        .kb-timeline { border-left: 3px solid #F59E0B; margin: 8px 0 8px 6px; padding-left: 22px; }
-        .kb-tl-item { position: relative; padding: 0 0 18px; }
-        .kb-tl-item::before { content: ''; position: absolute; left: -31px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: #F59E0B; border: 3px solid #FFF7ED; }
-        .kb-tl-year { font-weight: 900; color: #B45309; }
-        .kb-tl-item p { margin: 2px 0 0; }
-        .kb-sources { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px 24px; margin-top: 36px; }
-        .kb-sources h2 { font-size: 1.05rem; margin: 0 0 10px; }
-        .kb-sources ul { margin: 0; padding-left: 20px; line-height: 1.9; }
-        .kb-sources a { color: #1B75BC; }
-        .kb-foot { color: #94A3B8; font-size: 0.88rem; margin-top: 22px; }
-        .kb-back { display: inline-block; margin-top: 26px; font-weight: 700; color: #1B75BC; text-decoration: none; }
+        body { background: #F8F9FF; }
+        .kb2-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 60px; }
+        .kb2-chip { display: inline-block; background: #1B75BC; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 6px 16px; border-radius: 999px; margin: 30px 0 14px; }
+        .kb2-date { color: #48607D; font-weight: 600; font-size: 0.95rem; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+        .kb2-title { font-size: 36px; line-height: 46px; font-weight: 900; color: #0F172A; margin: 10px 0 8px; }
+        .kb2-meta { color: #48607D; font-size: 0.95rem; margin-bottom: 22px; }
+        .kb2-hero { width: 100%; border-radius: 20px; display: block; }
+        .kb2-points { background: #F2F3FA; border-radius: 16px; padding: 22px 26px; margin: 28px 0 6px; }
+        .kb2-points h2 { font-size: 1.05rem; margin: 0 0 12px; color: #0F172A; }
+        .kb2-points ul { list-style: none; margin: 0; padding: 0; }
+        .kb2-points li { position: relative; padding-left: 22px; line-height: 1.8; color: #334155; margin-bottom: 8px; }
+        .kb2-points li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: #1B75BC; }
+        .kb2-body h2 { font-size: 24px; line-height: 34px; font-weight: 700; color: #0F172A; margin: 40px 0 12px; }
+        .kb2-body p { font-size: 17px; line-height: 31px; color: #334155; margin: 0 0 16px; }
+        .kb2-body strong { color: #0F172A; }
+        .kb2-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 22px; }
+        .kb2-stat { background: #fff; border: 1px solid #C0C7D2; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+        .kb2-stat-num { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 32px; line-height: 36px; font-weight: 700; color: #1B75BC; }
+        .kb2-stat-label { color: #48607D; font-size: 0.88rem; line-height: 1.6; margin-top: 6px; }
+        @media (max-width: 640px) { .kb2-stats { grid-template-columns: 1fr; } .kb2-title { font-size: 30px; line-height: 40px; } }
+        .kb2-timeline { margin: 10px 0 6px 8px; border-left: 2px solid #C0C7D2; padding-left: 26px; }
+        .kb2-tl-item { position: relative; padding-bottom: 24px; }
+        .kb2-tl-item::before { content: ''; position: absolute; left: -33px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #1B75BC; }
+        .kb2-year { display: inline-block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; background: #C3DCFE; color: #005C99; padding: 3px 12px; border-radius: 999px; font-size: 0.92rem; }
+        .kb2-year-now { background: #1B75BC; color: #fff; }
+        .kb2-tl-item h3 { display: inline; font-size: 1.02rem; font-weight: 700; margin-left: 8px; color: #0F172A; }
+        .kb2-tl-item p { color: #64748B; line-height: 1.75; margin: 6px 0 0; font-size: 0.98rem; }
+        .kb2-sources { background: #F2F3FA; border-radius: 16px; padding: 22px 26px; margin-top: 40px; }
+        .kb2-sources h2 { font-size: 1.05rem; margin: 0 0 10px; }
+        .kb2-sources ol { margin: 0; padding-left: 22px; line-height: 1.9; color: #334155; }
+        .kb2-sources a { color: #005C99; }
+        .kb2-foot { color: #94A3B8; font-size: 0.88rem; margin-top: 22px; line-height: 1.7; }
+        .kb2-back { display: inline-block; margin-top: 18px; font-weight: 700; color: #005C99; text-decoration: none; }
     </style>
     <link rel="manifest" href="../manifest.json">
 </head>
 <body>
     <pui-kei-nav></pui-kei-nav>
-    <main class="kb-wrap">
-        <img class="kb-hero" src="../images/knowledge-food-bank.jpg" alt="食物銀行：短期食物援助服務的前世今生">
-        <div class="kb-meta">每日社福知識 ・ 2026年12月4日 ・ 政策解説</div>
-        <h1 class="kb-title">食物銀行：短期食物援助服務的前世今生</h1>
-        <div class="kb-points">
-            <h2>先講要點</h2>
+    <main class="kb2-wrap">
+        <span class="kb2-chip">政策解説</span>
+        <div class="kb2-date">2026.12.04</div>
+        <h1 class="kb2-title">食物銀行：短期食物援助服務的前世今生</h1>
+        <div class="kb2-meta">每日社福知識 ・ 閱讀時間約 6 分鐘</div>
+        <img class="kb2-hero" src="../images/knowledge-food-bank.jpg" alt="食物銀行：短期食物援助服務的前世今生">
+        <div class="kb2-points">
+            <h2>文章要點</h2>
             <ul>
                 <li>政府「短期食物援助服務」由社署委託非政府機構營辦，全港 8 支服務隊按地區分工，費用全免。</li>
                 <li>每次援助不多於 8 星期，食物券與乾糧按 7:3 比例派發；完成一輪援助後，有 6 個月凍結期。</li>
                 <li>制度前身係 2003 年聖雅各福群會開辦嘅眾膳坊——全港第一間食物銀行。</li>
             </ul>
         </div>
-        <div class="kb-body">
+        <div class="kb2-body">
             <h2>由一間民間食物銀行開始</h2>
             <p>2003 年，香港經歷沙士，失業率高企。聖雅各福群會喺嗰年成立眾膳坊，係全港第一間食物銀行，收集食物再免費派俾有需要嘅人，幫手解決三餐不繼嘅燃眉之急。當時呢類服務完全係民間自發，冇政府恆常資助。</p>
             <p>到 2009 年 2 月，社署正式推出短期食物援助服務計劃，委託 5 間非政府機構喺全港推行，將食物援助由民間善舉變成有評估、有標準嘅公共服務。計劃之後逐步擴展，2018 年增至 8 個；2020 年《施政報告》宣布恆常化，預留 4 億 1,500 萬元經常開支，2021 年 8 月起透過整筆撥款津助制度恆常推行，改稱短期食物援助服務隊。</p>
-            <div class="kb-timeline">
-                <div class="kb-tl-item"><span class="kb-tl-year">2003 年</span><p>聖雅各福群會成立眾膳坊，全港第一間食物銀行。</p></div>
-                <div class="kb-tl-item"><span class="kb-tl-year">2009 年 2 月</span><p>社署推出短期食物援助服務計劃，委託 5 間非政府機構推行。</p></div>
-                <div class="kb-tl-item"><span class="kb-tl-year">2011 年</span><p>小寶慈善基金成立惜食堂，走另一條路線：回收業界剩餘食物，煮成飯盒派發。</p></div>
-                <div class="kb-tl-item"><span class="kb-tl-year">2018 年</span><p>服務計劃數目增至 8 個，覆蓋全港各區。</p></div>
-                <div class="kb-tl-item"><span class="kb-tl-year">2021 年 8 月</span><p>服務恆常化，納入整筆撥款津助，成為恆常福利服務。</p></div>
-                <div class="kb-tl-item"><span class="kb-tl-year">今日</span><p>8 支服務隊按地區分工：聖雅各福群會（港島及離島）、香港聖公會福利協會（九龍城、油尖旺；荃灣、葵青、屯門）、循道衛理觀塘社會服務處（觀塘）、香港基督教服務處（深水埗）、仁愛堂（黃大仙、西貢）、保良局（元朗）、香港婦聯（沙田、大埔、北區）。</p></div>
+            <div class="kb2-timeline">
+                <div class="kb2-tl-item"><span class="kb2-year">2003</span><h3>眾膳坊成立</h3><p>聖雅各福群會成立眾膳坊，全港第一間食物銀行。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year">2009</span><h3>政府推出服務計劃</h3><p>社署 2 月推出短期食物援助服務計劃，委託 5 間非政府機構推行。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year">2011</span><h3>惜食堂成立</h3><p>小寶慈善基金成立惜食堂，走另一條路線：回收業界剩餘食物，煮成飯盒派發。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year">2018</span><h3>擴展至 8 個</h3><p>服務計劃數目增至 8 個，覆蓋全港各區。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year">2021</span><h3>服務恆常化</h3><p>8 月起透過整筆撥款津助制度恆常推行，成為恆常福利服務。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year kb2-year-now">今日</span><h3>8 支服務隊</h3><p>聖雅各福群會（港島及離島）、香港聖公會福利協會（九龍城、油尖旺；荃灣、葵青、屯門）、循道衛理觀塘社會服務處（觀塘）、香港基督教服務處（深水埗）、仁愛堂（黃大仙、西貢）、保良局（元朗）、香港婦聯（沙田、大埔、北區）。</p></div>
             </div>
             <h2>制度點行</h2>
             <p>服務對象係暫時難以應付日常食物開支嘅個人或家庭——失業、患病、失去家庭經濟支柱、遭逢突變都包括在內，但唔包括正領取綜援嘅人士（綜援本身已有食物開支嘅考慮）。申請要經社工評估，設入息同資產限額，按住戶人數而定（以一人住戶為例，2026 年 4 月起每月入息上限 11,000 元、資產上限 111,000 元，社署會定期調整）。</p>
             <p>批出嘅援助以「餐次」計，每次不多於 8 星期，內容按 7:3 比例分配：七成係食物券（超市購物券、街市新鮮食物券或熱食券），三成係乾糧（米、麵、罐頭等）。如果情況特殊，經社工督導主任批准，可以延長不多於 8 星期。完成一輪援助之後，使用者要等 6 個月凍結期（由最近一輪援助嘅第一日計起）結束，先可以再申請。</p>
             <p>申請方法好直接：按居住地區聯絡所屬服務隊，或者經政府部門、機構、議員辦事處轉介；帶備身份、住址同經濟證明，由註冊社工面談評估。服務隊嘅表現標準包括：收到合資格申請同齊全文件後，3 個工作天內提供援助。</p>
+            <div class="kb2-stats">
+                <div class="kb2-stat"><div class="kb2-stat-num">489,883</div><div class="kb2-stat-label">累計獲食物援助人次（截至 2022 年 3 月 31 日，社署數字）</div></div>
+                <div class="kb2-stat"><div class="kb2-stat-num">8隊</div><div class="kb2-stat-label">短期食物援助服務隊，按地區分工覆蓋全港</div></div>
+                <div class="kb2-stat"><div class="kb2-stat-num">7:3</div><div class="kb2-stat-label">食物券與乾糧嘅派發比例</div></div>
+            </div>
             <h2>點解要有凍結期？</h2>
             <p>8 星期上限加 6 個月凍結期，係呢套制度最核心、亦最受討論嘅設計。背後邏輯係「過渡性紓困」：食物援助定位係幫人渡過突發難關嘅橋，唔係長期入息支援——長期支援係綜援同其他恆常服務嘅角色。服務隊除咗派食物，仲有責任轉介有需要嘅使用者去主流福利服務，處理佢哋長遠嘅經濟需要。</p>
             <p>但現實唔會跟足劇本：低收入家庭嘅危機可以喺半年內重複出現，凍結期內再失業、再病，制度上就冇得再申請，要靠民間食物銀行、社區派飯等其他渠道補位。呢個亦係點解恆常化之後，民間食物援助冇消失，反而同政府服務長期並存。</p>
@@ -76,9 +96,9 @@
             <h2>規模有幾大</h2>
             <p>按社署數字，短期食物援助服務截至 2022 年 3 月 31 日累計為 489,883 人次提供食物援助；恆常化嗰陣，政府預計服務每年惠及約 6 至 8 萬人次。數字背後嘅意思係：喺綜援安全網之外，香港一直存在一班「有工作、冇積蓄，一遇突變就斷糧」嘅人，食物銀行就係接住佢哋嘅第一張網。</p>
         </div>
-        <div class="kb-sources">
+        <div class="kb2-sources">
             <h2>資料來源（2026 年 12 月 4 日核實）</h2>
-            <ul>
+            <ol>
                 <li><a href="https://www.swd.gov.hk/storage/asset/section/1228/tc/Sample_FSA_of_STFASTS_Chi.pdf" target="_blank" rel="noopener noreferrer">社會福利署《津貼及服務協議 — 短期食物援助服務隊》</a>（服務定義、8 星期上限、7:3 比例、6 個月凍結期）</li>
                 <li><a href="https://www.policyaddress.gov.hk/2020/eng/p140.html" target="_blank" rel="noopener noreferrer">2020 年《施政報告》第 140 段</a>（恆常化、4 億 1,500 萬元經常開支）</li>
                 <li><a href="https://www.legco.gov.hk/yr20-21/chinese/panels/ws/papers/ws20201230cb2-504-3-c.pdf" target="_blank" rel="noopener noreferrer">立法會福利事務委員會文件 CB(2)504/20-21(03)</a></li>
@@ -86,10 +106,10 @@
                 <li><a href="https://foodbank.sjs.org.hk/en" target="_blank" rel="noopener noreferrer">聖雅各福群會眾膳坊</a>（2003 年成立全港第一間食物銀行）</li>
                 <li><a href="https://www.foodangel.org.hk/" target="_blank" rel="noopener noreferrer">惜食堂 Food Angel</a>（2011 年由小寶慈善基金成立）</li>
                 <li><a href="https://blog.moneysmart.hk/zh-hk/living/food-bank-eligibility-hong-kong/" target="_blank" rel="noopener noreferrer">入息及資產限額整理</a>（MoneySmart，資料源自社署公布）</li>
-            </ul>
+            </ol>
         </div>
-        <p class="kb-foot">每日社福知識：每日一篇，講一個香港社福知識、政策或歷史議題。內容刊出前經核實來源；如發現有誤，歡迎經許願池話返俾我哋知。</p>
-        <a class="kb-back" href="../knowledge.html">← 返回社福知識目錄</a>
+        <p class="kb2-foot">每日社福知識：每日一篇，講一個香港社福知識、政策或歷史議題。內容刊出前經核實來源；如發現有誤，歡迎經許願池話返俾我哋知。</p>
+        <a class="kb2-back" href="../knowledge.html">返回社福知識目錄</a>
     </main>
     <pui-kei-footer></pui-kei-footer>
 <script>
