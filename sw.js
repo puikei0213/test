@@ -1,7 +1,7 @@
 // 配記 service worker — 離線支援（PWA）
 // 策略：頁面/CSS/JS 用 network-first（有網睇最新版，無網用快取）；圖片用 cache-first。
 // 只處理同源 GET 請求；第三方請求（字體、廣告）一律放行唔經手。
-const CACHE = 'puikei-v16';
+const CACHE = 'puikei-v17';
 const CORE = [
   "./",
   "./index.html",
@@ -26,6 +26,9 @@ const CORE = [
   "./tools.html",
   "./articles.html",
   "./community.html",
+  "./knowledge.html",
+  "./knowledge/2026-12-04-food-bank.html",
+  "./images/knowledge-food-bank.jpg",
   "./images/fun-001.jpg",
   "./images/fun-002.jpg",
   "./images/fun-003.jpg",

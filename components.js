@@ -11,6 +11,7 @@ class PuiKeiNav extends HTMLElement {
         const currentPath = window.location.pathname;
         const isSector = currentPath.includes('sector.html') ? 'active' : '';
         const isWall = currentPath.includes('community.html') ? 'active' : '';
+        const isKnowledge = currentPath.includes('knowledge') ? 'active' : '';
         const isFav = currentPath.includes('favorites.html') ? 'active' : '';
         const isTools = currentPath.includes('tools.html') || currentPath.includes('/widgets/') ? 'active' : '';
         const isArticles = currentPath.includes('articles.html') || currentPath.includes('/articles/') ? 'active' : '';
@@ -26,6 +27,7 @@ class PuiKeiNav extends HTMLElement {
                         <a href="${PUIKEI_BASE}tools.html" class="menu-item ${isTools}">小工具</a>
                         <a href="${PUIKEI_BASE}articles.html" class="menu-item ${isArticles}">文章專欄</a>
                         <a href="${PUIKEI_BASE}sector.html" class="menu-item ${isSector}">社福動向</a>
+                        <a href="${PUIKEI_BASE}knowledge.html" class="menu-item ${isKnowledge}">社福知識</a>
                         <a href="${PUIKEI_BASE}community.html" class="menu-item ${isWall}">數碼趣聞</a>
                         <a href="${PUIKEI_BASE}favorites.html" class="menu-item ${isFav}">我的最愛 <span id="navFavCount" style="display:inline-block; min-width:20px; text-align:center; background:#C22744; color:#fff; border-radius:999px; font-size:0.78rem; font-weight:700; padding:1px 6px; vertical-align:2px;">0</span></a>
                         <a href="${PUIKEI_BASE}about.html" class="menu-item ${isAbout}">關於我們</a>

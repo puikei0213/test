@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>每日社福知識 | 配記</title>
+    <meta name="description" content="配記每日社福知識：每日一篇，深入講解一個香港社會福利知識、政策或歷史議題，附核實來源，可隨時回顧舊篇。">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-app.png">
+    <script src="components.js?v=8.3" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7.7">
+    <style>
+        .kb-latest { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: #fff; border: 1px solid #E2E8F0; border-radius: 22px; overflow: hidden; margin-top: 28px; text-decoration: none; }
+        .kb-latest img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 260px; }
+        .kb-latest-body { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+        .kb-eyebrow { font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; color: #D97706; }
+        .kb-latest h2 { font-size: 1.55rem; font-weight: 900; line-height: 1.4; color: #0F172A; margin: 0; }
+        .kb-latest p { color: #475569; line-height: 1.7; margin: 0; flex: 1; }
+        .kb-read { font-weight: 900; color: #1B75BC; }
+        @media (max-width: 760px) { .kb-latest { grid-template-columns: 1fr; } .kb-latest img { min-height: 200px; } }
+        .kb-archive { margin-top: 40px; }
+        .kb-archive h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
+        .kb-month { font-weight: 900; color: #64748B; margin: 20px 0 10px; }
+        .kb-row { display: flex; gap: 16px; align-items: baseline; background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 16px 20px; text-decoration: none; margin-bottom: 10px; }
+        .kb-row-date { color: #D97706; font-weight: 900; white-space: nowrap; }
+        .kb-row-title { font-weight: 700; color: #0F172A; }
+        .kb-row:hover, .kb-latest:hover { border-color: #F59E0B; }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <pui-kei-nav></pui-kei-nav>
+    <header class="site-header">
+        <div class="container">
+            <div class="brand-slogan" style="letter-spacing:0.3em; font-weight:900; color:#64748B;">每日社福知識</div>
+            <h1 class="brand-title">每日一篇，講深一個社福議題</h1>
+            <p style="color:#64748B; max-width:640px; margin:14px auto 0;">香港社會福利嘅知識、政策同歷史——內容刊出前經核實來源，舊篇隨時回顧。</p>
+        </div>
+    </header>
+    <main class="container" style="padding-bottom: 60px;">
+        <a class="kb-latest" href="knowledge/2026-12-04-food-bank.html">
+            <img src="images/knowledge-food-bank.jpg" alt="食物銀行：短期食物援助服務的前世今生">
+            <div class="kb-latest-body">
+                <div class="kb-eyebrow">最新一篇 ・ 12月4日</div>
+                <h2>食物銀行：短期食物援助服務的前世今生</h2>
+                <p>由 2003 年眾膳坊到 2021 年恆常化——8 星期援助、食物券與乾糧 7:3、6 個月凍結期，呢套接住突發斷糧家庭嘅制度，係點嚟、點運作，又有咩爭議。</p>
+                <span class="kb-read">閱讀全文 →</span>
+            </div>
+        </a>
+        <section class="kb-archive">
+            <h2>全部篇目</h2>
+            <div class="kb-month">2026 年 12 月</div>
+            <a class="kb-row" href="knowledge/2026-12-04-food-bank.html"><span class="kb-row-date">12月4日</span><span class="kb-row-title">食物銀行：短期食物援助服務的前世今生</span></a>
+        </section>
+    </main>
+    <pui-kei-footer></pui-kei-footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); });
+  });
+}
+</script>
+</body>
+</html>
