@@ -4,253 +4,166 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <title>同工工具牆 | 配記</title>
-    <meta name="description" content="配記同工工具牆：由香港社福同工推介好用工具，經人手核實精選上牆；另設許願牆收集想要嘅小工具，成為配記嘅研發雷達。">
-
+    <title>數碼趣聞 | 配記</title>
+    <meta name="description" content="配記數碼趣聞：收集 YouTube、Threads、Instagram 上面得意又實用嘅數碼帖文，附來源、簡介同原文連結，每日更新。">
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon-app.png">
-
     <script src="components.js?v=8.3" defer></script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=7.7">
-
     <style>
-        .wall-card.hidden { display: none; }
-        .wall-source { color: #64748B; font-size: 0.9rem; }
-        .verify-note { color: #64748B; font-size: 0.9rem; text-align: center; margin-top: 30px; }
-        .wall-tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
-        .wall-tab { border: 2px solid #1B75BC; background: #fff; color: #1B75BC; font-weight: 700; font-size: 1.05rem; padding: 10px 26px; border-radius: 999px; cursor: pointer; }
-        .wall-tab.active { background: #1B75BC; color: #fff; }
-        .like-btn { background: none; border: 1px solid #E2E8F0; border-radius: 999px; padding: 4px 14px; cursor: pointer; font-size: 0.95rem; color: #475569; }
-        .like-btn.liked { border-color: #F472B6; color: #DB2777; background: #FDF2F8; }
-        .status-badge { color: #92400E; background: #FEF3C7; border-radius: 999px; padding: 2px 12px; font-size: 0.85rem; font-weight: 700; }
-        .test-banner { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 12px; padding: 12px 18px; text-align: center; margin-bottom: 28px; font-size: 0.95rem; }
+        .fun-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 26px 0 8px; }
+        .fun-search { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E2E8F0; border-radius: 999px; padding: 10px 18px; }
+        .fun-search input { border: none; outline: none; flex: 1; font-size: 1rem; font-family: inherit; background: transparent; color: #0F172A; }
+        .fun-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 22px; }
+        .fun-chip { border: 1px solid #E2E8F0; background: #fff; color: #475569; border-radius: 999px; padding: 7px 16px; font-size: 0.92rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .fun-chip.active { background: #1B75BC; border-color: #1B75BC; color: #fff; }
+        .fun-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+        .fun-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+        .fun-cover { position: relative; aspect-ratio: 4 / 3; background: #0B1220; }
+        .fun-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .fun-cover iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .fun-platform { position: absolute; top: 12px; left: 12px; font-size: 0.8rem; font-weight: 900; color: #fff; border-radius: 999px; padding: 4px 12px; letter-spacing: 0.04em; }
+        .pf-instagram { background: #E1306C; }
+        .pf-threads { background: #0F0F0F; }
+        .pf-youtube { background: #FF0000; }
+        .fun-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(2,6,23,0.18); border: none; cursor: pointer; width: 100%; }
+        .fun-play span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,0,0,0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; padding-left: 5px; }
+        .fav-btn { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(15,23,42,0.08); background: rgba(255,255,255,0.94); color: #94A3B8; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.14); z-index: 3; }
+        .fav-btn.active { color: #E11D48; }
+        .fun-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+        .fun-meta { font-size: 0.85rem; color: #64748B; font-weight: 700; }
+        .fun-title { font-size: 1.18rem; font-weight: 900; line-height: 1.45; color: #0F172A; margin: 0; }
+        .fun-desc { color: #475569; line-height: 1.65; margin: 0; flex: 1; }
+        .fun-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .fun-tag { font-size: 0.78rem; font-weight: 700; color: #1B75BC; background: #E3EFFA; border-radius: 999px; padding: 2px 10px; }
+        .fun-actions { display: flex; gap: 10px; margin-top: 6px; }
+        .fun-actions a, .fun-actions button { flex: 1; text-align: center; border-radius: 999px; padding: 10px 0; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer; font-family: inherit; }
+        .fun-open { background: #1B75BC; color: #fff; border: none; }
+        .fun-share { background: #fff; color: #1B75BC; border: 1px solid #BFD9EF; }
+        .fun-empty { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 48px 24px; text-align: center; color: #64748B; }
+        .fun-note { color: #94A3B8; font-size: 0.88rem; margin-top: 26px; text-align: center; }
+        .fun-toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: #0F172A; color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 99; }
+        .fun-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
     <link rel="manifest" href="manifest.json">
 </head>
 <body>
-
     <pui-kei-nav></pui-kei-nav>
-
     <header class="site-header">
         <div class="container">
-            <h1 class="brand-title">🧱 同工工具牆</h1>
-            <div class="brand-slogan">同工推介・人手核實・精選上牆</div>
-            <p style="color:#64748B; max-width:640px; margin:14px auto 0;">呢度唔係全自動收錄：每一張卡都經編輯人手核實連結同分類先上牆。推介好工具，或者許願想要咩小工具，都喺呢度。</p>
+            <div class="brand-slogan" style="letter-spacing:0.3em; font-weight:900; color:#64748B;">數碼趣聞</div>
+            <h1 class="brand-title">網上得意數碼嘢，逐條拆畀你睇</h1>
+            <p style="color:#64748B; max-width:640px; margin:14px auto 0;">來源係 YouTube、Threads、Instagram 嘅公開帖文，每張卡都標明出處同原作者，附原文連結。每日更新。</p>
         </div>
     </header>
-
     <main class="container" style="padding-bottom: 60px;">
-
-        <div class="test-banner">🧪 <strong>測試版</strong>：以下係示例卡，用嚟睇版面同玩法；正式版會換上同工投稿，經核實後上牆。</div>
-
-        <div class="wall-tabs">
-            <button class="wall-tab active" data-tab="tools">🛠 工具推介</button>
-            <button class="wall-tab" data-tab="wishes">🌟 許願牆</button>
+        <div class="fun-controls">
+            <label class="fun-search">
+                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#64748B" stroke-width="2.2" d="M11 5a6 6 0 1 0 3.5 10.9L20 21.4" stroke-linecap="round"/></svg>
+                <input type="search" id="funSearch" placeholder="搜尋標題、簡介、作者…" aria-label="搜尋數碼趣聞">
+            </label>
         </div>
-
-        <!-- ===== 工具推介 ===== -->
-        <section id="wallTools">
-
-            <article class="article-card" style="border:2px solid #1B75BC; background:linear-gradient(135deg,#EFF6FF 0%,#FDF2F8 100%); margin-bottom:30px;">
-                <div class="article-tag" style="background:#1B75BC; color:#fff;">⭐ 編輯精選・重點推介</div>
-                <h3 style="font-size:1.5rem;">ArtCraft — 免費開源版「Adobe + Office」全家桶</h3>
-                <p class="article-desc">最近全球爆紅嘅免費開源軟件套裝（2026 年 10 月推出，GitHub 星標已過二十萬）：一位開發者用 AI 重新寫咗成套 Adobe 同 Office 軟件，介面同快捷鍵跟足原版，唔使重新學。全部免費、開源（MIT／Apache 授權）、唔使開帳戶、可以離線喺本機用，macOS／Windows／Linux 都有，部份仲有瀏覽器版。</p>
-                <p class="article-desc">對同工最實用嗰幾個：<strong>PdfCraft</strong>（≈ Acrobat：合併、編輯 PDF 表格通告）、<strong>PhotoCraft</strong>（≈ Photoshop：海報修圖）、<strong>DeckCraft</strong>（≈ PowerPoint：簡報）、<strong>GridCraft</strong>（≈ Excel：試算表）、<strong>FilmCraft</strong>（≈ Premiere：剪片）。成套而家有 17 個 app，經官方 Launcher 一次過安裝。</p>
-                <p class="article-desc" style="color:#B45309;">⚠️ 老實提醒：大部份 app 仲係早期 alpha 版本，開發者自評完成度約一半至六成半，功能同穩定性未追得上正版——啱用嚟試玩同做簡單工作，重要文件唔好即刻轉會住，更加唔好住刪走手頭上嘅正版軟件。介面暫時只有英文。</p>
-                <div class="article-meta">
-                    <button class="like-btn" data-like="artcraft">🤍 讚好 <span>0</span></button>
-                    <a href="https://getartcraft.com/apps" target="_blank" rel="noopener noreferrer" class="read-more">前往官方網站 &rarr;</a>
-                </div>
-                <p class="wall-source">推介：編輯精選・資料核實 2026/12/02（官方網站及 Wikipedia）</p>
-            </article>
-
-            <div class="category-filters">
-                <button class="filter-btn active" data-filter="all">全部顯示</button>
-                <button class="filter-btn" data-filter="admin">🗂 行政實務</button>
-                <button class="filter-btn" data-filter="group">🎲 帶組活動</button>
-                <button class="filter-btn" data-filter="design">🎨 文書設計</button>
-                <button class="filter-btn" data-filter="other">✨ 其他</button>
-            </div>
-
-            <div class="articles-grid" id="toolWall">
-
-                <article class="article-card wall-card" data-category="group" data-likekey="padlet">
-                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
-                    <h3>Padlet</h3>
-                    <p class="article-desc">線上互動牆：參加者用手機貼文、貼圖、投票，適合小組分享、意見收集同活動回顧，唔使參加者開帳戶都貼到。</p>
-                    <div class="article-meta">
-                        <button class="like-btn" data-like="padlet">🤍 讚好 <span>0</span></button>
-                        <a href="https://padlet.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
-                    </div>
-                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
-                </article>
-
-                <article class="article-card wall-card" data-category="group" data-likekey="mentimeter">
-                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
-                    <h3>Mentimeter</h3>
-                    <p class="article-desc">即時互動簡報：投票、文字雲、問答即場顯示喺大螢幕，帶組熱身同收集意見一流，參加者入 code 就玩到。</p>
-                    <div class="article-meta">
-                        <button class="like-btn" data-like="mentimeter">🤍 讚好 <span>0</span></button>
-                        <a href="https://www.mentimeter.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
-                    </div>
-                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
-                </article>
-
-                <article class="article-card wall-card" data-category="group" data-likekey="wordwall">
-                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
-                    <h3>Wordwall</h3>
-                    <p class="article-desc">互動遊戲產生器：配對、輪盤、問答等模板套入你嘅題目就出到遊戲，SEN 同兒童小組都啱用。</p>
-                    <div class="article-meta">
-                        <button class="like-btn" data-like="wordwall">🤍 讚好 <span>0</span></button>
-                        <a href="https://wordwall.net" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
-                    </div>
-                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
-                </article>
-
-                <article class="article-card wall-card" data-category="design" data-likekey="canva">
-                    <div class="article-tag" style="background:#F3E8FF; color:#6B21A8;">文書設計</div>
-                    <h3>Canva</h3>
-                    <p class="article-desc">海報、通告、簡報一站式設計，大量免費模板，唔識設計都拉得出見得人嘅活動宣傳品。</p>
-                    <div class="article-meta">
-                        <button class="like-btn" data-like="canva">🤍 讚好 <span>0</span></button>
-                        <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
-                    </div>
-                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
-                </article>
-
-                <article class="article-card wall-card" data-category="admin" data-likekey="smallpdf">
-                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">行政實務</div>
-                    <h3>Smallpdf</h3>
-                    <p class="article-desc">PDF 合併、拆分、轉 Word／圖檔嘅線上工具，處理報名表、通告同報告附件嗰陣慳返唔少時間。</p>
-                    <div class="article-meta">
-                        <button class="like-btn" data-like="smallpdf">🤍 讚好 <span>0</span></button>
-                        <a href="https://smallpdf.com" target="_blank" rel="noopener noreferrer" class="read-more">前往網站 &rarr;</a>
-                    </div>
-                    <p class="wall-source">推介：示例卡（測試版）・連結核實 2026/12/02</p>
-                </article>
-
-            </div>
-
-            <p class="verify-note">讚好係測試功能：數字只存喺你部裝置，唔會傳去任何伺服器，換機就會清零。正式版會再決定係咪做全站共享讚好。</p>
-        </section>
-
-        <!-- ===== 許願牆 ===== -->
-        <section id="wallWishes" style="display:none;">
-            <div class="articles-grid" id="wishWall">
-
-                <article class="article-card wall-card">
-                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">行政實務</div>
-                    <h3>想要：活動通告產生器</h3>
-                    <p class="article-desc">填活動名、日期、時間、地點同對象，自動砌好一段格式統一嘅通告文字，copy 就貼得去海報同 WhatsApp 群組。</p>
-                    <div class="article-meta">
-                        <span class="status-badge">🔭 研發雷達・收集意見中</span>
-                    </div>
-                    <p class="wall-source">許願：示例卡（測試版）</p>
-                </article>
-
-                <article class="article-card wall-card">
-                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">行政實務</div>
-                    <h3>想要：點名出席小幫手</h3>
-                    <p class="article-desc">開班之前入定名單，逐堂㩒出席，自動計出席率同堂數，唔使再對住 Excel 逐格數。</p>
-                    <div class="article-meta">
-                        <span class="status-badge">🔭 研發雷達・收集意見中</span>
-                    </div>
-                    <p class="wall-source">許願：示例卡（測試版）</p>
-                </article>
-
-                <article class="article-card wall-card">
-                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">帶組活動</div>
-                    <h3>想要：跨堂小組計分排行榜</h3>
-                    <p class="article-desc">成個系列小組逐堂累積分數，有排行榜畀組員追分，唔使每堂重新開過個計分板。</p>
-                    <div class="article-meta">
-                        <span class="status-badge">🔭 研發雷達・收集意見中</span>
-                    </div>
-                    <p class="wall-source">許願：示例卡（測試版）</p>
-                </article>
-
-            </div>
-
-            <p class="verify-note">許願牆唔止係留言板：收集到嘅願望會成為配記小工具嘅研發清單，邊樣多人想要，就優先整邊樣。</p>
-        </section>
-
-        <section style="text-align:center; margin-top: 44px;">
-            <h2 style="margin-bottom: 10px;">你都有好工具／好願望？</h2>
-            <p style="color:#64748B; max-width:560px; margin:0 auto 18px;">填一張表就得，唔使開帳戶。投稿會經人手核實，精選先會上牆，大約逢星期更新一次。</p>
-            <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="margin-right:10px;">🛠 推介工具</a>
-            <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" class="btn btn-outline">🌟 我要許願</a>
-        </section>
-
-        <p class="verify-note">同工工具牆・測試版（2026年12月）<br>正式版投稿規則：推介請附工具網址同⼀句實用心得；署名可以只寫中心／單位。</p>
-
+        <div class="fun-chips" id="funChips"></div>
+        <div class="fun-grid" id="funGrid"></div>
+        <div class="fun-empty" id="funEmpty" style="display:none;">冇符合嘅趣聞，試下其他分類或關鍵字。</div>
+        <p class="fun-note">封面係配記嘅設計圖；帖文內容版權屬原作者，撳「開原文」可以去返原帖。</p>
     </main>
-
+    <div class="fun-toast" id="funToast">連結已複製</div>
     <pui-kei-footer></pui-kei-footer>
-
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // 頁籤切換
-            var tabs = document.querySelectorAll('.wall-tab');
-            var secTools = document.getElementById('wallTools');
-            var secWishes = document.getElementById('wallWishes');
-            tabs.forEach(function(tab) {
-                tab.addEventListener('click', function() {
-                    tabs.forEach(function(t) { t.classList.remove('active'); });
-                    tab.classList.add('active');
-                    var which = tab.getAttribute('data-tab');
-                    secTools.style.display = which === 'tools' ? '' : 'none';
-                    secWishes.style.display = which === 'wishes' ? '' : 'none';
-                });
-            });
-
-            // 分類篩選（工具推介）
-            var filterBtns = document.querySelectorAll('#wallTools .filter-btn');
-            var cards = document.querySelectorAll('#toolWall .wall-card');
-            filterBtns.forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    filterBtns.forEach(function(b) { b.classList.remove('active'); });
-                    btn.classList.add('active');
-                    var f = btn.getAttribute('data-filter');
-                    cards.forEach(function(card) {
-                        if (f === 'all' || card.getAttribute('data-category') === f) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-
-            // 本機讚好（只存 localStorage，唔上傳）
-            document.querySelectorAll('.like-btn').forEach(function(btn) {
-                var key = 'puikei_like_' + btn.getAttribute('data-like');
-                var span = btn.querySelector('span');
-                function render() {
-                    var liked = localStorage.getItem(key) === '1';
-                    btn.classList.toggle('liked', liked);
-                    btn.firstChild.textContent = liked ? '❤️ 讚好 ' : '🤍 讚好 ';
-                    span.textContent = liked ? '1' : '0';
-                }
-                btn.addEventListener('click', function() {
-                    if (localStorage.getItem(key) === '1') {
-                        localStorage.removeItem(key);
-                    } else {
-                        localStorage.setItem(key, '1');
-                    }
+        var POSTS = [
+            { id: "fun-001", platform: "instagram", platformLabel: "Instagram", author: "@marcoslevic", date: "2026年12月3日", title: "成條片都係 AI 砌？Claude agent 一次生成串流平台喜劇", desc: "巴西創作者 Marcos Levi 嘅示範：實景枱面加螢幕入面嘅虛構串流平台，7 個角色、5 把聲全部由 Claude（Opus 5.5）agent 生成，冇逐格人手做動畫。佢叫呢套自家工作流做「Cápsula Motion」——唔係現成 app，想知做法要去留言區留「ELENCO」等佢私訊。", cat: "ai", catLabel: "AI 工具", tags: ["Claude", "AI 影片"], cover: "images/fun-001.jpg", url: "https://www.instagram.com/reel/DgZ-bs3Balv/", yt: "" },
+            { id: "fun-002", platform: "threads", platformLabel: "Threads", author: "@thaisong06", date: "2026年12月3日", title: "2026 年最受職場人喜歡的 8 大神器", desc: "一條片介紹 8 個工具：Stitch、Spline、Recraft、Flourish、Convertio、Napkin AI、OpenMAIC、Clueso。配記逐個查證過收費、條款同中文支援，寫成一份評測報告——結論係 Stitch、Flourish、OpenMAIC 最值得先試。", cat: "ai", catLabel: "AI 工具", tags: ["工具清單", "評測"], cover: "images/fun-002.jpg", url: "https://www.threads.com/share/BAlDBVVQQw", yt: "" },
+            { id: "fun-003", platform: "instagram", platformLabel: "Instagram", author: "@hkepc", date: "2026年12月2日", title: "Windows 入面順行 macOS 26：開源工具 Reims-Go", desc: "免費開源工具 Reims-Go 喺 Windows 開一個有 GPU 加速嘅虛擬機行 macOS 26，HKEPC 出圖文實測。留意返：佢係俾 Windows 用家行 macOS 嘅工具，唔係打機 app，原文由頭到尾冇提過任何遊戲。", cat: "app", catLabel: "軟件・App", tags: ["開源", "虛擬機"], cover: "images/fun-003.jpg", url: "https://www.instagram.com/p/DgZ6UY6AUcd/", yt: "" },
+            { id: "fun-004", platform: "instagram", platformLabel: "Instagram", author: "@abovewongart", date: "2026年11月30日", title: "ZBrush 雕噴火龍，雕完直接 3D 打印", desc: "Michael Wong 用繪圖螢幕加 ZBrush，由一粒波開始逐下雕出成隻噴火龍，再切片、上支撐、樹脂打印成實物。同 Tinkercad 積木式砌形狀係完全唔同嘅世界——雕刻式建模冇尺寸概念，勝在造型自由。", cat: "3d", catLabel: "3D・打印", tags: ["ZBrush", "3D 打印"], cover: "images/fun-004.jpg", url: "", yt: "" },
+            { id: "fun-005", platform: "threads", platformLabel: "Threads", author: "@ray_lkm", date: "2026年11月26日", title: "香港免 VPN 用 Antigravity 嘅繞路方法", desc: "唔係用普通 Google 帳戶登入，而係行 Google Cloud API 嘅 pay-as-you-go 計費路線——Threads 用家 ray_lkm 分享喺香港用到 Google Antigravity 嘅方法，啱晒俾地區限制擋住嘅人參考。", cat: "ai", catLabel: "AI 工具", tags: ["Antigravity", "香港"], cover: "images/fun-005.jpg", url: "", yt: "" },
+            { id: "fun-006", platform: "instagram", platformLabel: "Instagram", author: "@haimajay", date: "2026年11月25日", title: "Core + Satellite：核心＋衛星投資配置點砌", desc: "Jay超人拆解核心＋衛星配置：大市 ETF 做核心壓艙，個別主題做衛星搏升幅，比例點分、幾時再平衡都講得清楚。配記嘅理財筆記就係源自呢條 reel。", cat: "other", catLabel: "其他", tags: ["投資", "理財"], cover: "images/fun-006.jpg", url: "https://www.instagram.com/reel/Df9eQYeMqyu/", yt: "" },
+            { id: "fun-007", platform: "instagram", platformLabel: "Instagram", author: "@thewknd.club", date: "2026年11月24日", title: "10 個開源項目清單：AI 工作流大雜燴", desc: "台灣 The Weekend Club 整理嘅 10 個開源項目——Humanizer、Marketing Skills、Fabric、MarkItDown、Obsidian Skills、Planning with Files、Superpowers、Context7、Playwright MCP、Impeccable。配記跟住清單逐個研究，試裝咗成套 skills。", cat: "ai", catLabel: "AI 工具", tags: ["開源", "Skills"], cover: "images/fun-007.jpg", url: "https://www.instagram.com/p/Df12Ckinx_g/", yt: "" }
+        ];
+        (function () {
+            var KEY = 'puikei_favorites';
+            var grid = document.getElementById('funGrid');
+            var empty = document.getElementById('funEmpty');
+            var chipsBox = document.getElementById('funChips');
+            var search = document.getElementById('funSearch');
+            var toast = document.getElementById('funToast');
+            var activeCat = 'all';
+            function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+            function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+            var cats = [['all', '全部']];
+            POSTS.forEach(function (p) { if (!cats.some(function (c) { return c[0] === p.cat; })) cats.push([p.cat, p.catLabel]); });
+            chipsBox.innerHTML = cats.map(function (c) { return '<button class="fun-chip' + (c[0] === 'all' ? ' active' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+            chipsBox.querySelectorAll('.fun-chip').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    activeCat = b.getAttribute('data-cat');
+                    chipsBox.querySelectorAll('.fun-chip').forEach(function (x) { x.classList.toggle('active', x === b); });
                     render();
                 });
-                render();
             });
-        });
+            search.addEventListener('input', render);
+            function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(function () { toast.classList.remove('show'); }, 1800); }
+            function heartSVG() { return '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg>'; }
+            function render() {
+                var favs = load();
+                var q = (search.value || '').trim().toLowerCase();
+                var list = POSTS.filter(function (p) {
+                    if (activeCat !== 'all' && p.cat !== activeCat) return false;
+                    if (!q) return true;
+                    return (p.title + ' ' + p.desc + ' ' + p.author + ' ' + p.tags.join(' ')).toLowerCase().indexOf(q) >= 0;
+                });
+                empty.style.display = list.length ? 'none' : '';
+                grid.innerHTML = list.map(function (p) {
+                    var fid = 'fun:' + p.id;
+                    var active = favs.indexOf(fid) >= 0 ? ' active' : '';
+                    var cover = '<img src="' + p.cover + '" alt="' + p.title + '" loading="lazy">';
+                    if (p.yt) cover += '<button class="fun-play" data-yt="' + p.yt + '" aria-label="即場播放"><span>▶</span></button>';
+                    var open = p.url ? '<a class="fun-open" href="' + p.url + '" target="_blank" rel="noopener noreferrer">開原文</a>' : '';
+                    return '<article class="fun-card">' +
+                        '<div class="fun-cover">' + cover +
+                        '<span class="fun-platform pf-' + p.platform + '">' + p.platformLabel + '</span>' +
+                        '<button class="fav-btn' + active + '" data-fav="' + fid + '" aria-label="收藏" title="收藏">' + heartSVG() + '</button></div>' +
+                        '<div class="fun-body">' +
+                        '<div class="fun-meta">' + p.author + ' ・ ' + p.date + '</div>' +
+                        '<h3 class="fun-title">' + p.title + '</h3>' +
+                        '<p class="fun-desc">' + p.desc + '</p>' +
+                        '<div class="fun-tags">' + p.tags.map(function (t) { return '<span class="fun-tag">' + t + '</span>'; }).join('') + '</div>' +
+                        '<div class="fun-actions">' + open + '<button class="fun-share" data-share="' + p.id + '">分享</button></div>' +
+                        '</div></article>';
+                }).join('');
+                grid.querySelectorAll('.fav-btn').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var a = load(); var id = b.getAttribute('data-fav'); var i = a.indexOf(id);
+                        if (i >= 0) a.splice(i, 1); else a.push(id);
+                        save(a); render();
+                        var badge = document.getElementById('navFavCount'); if (badge) badge.textContent = a.length;
+                    });
+                });
+                grid.querySelectorAll('.fun-play').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var box = b.closest('.fun-cover');
+                        box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1" title="YouTube 影片" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+                    });
+                });
+                grid.querySelectorAll('.fun-share').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var p = POSTS.filter(function (x) { return x.id === b.getAttribute('data-share'); })[0];
+                        var url = p.url || window.location.href;
+                        if (navigator.share) { navigator.share({ title: p.title, text: p.title, url: url }).catch(function () {}); }
+                        else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { showToast('連結已複製'); }); }
+                        else { showToast('請手動複製網址分享'); }
+                    });
+                });
+            }
+            render();
+        })();
     </script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW registration failed', e); });
   });
 }
 </script>
