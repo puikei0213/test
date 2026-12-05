@@ -25,19 +25,18 @@
     <line x1="700" y1="80" x2="680" y2="150"/><line x1="180" y1="330" x2="160" y2="400"/>
     <line x1="340" y1="470" x2="320" y2="540"/><line x1="620" y1="420" x2="600" y2="490"/>
     <line x1="80" y1="560" x2="60" y2="630"/><line x1="480" y1="600" x2="460" y2="670"/>
-    <line x1="760" y1="540" x2="740" y2="610"/><line x1="1020" y1="420" x2="1000" y2="490"/>
-    <line x1="880" y1="140" x2="860" y2="210"/><line x1="1080" y1="640" x2="1060" y2="710"/>
+    <line x1="760" y1="540" x2="740" y2="610"/><line x1="880" y1="470" x2="860" y2="540"/>
     <line x1="240" y1="660" x2="220" y2="730"/><line x1="540" y1="730" x2="520" y2="800"/>
   </g>
-  <!-- street lamp with glow -->
-  <circle cx="952" cy="308" r="150" fill="url(#lampGlow)"/>
-  <line x1="952" y1="330" x2="952" y2="700" stroke="#0F172A" stroke-width="14"/>
-  <line x1="952" y1="330" x2="952" y2="700" stroke="#334155" stroke-width="8"/>
-  <circle cx="952" cy="300" r="26" fill="#FDE68A"/>
-  <circle cx="952" cy="300" r="40" fill="none" stroke="#F59E0B" stroke-width="5" stroke-opacity="0.8"/>
-  <!-- puddle with lamp reflection -->
-  <ellipse cx="900" cy="790" rx="240" ry="26" fill="#60A5FA" fill-opacity="0.13"/>
-  <ellipse cx="952" cy="788" rx="60" ry="10" fill="#FCD34D" fill-opacity="0.35"/>
+  <!-- street lamp with glow, kept clear of the title block -->
+  <circle cx="1052" cy="300" r="140" fill="url(#lampGlow)"/>
+  <line x1="1052" y1="330" x2="1052" y2="610" stroke="#0F172A" stroke-width="14"/>
+  <line x1="1052" y1="330" x2="1052" y2="610" stroke="#334155" stroke-width="8"/>
+  <circle cx="1052" cy="292" r="26" fill="#FDE68A"/>
+  <circle cx="1052" cy="292" r="40" fill="none" stroke="#F59E0B" stroke-width="5" stroke-opacity="0.8"/>
+  <!-- puddle with lamp reflection, clear of the footer line -->
+  <ellipse cx="1052" cy="700" rx="130" ry="16" fill="#60A5FA" fill-opacity="0.13"/>
+  <ellipse cx="1052" cy="698" rx="34" ry="6" fill="#FCD34D" fill-opacity="0.35"/>
   <!-- platform chip -->
   <rect x="64" y="64" width="252" height="78" rx="39" fill="#E1306C"/>
   <text x="190" y="120" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="42" font-weight="700" fill="#FFFFFF">Instagram</text>
