@@ -20,6 +20,14 @@
     <script src="components.js?v=8.3" defer></script>
 
     <style>
+        .kb-today-card { display: grid; grid-template-columns: 300px 1fr; }
+        .kb-today-card img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 170px; }
+        .kb-today-body { padding: 24px 26px; }
+        @media (max-width: 640px) {
+            .kb-today-card { grid-template-columns: 1fr; }
+            .kb-today-card img { height: 190px; min-height: 0; }
+            .kb-today-body { padding: 20px 20px 22px; }
+        }
         .article-card.hidden { display: none; }
         .card-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
         .article-thumb { width: 100%; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 14px; }
@@ -378,9 +386,9 @@
         </section>
         <section class="articles-section" id="daily-knowledge" style="margin-top: 10px;">
             <h2 class="section-title">📚 每日社福知識</h2>
-            <a href="knowledge/2026-12-05-cssa-history.html" style="display:grid; grid-template-columns: 300px 1fr; gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
-                <img src="images/knowledge-cssa.jpg" alt="綜援點嚟：由實物救濟到自力更生" style="width:100%; height:100%; object-fit:cover; display:block; min-height:170px;">
-                <span style="padding:24px 26px; display:flex; flex-direction:column; gap:9px;">
+            <a class="kb-today-card" href="knowledge/2026-12-05-cssa-history.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
+                <img src="images/knowledge-cssa.jpg" alt="綜援點嚟：由實物救濟到自力更生">
+                <span class="kb-today-body" style="display:flex; flex-direction:column; gap:9px;">
                     <span style="font-size:0.85rem; font-weight:900; letter-spacing:0.12em; color:#7C3AED;">今日一篇 ・ 12月5日</span>
                     <span style="font-size:1.3rem; font-weight:900; line-height:1.4; color:#0F172A;">綜援點嚟：由實物救濟到自力更生</span>
                     <span style="color:#475569; line-height:1.7;">1948 年派熱飯、1971 年公共援助、1993 年易名綜援、1999 年自力更生轉向——香港最後安全網嘅制度演變。</span>
