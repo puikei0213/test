@@ -45,21 +45,57 @@
         }
         .start-btn:active { transform: scale(0.97); }
 
-        /* 計時區 */
+        /* 計時區：液流圓盤 */
         .timer-view { display: none; flex-direction: column; align-items: center; width: 100%; }
         .disc-wrap { position: relative; width: min(72vw, 46vh, 420px); aspect-ratio: 1 / 1; }
         .disc {
             position: absolute; inset: 0; border-radius: 50%;
-            background: conic-gradient(from 0deg, #38BDF8 calc(var(--p, 1) * 1turn), rgba(255,255,255,0.08) 0);
-            box-shadow: 0 0 60px rgba(56,189,248,0.35), inset 0 0 0 3px rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.04);
+            border: 3px solid rgba(125,211,252,0.35);
+            box-shadow: 0 0 60px rgba(56,189,248,0.30), inset 0 0 40px rgba(0,0,0,0.35);
+            overflow: hidden;
         }
-        .disc-inner {
-            position: absolute; inset: 13%; border-radius: 50%; background: #101828;
-            display: flex; align-items: center; justify-content: center;
+        .fill {
+            position: absolute; left: 0; right: 0; bottom: 0;
+            height: calc(var(--p, 1) * 100%);
+            background: linear-gradient(180deg, #38BDF8 0%, #1B75BC 55%, #075985 100%);
+            transition: height 0.25s linear;
         }
+        /* 波浪：兩個大圓角塊喺水面慢速旋轉，俾圓盤裁出波浪邊 */
+        .wave {
+            position: absolute; left: 50%; bottom: calc(100% - 16px);
+            width: 220%; aspect-ratio: 1 / 1; transform: translateX(-50%) rotate(0deg);
+            pointer-events: none;
+        }
+        .wave.w1 { background: rgba(56,189,248,0.50); border-radius: 43% 45% 44% 46%; animation: waveSpin 8s linear infinite; }
+        .wave.w2 { background: rgba(186,230,253,0.30); border-radius: 46% 43% 45% 44%; animation: waveSpin 13s linear infinite reverse; }
+        @keyframes waveSpin {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+        /* 氣泡：喺液體入面慢慢上升 */
+        .bubbles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .bubbles span {
+            position: absolute; bottom: -4%; border-radius: 50%;
+            background: rgba(255,255,255,0.35); animation: rise linear infinite;
+        }
+        .bubbles span:nth-child(1) { left: 22%; width: 12px; height: 12px; animation-duration: 7s; }
+        .bubbles span:nth-child(2) { left: 44%; width: 8px; height: 8px; animation-duration: 9s; animation-delay: 1.6s; }
+        .bubbles span:nth-child(3) { left: 63%; width: 15px; height: 15px; animation-duration: 8s; animation-delay: 3s; }
+        .bubbles span:nth-child(4) { left: 78%; width: 7px; height: 7px; animation-duration: 6s; animation-delay: 0.8s; }
+        .bubbles span:nth-child(5) { left: 33%; width: 6px; height: 6px; animation-duration: 10s; animation-delay: 4.2s; }
+        @keyframes rise {
+            0% { transform: translateY(0); opacity: 0; }
+            12% { opacity: 0.8; }
+            92% { opacity: 0.5; }
+            100% { transform: translateY(-46vh); opacity: 0; }
+        }
+        .disc.paused .wave, .disc.paused .bubbles span { animation-play-state: paused; }
         .time-text {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
             font-size: clamp(3rem, 13vw, 5.2rem); font-weight: 900; letter-spacing: 2px;
-            font-variant-numeric: tabular-nums; text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+            font-variant-numeric: tabular-nums; text-shadow: 0 4px 24px rgba(0,0,0,0.55);
+            pointer-events: none;
         }
         .status-text { margin-top: 22px; font-size: 1.5rem; font-weight: 800; letter-spacing: 3px; color: #7DD3FC; min-height: 2rem; text-align:center; }
         .status-text.done { color: #FBBF24; font-size: 2rem; }
@@ -78,6 +114,9 @@
         .modal-content p { font-size: 1rem; line-height: 1.6; }
         .close-btn { width: 100%; background: #1B75BC; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; transition: 0.2s; }
         .close-btn:active { transform: scale(0.95); }
+        @media (prefers-reduced-motion: reduce) {
+            .wave, .bubbles span { animation: none; }
+        }
     </style>
     <link rel="manifest" href="../manifest.json">
     <link rel="stylesheet" href="widget-shell.css">
@@ -91,7 +130,7 @@
     <!-- 設定畫面 -->
     <div class="setup" id="setupView">
         <h1 class="page-title">⏱️ 共融視覺計時器</h1>
-        <p class="page-sub">色塊會隨住時間慢慢消減，唔使識睇鐘都知仲有幾耐。</p>
+        <p class="page-sub">望住水位慢慢下降，唔使識睇鐘都知仲有幾耐。</p>
 
         <div class="setup-label">揀時間（分鐘）</div>
         <div class="chip-row" id="presetRow">
@@ -123,8 +162,14 @@
     <!-- 計時畫面 -->
     <div class="timer-view" id="timerView">
         <div class="disc-wrap">
-            <div class="disc" id="disc"></div>
-            <div class="disc-inner"><div class="time-text" id="timeText">05:00</div></div>
+            <div class="disc" id="disc">
+                <div class="fill" id="fill">
+                    <div class="wave w1"></div>
+                    <div class="wave w2"></div>
+                    <div class="bubbles"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="time-text" id="timeText">05:00</div>
+            </div>
         </div>
         <div class="status-text" id="statusText">進行中…</div>
         <div class="controls">
@@ -140,10 +185,10 @@
             <h2>⏱️ 共融視覺計時器</h2>
             <p><strong>應用場景：</strong></p>
             <p>1. <strong>SEN／共融小組：</strong>俾參加者預視「仲有幾耐完」，減少不停問「完未呀」嘅焦慮。<br>
-               2. <strong>課堂同活動環節：</strong>討論、做手工、自由玩時間，全班一齊望住色塊消減嚟掌握節奏。<br>
+               2. <strong>課堂同活動環節：</strong>討論、做手工、自由玩時間，全班一齊望住水位下降嚟掌握節奏。<br>
                3. <strong>過渡時間：</strong>收拾、轉堂、排隊前俾一個清楚嘅時間預告。</p>
-            <p><strong>點解用色塊？</strong></p>
-            <p>教育局融合教育及特殊教育指引推介以視覺提示支援有特殊學習需要嘅學童掌握時間——色塊剩返幾多，剩返嘅時間就有幾多，唔使識睇時鐘都明。</p>
+            <p><strong>點解用水位？</strong></p>
+            <p>教育局融合教育及特殊教育指引推介以視覺提示支援有特殊學習需要嘅學童掌握時間——水剩返幾多，時間就剩返幾多，唔使識睇時鐘都明。液流同波浪都係慢速柔和嘅，唔會頻閃。</p>
             <p style="color:#666; font-size:0.9rem;">* 小貼士：對聲音敏感嘅參加者，可選「柔和閃光」（慢速明暗，唔係頻閃）或「靜音」模式；需要加時就㩒＋1／＋5 分鐘，唔使重新開始。全部喺本機運算，唔使連線。</p>
             <button class="close-btn" onclick="toggleInfo()">知道啦</button>
         </div>
@@ -226,6 +271,7 @@
             statusText.innerText = '時間到！';
             statusText.classList.add('done');
             pauseBtn.innerText = '▶ 再嚟一次';
+            disc.classList.add('paused');
             if (mode === 'bell') bell();
             else if (mode === 'flash') { document.body.classList.remove('flash-end'); void document.body.offsetWidth; document.body.classList.add('flash-end'); }
             if (navigator.vibrate) navigator.vibrate(200);
@@ -243,6 +289,7 @@
             statusText.innerText = '進行中…';
             statusText.classList.remove('done');
             pauseBtn.innerText = '⏸ 暫停';
+            disc.classList.remove('paused');
             setupView.style.display = 'none';
             timerView.style.display = 'flex';
             endAt = Date.now() + remainMs;
@@ -259,12 +306,14 @@
                 clearInterval(timerId); timerId = null; running = false;
                 statusText.innerText = '已暫停';
                 pauseBtn.innerText = '▶ 繼續';
+                disc.classList.add('paused');
                 releaseWake();
             } else {
                 endAt = Date.now() + remainMs;
                 timerId = setInterval(tick, 200); running = true;
                 statusText.innerText = '進行中…';
                 pauseBtn.innerText = '⏸ 暫停';
+                disc.classList.remove('paused');
                 requestWake();
             }
         });
@@ -279,6 +328,7 @@
         document.getElementById('resetBtn').addEventListener('click', function () {
             clearInterval(timerId); timerId = null; running = false; finished = false;
             releaseWake();
+            disc.classList.remove('paused');
             timerView.style.display = 'none';
             setupView.style.display = '';
             document.body.classList.remove('flash-end');
