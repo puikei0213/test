@@ -38,12 +38,29 @@
             background: rgba(255,255,255,0.06); color: white;
         }
         .start-btn {
-            margin-top: 30px; width: 100%; background: linear-gradient(135deg, #1B75BC, #38BDF8);
+            margin-top: 30px; width: 100%; background: linear-gradient(135deg, var(--c2, #1B75BC), var(--c1, #38BDF8));
             color: white; border: none; padding: 18px; border-radius: 18px;
             font-size: 1.4rem; font-weight: 900; letter-spacing: 4px; cursor: pointer; transition: 0.2s;
             box-shadow: 0 10px 30px rgba(27,117,188,0.45);
         }
         .start-btn:active { transform: scale(0.97); }
+
+
+        /* 顏色選擇 */
+        .swatch-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+        .swatch {
+            width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+            border: 3px solid rgba(255,255,255,0.25); transition: 0.15s; padding: 0;
+        }
+        .swatch:active { transform: scale(0.92); }
+        .swatch.selected { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.35), 0 6px 18px rgba(0,0,0,0.4); transform: scale(1.08); }
+        .custom-color { display: inline-flex; align-items: center; gap: 8px; color: #94A3B8; font-size: 0.95rem; }
+        .custom-color input[type="color"] {
+            width: 46px; height: 46px; border: 3px solid rgba(255,255,255,0.25); border-radius: 50%;
+            background: none; padding: 0; cursor: pointer; overflow: hidden;
+        }
+        .custom-color input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .custom-color input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
 
         /* 計時區：液流圓盤 */
         .timer-view { display: none; flex-direction: column; align-items: center; width: 100%; }
@@ -51,14 +68,14 @@
         .disc {
             position: absolute; inset: 0; border-radius: 50%;
             background: rgba(255,255,255,0.04);
-            border: 3px solid rgba(125,211,252,0.35);
-            box-shadow: 0 0 60px rgba(56,189,248,0.30), inset 0 0 40px rgba(0,0,0,0.35);
+            border: 3px solid var(--cborder, rgba(125,211,252,0.35));
+            box-shadow: 0 0 60px var(--cglow, rgba(56,189,248,0.30)), inset 0 0 40px rgba(0,0,0,0.35);
             overflow: hidden;
         }
         .fill {
             position: absolute; left: 0; right: 0; bottom: 0;
             height: calc(var(--p, 1) * 100%);
-            background: linear-gradient(180deg, #38BDF8 0%, #1B75BC 55%, #075985 100%);
+            background: linear-gradient(180deg, var(--c1, #38BDF8) 0%, var(--c2, #1B75BC) 55%, var(--c3, #075985) 100%);
             transition: height 0.25s linear;
         }
         /* 波浪：兩個大圓角塊喺水面慢速旋轉，俾圓盤裁出波浪邊 */
@@ -67,8 +84,8 @@
             width: 220%; aspect-ratio: 1 / 1; transform: translateX(-50%) rotate(0deg);
             pointer-events: none;
         }
-        .wave.w1 { background: rgba(56,189,248,0.50); border-radius: 43% 45% 44% 46%; animation: waveSpin 8s linear infinite; }
-        .wave.w2 { background: rgba(186,230,253,0.30); border-radius: 46% 43% 45% 44%; animation: waveSpin 13s linear infinite reverse; }
+        .wave.w1 { background: var(--wave1, rgba(56,189,248,0.50)); border-radius: 43% 45% 44% 46%; animation: waveSpin 8s linear infinite; }
+        .wave.w2 { background: var(--wave2, rgba(186,230,253,0.30)); border-radius: 46% 43% 45% 44%; animation: waveSpin 13s linear infinite reverse; }
         @keyframes waveSpin {
             from { transform: translateX(-50%) rotate(0deg); }
             to { transform: translateX(-50%) rotate(360deg); }
@@ -97,7 +114,7 @@
             font-variant-numeric: tabular-nums; text-shadow: 0 4px 24px rgba(0,0,0,0.55);
             pointer-events: none;
         }
-        .status-text { margin-top: 22px; font-size: 1.5rem; font-weight: 800; letter-spacing: 3px; color: #7DD3FC; min-height: 2rem; text-align:center; }
+        .status-text { margin-top: 22px; font-size: 1.5rem; font-weight: 800; letter-spacing: 3px; color: var(--c1, #7DD3FC); min-height: 2rem; text-align:center; }
         .status-text.done { color: #FBBF24; font-size: 2rem; }
         .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
         .ctl-btn {
@@ -154,6 +171,17 @@
             <button class="chip mode selected" data-mode="bell">🔔 響鈴</button>
             <button class="chip mode" data-mode="flash">💡 柔和閃光</button>
             <button class="chip mode" data-mode="silent">🤫 靜音</button>
+        </div>
+
+        <div class="setup-label">液體顏色</div>
+        <div class="swatch-row" id="colorRow">
+            <button class="swatch selected" data-color="ocean" title="海洋藍" style="background: linear-gradient(180deg,#38BDF8,#075985);"></button>
+            <button class="swatch" data-color="mint" title="薄荷綠" style="background: linear-gradient(180deg,#34D399,#065F46);"></button>
+            <button class="swatch" data-color="peach" title="蜜桃橙" style="background: linear-gradient(180deg,#FB923C,#9A3412);"></button>
+            <button class="swatch" data-color="grape" title="夢幻紫" style="background: linear-gradient(180deg,#A78BFA,#5B21B6);"></button>
+            <button class="swatch" data-color="sakura" title="櫻花粉" style="background: linear-gradient(180deg,#F472B6,#9D174D);"></button>
+            <button class="swatch" data-color="sunny" title="陽光黃" style="background: linear-gradient(180deg,#FACC15,#A16207);"></button>
+            <label class="custom-color"><input type="color" id="customColor" value="#1B75BC"> 自訂</label>
         </div>
 
         <button class="start-btn" id="startBtn">開始計時</button>
@@ -281,6 +309,59 @@
             if ('wakeLock' in navigator) { navigator.wakeLock.request('screen').then(function (w) { wakeLock = w; }).catch(function () { }); }
         }
         function releaseWake() { if (wakeLock) { wakeLock.release().catch(function () { }); wakeLock = null; } }
+
+
+        var COLOURS = {
+            ocean:  { c1: '#38BDF8', c2: '#1B75BC', c3: '#075985', wave1: 'rgba(56,189,248,0.50)',  wave2: 'rgba(186,230,253,0.30)', glow: 'rgba(56,189,248,0.30)',  border: 'rgba(125,211,252,0.35)' },
+            mint:   { c1: '#34D399', c2: '#10B981', c3: '#065F46', wave1: 'rgba(52,211,153,0.50)',  wave2: 'rgba(167,243,208,0.30)', glow: 'rgba(52,211,153,0.30)',  border: 'rgba(110,231,183,0.35)' },
+            peach:  { c1: '#FB923C', c2: '#F97316', c3: '#9A3412', wave1: 'rgba(251,146,60,0.50)',  wave2: 'rgba(254,215,170,0.32)', glow: 'rgba(251,146,60,0.30)',  border: 'rgba(253,186,116,0.40)' },
+            grape:  { c1: '#A78BFA', c2: '#8B5CF6', c3: '#5B21B6', wave1: 'rgba(167,139,250,0.50)', wave2: 'rgba(221,214,254,0.30)', glow: 'rgba(167,139,250,0.32)', border: 'rgba(196,181,253,0.38)' },
+            sakura: { c1: '#F472B6', c2: '#EC4899', c3: '#9D174D', wave1: 'rgba(244,114,182,0.50)', wave2: 'rgba(251,207,232,0.32)', glow: 'rgba(244,114,182,0.30)', border: 'rgba(249,168,212,0.40)' },
+            sunny:  { c1: '#FACC15', c2: '#EAB308', c3: '#A16207', wave1: 'rgba(250,204,21,0.50)',  wave2: 'rgba(254,240,138,0.35)', glow: 'rgba(250,204,21,0.28)',  border: 'rgba(253,224,71,0.40)' }
+        };
+        function hexToRgb(hex) {
+            var n = parseInt(hex.slice(1), 16);
+            return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+        }
+        function shade(hex, f) {
+            var c = hexToRgb(hex);
+            var f2 = function (v) { return Math.round(f >= 0 ? v + (255 - v) * f : v * (1 + f)); };
+            return 'rgb(' + f2(c.r) + ',' + f2(c.g) + ',' + f2(c.b) + ')';
+        }
+        function rgba(hex, a) { var c = hexToRgb(hex); return 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a + ')'; }
+        function applyColour(col, key) {
+            var root = document.documentElement.style;
+            root.setProperty('--c1', col.c1); root.setProperty('--c2', col.c2); root.setProperty('--c3', col.c3);
+            root.setProperty('--wave1', col.wave1); root.setProperty('--wave2', col.wave2);
+            root.setProperty('--cglow', col.glow); root.setProperty('--cborder', col.border);
+            try { localStorage.setItem('pk-visual-timer-colour', key); } catch (e) { }
+        }
+        function selectSwatch(key) {
+            document.querySelectorAll('#colorRow .swatch').forEach(function (b) {
+                b.classList.toggle('selected', b.getAttribute('data-color') === key);
+            });
+        }
+        document.getElementById('colorRow').addEventListener('click', function (e) {
+            var b = e.target.closest('.swatch'); if (!b) return;
+            var key = b.getAttribute('data-color');
+            applyColour(COLOURS[key], key); selectSwatch(key);
+        });
+        document.getElementById('customColor').addEventListener('input', function () {
+            var hex = this.value;
+            var col = { c1: shade(hex, 0.35), c2: hex, c3: shade(hex, -0.38), wave1: rgba(hex, 0.50), wave2: rgba(hex, 0.30), glow: rgba(hex, 0.30), border: rgba(hex, 0.40) };
+            applyColour(col, 'custom:' + hex); selectSwatch('__none__');
+        });
+        (function initColour() {
+            var saved = null;
+            try { saved = localStorage.getItem('pk-visual-timer-colour'); } catch (e) { }
+            if (saved && COLOURS[saved]) { applyColour(COLOURS[saved], saved); selectSwatch(saved); }
+            else if (saved && saved.indexOf('custom:') === 0) {
+                var hex = saved.slice(7);
+                document.getElementById('customColor').value = hex;
+                var col = { c1: shade(hex, 0.35), c2: hex, c3: shade(hex, -0.38), wave1: rgba(hex, 0.50), wave2: rgba(hex, 0.30), glow: rgba(hex, 0.30), border: rgba(hex, 0.40) };
+                applyColour(col, saved); selectSwatch('__none__');
+            }
+        })();
 
         document.getElementById('startBtn').addEventListener('click', function () {
             ensureAudio();
