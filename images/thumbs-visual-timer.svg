@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 388" width="668" height="388">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#12314F"/>
+      <stop offset="0.6" stop-color="#0B1E33"/>
+      <stop offset="1" stop-color="#060D18"/>
+    </radialGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#1B75BC"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="668" height="388" fill="url(#bg)"/>
+  <!-- faint concentric rings -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.14">
+    <circle cx="334" cy="194" r="168" stroke-width="2"/>
+    <circle cx="334" cy="194" r="140" stroke-width="2"/>
+    <circle cx="334" cy="194" r="112" stroke-width="2"/>
+  </g>
+  <!-- timer disc: remaining-time wedge (about 70% left) -->
+  <g filter="url(#glow)">
+    <circle cx="334" cy="194" r="96" fill="rgba(56,189,248,0.10)"/>
+    <path d="M334 194 L334 98 A96 96 0 1 1 242.8 224.6 Z" fill="url(#disc)"/>
+    <circle cx="334" cy="194" r="58" fill="#0A1826"/>
+  </g>
+  <!-- frame: white inner line + brand-blue outer -->
+  <rect x="10" y="10" width="648" height="368" rx="30" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="3" y="3" width="662" height="382" rx="34" fill="none" stroke="#1B75BC" stroke-width="6"/>
+</svg>
