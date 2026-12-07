@@ -32,6 +32,20 @@
         .category-filters .filter-btn[data-filter="fav"].active { background: #1B75BC; color: #fff; }
         main .card { border: 1px solid #C0C7D2; border-radius: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
         .cat-pill { display: inline-block; background: #C3DCFE; color: #005C99; font-size: 0.82rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-top: 10px; }
+        .pkx-wrap { margin: 0 0 26px; }
+        .pkx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .pkx-title { font-size: 1.25rem; font-weight: 900; color: #1E293B; margin: 0; }
+        .pkx-nav { display: flex; gap: 8px; }
+        .pkx-arrow { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
+        .pkx-viewport { overflow: hidden; }
+        .pkx-track { display: flex; gap: 14px; transition: transform 0.55s ease; }
+        .pkx-card { flex: 0 0 calc((100% - 28px) / 3); display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 16px; padding: 12px; text-decoration: none; color: #1E293B; position: relative; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+        .pkx-card img { width: 92px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 10px; flex: none; }
+        .pkx-name { font-weight: 800; display: block; font-size: 0.98rem; }
+        .pkx-desc { font-size: 0.82rem; color: #64748B; display: block; margin-top: 3px; line-height: 1.45; }
+        .pkx-badge { position: absolute; top: 10px; right: 10px; background: #E11D48; color: #fff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+        .pkx-badge.pick { background: #1B75BC; }
+        @media (max-width: 760px) { .pkx-card { flex-basis: 86%; } }
     </style>
     <link rel="manifest" href="manifest.json">
 </head>
@@ -46,6 +60,40 @@
         </div>
     </header>
     <main class="container" style="padding-bottom: 60px;">
+        <section class="pkx-wrap" aria-label="最新加精選工具">
+            <div class="pkx-head">
+                <h2 class="pkx-title">🆕 最新＋精選</h2>
+                <div class="pkx-nav"><button class="pkx-arrow" data-pkx-prev aria-label="上一組">‹</button><button class="pkx-arrow" data-pkx-next aria-label="下一組">›</button></div>
+            </div>
+            <div class="pkx-viewport"><div class="pkx-track">
+                <a class="pkx-card" href="widgets/photo-scrubber.html">
+                    <img src="images/thumbs-photo-scrubber.svg" alt="相片遮樣・清 EXIF">
+                    <span><span class="pkx-name">相片遮樣・清 EXIF</span><span class="pkx-desc">成批活動相遮樣＋清走 GPS，一次匯出 ZIP</span></span>
+                    <span class="pkx-badge">NEW・12月7日</span>
+                </a>
+                <a class="pkx-card" href="widgets/visual-timer.html">
+                    <img src="images/thumbs-visual-timer.svg" alt="共融視覺計時器">
+                    <span><span class="pkx-name">共融視覺計時器</span><span class="pkx-desc">液體水位倒數＋特大數字，SEN 同小組都啱用</span></span>
+                    <span class="pkx-badge">NEW・12月6日</span>
+                </a>
+                <a class="pkx-card" href="widgets/redactor.html">
+                    <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
+                    <span><span class="pkx-name">離線脫敏器</span><span class="pkx-desc">紀錄入面嘅身份證、電話、人名一鍵換成代號</span></span>
+                    <span class="pkx-badge">NEW・12月3日</span>
+                </a>
+                <a class="pkx-card" href="widgets/scoreboard.html">
+                    <img src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
+                    <span><span class="pkx-name">紅藍大對決計分板</span><span class="pkx-desc">㩒畫面加分自動出聲，連倒數計時</span></span>
+                    <span class="pkx-badge pick">⭐ 精選</span>
+                </a>
+                <a class="pkx-card" href="widgets/luckydraw.html">
+                    <img src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
+                    <span><span class="pkx-name">一鍵抽籤排序工具</span><span class="pkx-desc">上載名單隨機洗牌排次序，一鍵匯出 Excel</span></span>
+                    <span class="pkx-badge pick">⭐ 精選</span>
+                </a>
+            </div></div>
+        </section>
+
         <div class="category-filters">
             <button class="filter-btn active" data-filter="all">全部顯示</button>
             <button class="filter-btn" data-filter="fav">❤️ 我的最愛</button>
@@ -58,7 +106,53 @@
         </div>
 
         <p id="favEmpty" style="display:none; text-align:center; color:#64748B; margin:20px 0 4px;">仲未收藏任何工具——㩒卡片右上角嘅愛心就會加落嚟。收藏只存喺呢部裝置，唔會上傳。</p>
+
         <div class="grid-container" id="tools">
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="photo-scrubber" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
+                <img class="card-thumb" src="images/thumbs-photo-scrubber.svg" alt="相片遮樣・清 EXIF">
+                <div class="card-content">
+                    <h3>相片遮樣・清 EXIF</h3>
+                    <p>成批活動相一次過處理：本機遮蓋未簽同意書參加者嘅樣貌，再清走 GPS 等 EXIF 資料，一次匯出 ZIP，零上傳。</p>
+                    <span class="cat-pill">實用行政</span>
+                </div>
+                <a href="widgets/photo-scrubber.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="sen-mental"><button class="fav-btn" data-fav="visual-timer" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
+                <img class="card-thumb" src="images/thumbs-visual-timer.svg" alt="共融視覺計時器">
+                <div class="card-content">
+                    <h3>共融視覺計時器</h3>
+                    <p>色塊慢慢消減，特大數字顯示剩餘時間，唔使識睇鐘都知仲有幾耐。</p>
+                    <span class="cat-pill">SEN 支援</span>
+                </div>
+                <a href="widgets/visual-timer.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="redactor" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
+                <img class="card-thumb" src="images/thumbs-redactor.webp" alt="離線脫敏器">
+                <div class="card-content">
+                    <h3>離線脫敏器</h3>
+                    <p>行政用：將紀錄入面嘅身份證、電話、人名一鍵換成代號，本機處理零上傳，仲可以一鍵還原。</p>
+                    <span class="cat-pill">實用行政</span>
+                </div>
+                <a href="widgets/redactor.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="scoreboard" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
+                <img class="card-thumb" src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
+                <div class="card-content">
+                    <h3>紅藍大對決計分板</h3>
+                    <p>㩒畫面加分自動出聲，連倒數計時（可自訂時間）。</p>
+                    <span class="cat-pill">反應計分</span>
+                </div>
+                <a href="widgets/scoreboard.html" class="btn">立即開啟</a>
+            </article>
+            <article class="card" data-category="utility"><button class="fav-btn" data-fav="luckydraw" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
+                <img class="card-thumb" src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
+                <div class="card-content">
+                    <h3>一鍵抽籤排序工具</h3>
+                    <p>行政用：上載名單隨機洗牌排次序，一鍵匯出 Excel。</p>
+                    <span class="cat-pill">實用行政</span>
+                </div>
+                <a href="widgets/luckydraw.html" class="btn">立即開啟</a>
+            </article>
             <article class="card" data-category="group"><button class="fav-btn" data-fav="draw" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-draw.webp" alt="幸運號碼抽獎">
                 <div class="card-content">
@@ -94,15 +188,6 @@
                     <span class="cat-pill">實用行政</span>
                 </div>
                 <a href="widgets/mindmap.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="scoreboard" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
-                <div class="card-content">
-                    <h3>紅藍大對決計分板</h3>
-                    <p>㩒畫面加分自動出聲，連倒數計時（可自訂時間）。</p>
-                    <span class="cat-pill">反應計分</span>
-                </div>
-                <a href="widgets/scoreboard.html" class="btn">立即開啟</a>
             </article>
             <article class="card" data-category="reaction"><button class="fav-btn" data-fav="reaction" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-reaction.webp" alt="反應速度測試">
@@ -212,36 +297,6 @@
             </div>
                 <a href="widgets/game_artifact.html" class="btn">立即開啟</a>
             </article>
-            
-           <article class="card" data-category="utility"><button class="fav-btn" data-fav="luckydraw" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
-                <div class="card-content">
-                    <h3>一鍵抽籤排序工具</h3>
-                    <p>行政用：上載名單隨機洗牌排次序，一鍵匯出 Excel。</p>
-                    <span class="cat-pill">實用行政</span>
-                </div>
-                <a href="widgets/luckydraw.html" class="btn">立即開啟</a>
-            </article>
-
-            <article class="card" data-category="utility"><button class="fav-btn" data-fav="redactor" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-redactor.webp" alt="離線脫敏器">
-                <div class="card-content">
-                    <h3>離線脫敏器</h3>
-                    <p>行政用：將紀錄入面嘅身份證、電話、人名一鍵換成代號，本機處理零上傳，仲可以一鍵還原。</p>
-                    <span class="cat-pill">實用行政</span>
-                </div>
-                <a href="widgets/redactor.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="utility"><button class="fav-btn" data-fav="photo-scrubber" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-photo-scrubber.svg" alt="相片遮樣・清 EXIF">
-                <div class="card-content">
-                    <h3>相片遮樣・清 EXIF</h3>
-                    <p>成批活動相一次過處理：本機遮蓋未簽同意書參加者嘅樣貌，再清走 GPS 等 EXIF 資料，一次匯出 ZIP，零上傳。</p>
-                    <span class="cat-pill">實用行政</span>
-                </div>
-                <a href="widgets/photo-scrubber.html" class="btn">立即開啟</a>
-            </article>
-
             <article class="card" data-category="relax"><button class="fav-btn" data-fav="life-pulse" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-life-pulse.webp" alt="生命波頻">
                 <div class="card-content">
@@ -251,7 +306,6 @@
                 </div>
                 <a href="widgets/life-pulse.html" class="btn">立即開啟</a>
             </article>
-
             <article class="card" data-category="sen-mental"><button class="fav-btn" data-fav="social-cue-tuner" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
                 <img class="card-thumb" src="images/thumbs-social-cue-tuner.webp" alt="社交微調解碼儀">
                 <div class="card-content">
@@ -260,15 +314,6 @@
                     <span class="cat-pill">SEN 支援</span>
                 </div>
                 <a href="widgets/social-cue-tuner.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="sen-mental"><button class="fav-btn" data-fav="visual-timer" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-visual-timer.svg" alt="共融視覺計時器">
-                <div class="card-content">
-                    <h3>共融視覺計時器</h3>
-                    <p>色塊慢慢消減，特大數字顯示剩餘時間，唔使識睇鐘都知仲有幾耐。</p>
-                    <span class="cat-pill">SEN 支援</span>
-                </div>
-                <a href="widgets/visual-timer.html" class="btn">立即開啟</a>
             </article>
 
         </div>
@@ -338,6 +383,26 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+
+<script>
+document.querySelectorAll('.pkx-wrap').forEach(function(wrap) {
+    var track = wrap.querySelector('.pkx-track');
+    var cards = track.children.length, idx = 0, timer = null;
+    function visible() { return window.innerWidth <= 760 ? 1 : 3; }
+    function maxIdx() { return Math.max(0, cards - visible()); }
+    function step() { return cards ? track.children[0].getBoundingClientRect().width + 14 : 0; }
+    function go(i) { idx = i > maxIdx() ? 0 : (i < 0 ? maxIdx() : i); track.style.transform = 'translateX(' + (-idx * step()) + 'px)'; }
+    function stop() { if (timer) clearInterval(timer); }
+    function auto() { stop(); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function() { go(idx + 1); }, 4000); }
+    wrap.querySelector('[data-pkx-prev]').addEventListener('click', function() { go(idx - 1); auto(); });
+    wrap.querySelector('[data-pkx-next]').addEventListener('click', function() { go(idx + 1); auto(); });
+    wrap.addEventListener('pointerenter', stop);
+    wrap.addEventListener('pointerleave', auto);
+    wrap.addEventListener('pointerdown', stop);
+    window.addEventListener('resize', function() { go(idx); });
+    go(0); auto();
+});
 </script>
 </body>
 </html>

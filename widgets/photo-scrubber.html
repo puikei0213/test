@@ -134,24 +134,22 @@
     </div>
 
     <div class="pk-modal-overlay" id="infoModal">
-        <div class="pk-modal-card">
-            <button class="pk-modal-close" onclick="toggleInfo(false)">✕</button>
-            <h3 class="pk-modal-title">📖 說明書</h3>
-            <div class="pk-modal-body">
-                <p><strong>點用：</strong></p>
-                <ul>
-                    <li>一次揀成批活動相（幾十張都得），逐張㩒入去遮樣；唔使遮嘅相可以直接跳過。</li>
-                    <li>用手指或滑鼠喺要遮嘅樣上面塗抹：可以揀「打格」、「柔化」或者「實色遮蓋」，筆刷大小隨時調校。切換去另一張嗰陣，遮蓋會自動記住。</li>
-                    <li>搞掂晒就㩒畫面最底綠色嘅「✅ 完成・匯出全部」，會一次過下載一個 ZIP，入面係晒處理好嘅相。</li>
-                </ul>
-                <p><strong>EXIF 點處理：</strong></p>
-                <ul>
-                    <li>每張相都會話你知有冇藏住 GPS 位置、拍攝時間、裝置型號；縮圖上面有 ⚠GPS 標記嗰啲要特別留意。</li>
-                    <li>就算一張都唔遮，匯出嗰陣全部相都會重新編碼，EXIF 資料（包括 GPS）自動清走。</li>
-                    <li>匯出統一係 JPG，相片最長邊會縮到 2048px，方便出 Post 同交報告；原相唔會被改動。</li>
-                </ul>
-                <p><strong>私隱承諾：</strong>成個過程只喺你部裝置嘅瀏覽器入面做，唔經任何伺服器，離線都用得。私隱專員公署嘅匿名化指引亦建議，公開影像前應移除可識別個人身分嘅資料，並遮蓋未經同意者嘅樣貌。</p>
-            </div>
+        <div class="pk-modal-content">
+            <h2>📖 說明書</h2>
+            <p><strong>點用：</strong></p>
+            <ul>
+                <li>一次揀成批活動相（幾十張都得），逐張㩒入去遮樣；唔使遮嘅相可以直接跳過。</li>
+                <li>用手指或滑鼠喺要遮嘅樣上面塗抹：可以揀「打格」、「柔化」或者「實色遮蓋」，筆刷大小隨時調校。切換去另一張嗰陣，遮蓋會自動記住。</li>
+                <li>搞掂晒就㩒畫面最底綠色嘅「✅ 完成・匯出全部」，會一次過下載一個 ZIP，入面係晒處理好嘅相。</li>
+            </ul>
+            <p><strong>EXIF 點處理：</strong></p>
+            <ul>
+                <li>每張相都會話你知有冇藏住 GPS 位置、拍攝時間、裝置型號；縮圖上面有 ⚠GPS 標記嗰啲要特別留意。</li>
+                <li>就算一張都唔遮，匯出嗰陣全部相都會重新編碼，EXIF 資料（包括 GPS）自動清走。</li>
+                <li>匯出統一係 JPG，相片最長邊會縮到 2048px，方便出 Post 同交報告；原相唔會被改動。</li>
+            </ul>
+            <p><strong>私隱承諾：</strong>成個過程只喺你部裝置嘅瀏覽器入面做，唔經任何伺服器，離線都用得。私隱專員公署嘅匿名化指引亦建議，公開影像前應移除可識別個人身分嘅資料，並遮蓋未經同意者嘅樣貌。</p>
+            <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
         </div>
     </div>
 
