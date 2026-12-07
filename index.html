@@ -86,19 +86,18 @@
     <link rel="manifest" href="manifest.json">
 <style>
         .pkx-wrap { margin: 0 0 26px; }
-        .pkx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .pkx-title { font-size: 1.25rem; font-weight: 900; color: #1E293B; margin: 0; }
+        .pkx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .pkx-title { font-size: 1.35rem; font-weight: 900; color: #1E293B; margin: 0; }
         .pkx-nav { display: flex; gap: 8px; }
-        .pkx-arrow { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
+        .pkx-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
         .pkx-viewport { overflow: hidden; }
-        .pkx-track { display: flex; gap: 14px; transition: transform 0.55s ease; }
-        .pkx-card { flex: 0 0 calc((100% - 28px) / 3); display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 16px; padding: 12px; text-decoration: none; color: #1E293B; position: relative; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
-        .pkx-card img { width: 92px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 10px; flex: none; }
-        .pkx-name { font-weight: 800; display: block; font-size: 0.98rem; }
-        .pkx-desc { font-size: 0.82rem; color: #64748B; display: block; margin-top: 3px; line-height: 1.45; }
-        .pkx-badge { position: absolute; top: 10px; right: 10px; background: #E11D48; color: #fff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-        .pkx-badge.pick { background: #1B75BC; }
-        @media (max-width: 760px) { .pkx-card { flex-basis: 86%; } }
+        .pkx-track { display: flex; gap: 16px; transition: transform 0.55s ease; }
+        .pkx-card { flex: 0 0 calc((100% - 32px) / 3); display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 20px; padding: 18px; text-decoration: none; color: #1E293B; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+        .pkx-card img { width: 118px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; flex: none; }
+        .pkx-name { font-weight: 800; display: block; font-size: 1.08rem; line-height: 1.35; }
+        .pkx-badge { display: inline-block; margin-top: 6px; background: #E11D48; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+        .pkx-desc { font-size: 0.88rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.5; }
+        @media (max-width: 760px) { .pkx-card { flex-basis: 88%; } }
     </style>
 </head>
 <body>
@@ -135,7 +134,7 @@
     <section class="pk-stats-band">
         <div class="container">
             <div class="pk-stats">
-                <div class="pk-stat"><b>21<em>個</em></b><span>小工具</span></div>
+                <div class="pk-stat"><b>23<em>個</em></b><span>小工具</span></div>
                 <div class="pk-stat"><b>16<em>篇</em></b><span>文章・教案・教學</span></div>
                 <div class="pk-stat"><b>100<em>%</em></b><span>本地運算</span></div>
                 <div class="pk-stat"><b>每週</b><span>更新社福動向</span></div>
@@ -184,6 +183,55 @@
                 <p class="guide-note">💡 小貼士：加入主畫面會建立網站捷徑，方便隨時開啟；第一次開啟需要網絡，其後工具會自動快取，離線都可以使用。</p>
             </div>
         </details>
+
+        <section class="pkx-wrap" aria-label="最新上架工具">
+            <div class="pkx-head">
+                <h2 class="pkx-title">🆕 最新上架</h2>
+                <div class="pkx-nav"><button class="pkx-arrow" data-pkx-prev aria-label="上一組">‹</button><button class="pkx-arrow" data-pkx-next aria-label="下一組">›</button></div>
+            </div>
+            <div class="pkx-viewport"><div class="pkx-track">
+                <a class="pkx-card" href="widgets/photo-scrubber.html">
+                    <img src="images/thumbs-photo-scrubber.svg" alt="相片遮樣・清 EXIF">
+                    <span><span class="pkx-name">相片遮樣・清 EXIF</span><span class="pkx-badge">NEW・12月7日</span><span class="pkx-desc">成批活動相遮樣＋清走 GPS，一次匯出 ZIP</span></span>
+                </a>
+                <a class="pkx-card" href="widgets/visual-timer.html">
+                    <img src="images/thumbs-visual-timer.svg" alt="共融視覺計時器">
+                    <span><span class="pkx-name">共融視覺計時器</span><span class="pkx-badge">NEW・12月6日</span><span class="pkx-desc">液體水位倒數＋特大數字，SEN 同小組都啱用</span></span>
+                </a>
+                <a class="pkx-card" href="widgets/redactor.html">
+                    <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
+                    <span><span class="pkx-name">離線脫敏器</span><span class="pkx-badge">NEW・12月3日</span><span class="pkx-desc">紀錄入面嘅身份證、電話、人名一鍵換成代號</span></span>
+                </a>
+            </div></div>
+        </section>
+
+        <section class="articles-section pk-picks">
+            <div class="section-header">
+                <h2 class="section-title">⭐ 編輯精選</h2>
+                <p style="text-align:center; color:#64748B;">編輯選，唔係扮人氣榜</p>
+            </div>
+            <div class="pk-pick-list">
+                <a class="pk-pick" href="widgets/redactor.html">
+                    <span class="pk-pick-rank">1</span>
+                    <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
+                    <span class="pk-pick-body"><strong>離線脫敏器</strong><small>行政用：紀錄入面嘅身份證、電話、人名一鍵換成代號，本機處理零上傳，仲可以一鍵還原。</small></span>
+                    <span class="pk-pick-tag">最新工具</span>
+                </a>
+                <a class="pk-pick" href="widgets/scoreboard.html">
+                    <span class="pk-pick-rank">2</span>
+                    <img src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
+                    <span class="pk-pick-body"><strong>紅藍大對決計分板</strong><small>㩒畫面加分自動出聲，連倒數計時（可自訂時間）。</small></span>
+                    <span class="pk-pick-tag">帶組必備</span>
+                </a>
+                <a class="pk-pick" href="widgets/luckydraw.html">
+                    <span class="pk-pick-rank">3</span>
+                    <img src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
+                    <span class="pk-pick-body"><strong>一鍵抽籤排序工具</strong><small>行政用：上載名單隨機洗牌排次序，一鍵匯出 Excel。</small></span>
+                    <span class="pk-pick-tag">行政慳時</span>
+                </a>
+            </div>
+        </section>
+
 
         <div class="category-filters">
             <button class="filter-btn active" data-filter="all">全部顯示</button>
@@ -374,66 +422,6 @@
         </div>
         
         
-        <section class="pkx-wrap" aria-label="最新加精選工具">
-            <div class="pkx-head">
-                <h2 class="pkx-title">🆕 最新＋精選</h2>
-                <div class="pkx-nav"><button class="pkx-arrow" data-pkx-prev aria-label="上一組">‹</button><button class="pkx-arrow" data-pkx-next aria-label="下一組">›</button></div>
-            </div>
-            <div class="pkx-viewport"><div class="pkx-track">
-                <a class="pkx-card" href="widgets/photo-scrubber.html">
-                    <img src="images/thumbs-photo-scrubber.svg" alt="相片遮樣・清 EXIF">
-                    <span><span class="pkx-name">相片遮樣・清 EXIF</span><span class="pkx-desc">成批活動相遮樣＋清走 GPS，一次匯出 ZIP</span></span>
-                    <span class="pkx-badge">NEW・12月7日</span>
-                </a>
-                <a class="pkx-card" href="widgets/visual-timer.html">
-                    <img src="images/thumbs-visual-timer.svg" alt="共融視覺計時器">
-                    <span><span class="pkx-name">共融視覺計時器</span><span class="pkx-desc">液體水位倒數＋特大數字，SEN 同小組都啱用</span></span>
-                    <span class="pkx-badge">NEW・12月6日</span>
-                </a>
-                <a class="pkx-card" href="widgets/redactor.html">
-                    <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
-                    <span><span class="pkx-name">離線脫敏器</span><span class="pkx-desc">紀錄入面嘅身份證、電話、人名一鍵換成代號</span></span>
-                    <span class="pkx-badge">NEW・12月3日</span>
-                </a>
-                <a class="pkx-card" href="widgets/scoreboard.html">
-                    <img src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
-                    <span><span class="pkx-name">紅藍大對決計分板</span><span class="pkx-desc">㩒畫面加分自動出聲，連倒數計時</span></span>
-                    <span class="pkx-badge pick">⭐ 精選</span>
-                </a>
-                <a class="pkx-card" href="widgets/luckydraw.html">
-                    <img src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
-                    <span><span class="pkx-name">一鍵抽籤排序工具</span><span class="pkx-desc">上載名單隨機洗牌排次序，一鍵匯出 Excel</span></span>
-                    <span class="pkx-badge pick">⭐ 精選</span>
-                </a>
-            </div></div>
-        </section>
-
-        <section class="articles-section pk-picks">
-            <div class="section-header">
-                <h2 class="section-title">⭐ 編輯精選</h2>
-                <p style="text-align:center; color:#64748B;">編輯選，唔係扮人氣榜</p>
-            </div>
-            <div class="pk-pick-list">
-                <a class="pk-pick" href="widgets/redactor.html">
-                    <span class="pk-pick-rank">1</span>
-                    <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
-                    <span class="pk-pick-body"><strong>離線脫敏器</strong><small>行政用：紀錄入面嘅身份證、電話、人名一鍵換成代號，本機處理零上傳，仲可以一鍵還原。</small></span>
-                    <span class="pk-pick-tag">最新工具</span>
-                </a>
-                <a class="pk-pick" href="widgets/scoreboard.html">
-                    <span class="pk-pick-rank">2</span>
-                    <img src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
-                    <span class="pk-pick-body"><strong>紅藍大對決計分板</strong><small>㩒畫面加分自動出聲，連倒數計時（可自訂時間）。</small></span>
-                    <span class="pk-pick-tag">帶組必備</span>
-                </a>
-                <a class="pk-pick" href="widgets/luckydraw.html">
-                    <span class="pk-pick-rank">3</span>
-                    <img src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
-                    <span class="pk-pick-body"><strong>一鍵抽籤排序工具</strong><small>行政用：上載名單隨機洗牌排次序，一鍵匯出 Excel。</small></span>
-                    <span class="pk-pick-tag">行政慳時</span>
-                </a>
-            </div>
-        </section>
         <section class="articles-section" id="daily-knowledge" style="margin-top: 10px;">
             <h2 class="section-title">📚 每日社福知識</h2>
             <a class="kb-today-card" href="knowledge/2026-12-06-ifsc.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">

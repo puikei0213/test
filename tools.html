@@ -33,19 +33,18 @@
         main .card { border: 1px solid #C0C7D2; border-radius: 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
         .cat-pill { display: inline-block; background: #C3DCFE; color: #005C99; font-size: 0.82rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-top: 10px; }
         .pkx-wrap { margin: 0 0 26px; }
-        .pkx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .pkx-title { font-size: 1.25rem; font-weight: 900; color: #1E293B; margin: 0; }
+        .pkx-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .pkx-title { font-size: 1.35rem; font-weight: 900; color: #1E293B; margin: 0; }
         .pkx-nav { display: flex; gap: 8px; }
-        .pkx-arrow { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
+        .pkx-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
         .pkx-viewport { overflow: hidden; }
-        .pkx-track { display: flex; gap: 14px; transition: transform 0.55s ease; }
-        .pkx-card { flex: 0 0 calc((100% - 28px) / 3); display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 16px; padding: 12px; text-decoration: none; color: #1E293B; position: relative; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
-        .pkx-card img { width: 92px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 10px; flex: none; }
-        .pkx-name { font-weight: 800; display: block; font-size: 0.98rem; }
-        .pkx-desc { font-size: 0.82rem; color: #64748B; display: block; margin-top: 3px; line-height: 1.45; }
-        .pkx-badge { position: absolute; top: 10px; right: 10px; background: #E11D48; color: #fff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-        .pkx-badge.pick { background: #1B75BC; }
-        @media (max-width: 760px) { .pkx-card { flex-basis: 86%; } }
+        .pkx-track { display: flex; gap: 16px; transition: transform 0.55s ease; }
+        .pkx-card { flex: 0 0 calc((100% - 32px) / 3); display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 20px; padding: 18px; text-decoration: none; color: #1E293B; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+        .pkx-card img { width: 118px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; flex: none; }
+        .pkx-name { font-weight: 800; display: block; font-size: 1.08rem; line-height: 1.35; }
+        .pkx-badge { display: inline-block; margin-top: 6px; background: #E11D48; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+        .pkx-desc { font-size: 0.88rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.5; }
+        @media (max-width: 760px) { .pkx-card { flex-basis: 88%; } }
     </style>
     <link rel="manifest" href="manifest.json">
 </head>
@@ -60,36 +59,23 @@
         </div>
     </header>
     <main class="container" style="padding-bottom: 60px;">
-        <section class="pkx-wrap" aria-label="最新加精選工具">
+        <section class="pkx-wrap" aria-label="最新上架工具">
             <div class="pkx-head">
-                <h2 class="pkx-title">🆕 最新＋精選</h2>
+                <h2 class="pkx-title">🆕 最新上架</h2>
                 <div class="pkx-nav"><button class="pkx-arrow" data-pkx-prev aria-label="上一組">‹</button><button class="pkx-arrow" data-pkx-next aria-label="下一組">›</button></div>
             </div>
             <div class="pkx-viewport"><div class="pkx-track">
                 <a class="pkx-card" href="widgets/photo-scrubber.html">
                     <img src="images/thumbs-photo-scrubber.svg" alt="相片遮樣・清 EXIF">
-                    <span><span class="pkx-name">相片遮樣・清 EXIF</span><span class="pkx-desc">成批活動相遮樣＋清走 GPS，一次匯出 ZIP</span></span>
-                    <span class="pkx-badge">NEW・12月7日</span>
+                    <span><span class="pkx-name">相片遮樣・清 EXIF</span><span class="pkx-badge">NEW・12月7日</span><span class="pkx-desc">成批活動相遮樣＋清走 GPS，一次匯出 ZIP</span></span>
                 </a>
                 <a class="pkx-card" href="widgets/visual-timer.html">
                     <img src="images/thumbs-visual-timer.svg" alt="共融視覺計時器">
-                    <span><span class="pkx-name">共融視覺計時器</span><span class="pkx-desc">液體水位倒數＋特大數字，SEN 同小組都啱用</span></span>
-                    <span class="pkx-badge">NEW・12月6日</span>
+                    <span><span class="pkx-name">共融視覺計時器</span><span class="pkx-badge">NEW・12月6日</span><span class="pkx-desc">液體水位倒數＋特大數字，SEN 同小組都啱用</span></span>
                 </a>
                 <a class="pkx-card" href="widgets/redactor.html">
                     <img src="images/thumbs-redactor.webp" alt="離線脫敏器">
-                    <span><span class="pkx-name">離線脫敏器</span><span class="pkx-desc">紀錄入面嘅身份證、電話、人名一鍵換成代號</span></span>
-                    <span class="pkx-badge">NEW・12月3日</span>
-                </a>
-                <a class="pkx-card" href="widgets/scoreboard.html">
-                    <img src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
-                    <span><span class="pkx-name">紅藍大對決計分板</span><span class="pkx-desc">㩒畫面加分自動出聲，連倒數計時</span></span>
-                    <span class="pkx-badge pick">⭐ 精選</span>
-                </a>
-                <a class="pkx-card" href="widgets/luckydraw.html">
-                    <img src="images/thumbs-luckydraw.webp" alt="一鍵抽籤排序工具">
-                    <span><span class="pkx-name">一鍵抽籤排序工具</span><span class="pkx-desc">上載名單隨機洗牌排次序，一鍵匯出 Excel</span></span>
-                    <span class="pkx-badge pick">⭐ 精選</span>
+                    <span><span class="pkx-name">離線脫敏器</span><span class="pkx-badge">NEW・12月3日</span><span class="pkx-desc">紀錄入面嘅身份證、電話、人名一鍵換成代號</span></span>
                 </a>
             </div></div>
         </section>
