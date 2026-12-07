@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 388" width="668" height="388">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#12314F"/>
+      <stop offset="0.6" stop-color="#0B1E33"/>
+      <stop offset="1" stop-color="#060D18"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34D399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="photoClip"><rect x="174" y="84" width="320" height="220" rx="16"/></clipPath>
+  </defs>
+  <rect width="668" height="388" fill="url(#bg)"/>
+  <!-- photo card -->
+  <g filter="url(#glow)">
+    <rect x="174" y="84" width="320" height="220" rx="16" fill="url(#sky)"/>
+    <g clip-path="url(#photoClip)">
+      <circle cx="248" cy="140" r="24" fill="#FDE68A"/>
+      <path d="M174 304 L290 196 L372 262 L428 222 L494 268 L494 304 Z" fill="#1B75BC" opacity="0.75"/>
+      <path d="M174 304 L238 240 L330 304 Z" fill="#0F4C81" opacity="0.8"/>
+      <!-- person silhouette with mosaic face -->
+      <circle cx="408" cy="196" r="27" fill="#F1C27D"/>
+      <path d="M362 304 C362 262 384 246 408 246 C432 246 454 262 454 304 Z" fill="#334155"/>
+      <g>
+        <rect x="384" y="172" width="16" height="16" fill="#94A3B8"/>
+        <rect x="400" y="172" width="16" height="16" fill="#64748B"/>
+        <rect x="416" y="172" width="16" height="16" fill="#CBD5E1"/>
+        <rect x="384" y="188" width="16" height="16" fill="#64748B"/>
+        <rect x="400" y="188" width="16" height="16" fill="#CBD5E1"/>
+        <rect x="416" y="188" width="16" height="16" fill="#94A3B8"/>
+        <rect x="384" y="204" width="16" height="16" fill="#CBD5E1"/>
+        <rect x="400" y="204" width="16" height="16" fill="#94A3B8"/>
+        <rect x="416" y="204" width="16" height="16" fill="#64748B"/>
+      </g>
+    </g>
+    <rect x="174" y="84" width="320" height="220" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3"/>
+  </g>
+  <!-- shield badge: EXIF cleared -->
+  <g filter="url(#glow)">
+    <path d="M470 236 L508 252 L508 288 C508 318 492 338 470 348 C448 338 432 318 432 288 L432 252 Z" fill="url(#shield)"/>
+    <path d="M452 292 L465 305 L489 278" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- frame: white inner line + brand-blue outer -->
+  <rect x="10" y="10" width="648" height="368" rx="30" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="3" y="3" width="662" height="382" rx="34" fill="none" stroke="#1B75BC" stroke-width="6"/>
+</svg>
