@@ -4,32 +4,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>相片遮樣・清 EXIF｜配記小工具</title>
-<meta name="description" content="喺自己部機幫活動相片遮蓋樣貌、清走 GPS 等 EXIF 資料，零上傳，匯出先安心出 Post、做報告。">
+<meta name="description" content="一次過揀成批活動相，喺自己部機遮蓋樣貌、清走 GPS 等 EXIF 資料，零上傳，一次匯出成個 ZIP。">
 <link rel="manifest" href="../manifest.json">
 <meta name="theme-color" content="#101828">
 <link rel="stylesheet" href="widget-shell.css">
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans TC', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #101828; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 92px 16px 40px; }
+    body { background: #101828; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 92px 16px 130px; }
     .wrap { width: 100%; max-width: 760px; display: flex; flex-direction: column; align-items: center; }
     h1 { font-size: clamp(1.35rem, 5.5vw, 1.9rem); font-weight: 900; text-align: center; line-height: 1.35; }
     .subtitle { color: #94A3B8; font-size: 0.95rem; margin-top: 8px; text-align: center; line-height: 1.6; }
     .privacy-note { margin-top: 12px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #BAE6FD; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 999px; text-align: center; }
-
     .drop { margin-top: 26px; width: 100%; border: 2px dashed rgba(148,163,184,0.5); border-radius: 20px; padding: 44px 20px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: rgba(255,255,255,0.03); }
     .drop:hover, .drop.over { border-color: #38BDF8; background: rgba(56,189,248,0.07); }
     .drop .big { font-size: 1.15rem; font-weight: 900; }
     .drop .small { color: #94A3B8; font-size: 0.88rem; margin-top: 8px; line-height: 1.6; }
     input[type=file] { display: none; }
-
-    .editor { display: none; width: 100%; margin-top: 22px; flex-direction: column; align-items: center; }
+    .queue { display: none; width: 100%; margin-top: 22px; }
+    .queue.on { display: block; }
+    .queue-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .queue-count { font-weight: 900; font-size: 1rem; }
+    .queue-hint { color: #94A3B8; font-size: 0.82rem; margin-top: 2px; }
+    .add-btn { border: 1px solid rgba(56,189,248,0.5); background: rgba(56,189,248,0.12); color: #BAE6FD; font-weight: 800; font-size: 0.9rem; padding: 9px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
+    .thumb { position: relative; flex: 0 0 auto; width: 74px; height: 74px; border-radius: 12px; overflow: hidden; border: 3px solid transparent; cursor: pointer; padding: 0; background: #0B1120; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb.active { border-color: #38BDF8; }
+    .thumb .badge { position: absolute; left: 4px; bottom: 4px; font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: rgba(6,13,24,0.78); color: #6EE7B7; }
+    .thumb .badge.gps { color: #FBBF24; }
+    .thumb .dot { position: absolute; right: 5px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: #38BDF8; border: 2px solid #fff; display: none; }
+    .thumb.edited .dot { display: block; }
+    .editor { display: none; width: 100%; margin-top: 8px; flex-direction: column; align-items: center; }
     .editor.on { display: flex; }
     .canvas-box { width: 100%; display: flex; justify-content: center; }
     canvas#cv { max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,0.45); touch-action: none; cursor: crosshair; background: #0B1120; }
     .exif-line { margin-top: 14px; font-size: 0.9rem; line-height: 1.65; text-align: center; color: #CBD5E1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); padding: 10px 16px; border-radius: 14px; width: 100%; }
     .exif-line .warn { color: #FBBF24; font-weight: 900; }
     .exif-line .ok { color: #6EE7B7; font-weight: 900; }
-
     .toolbar { margin-top: 16px; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .tb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .tb-label { font-size: 0.85rem; font-weight: 700; color: #94A3B8; min-width: 64px; }
@@ -41,12 +52,18 @@
     .mini-btn { border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06); color: #E2E8F0; font-size: 0.9rem; font-weight: 700; padding: 10px 16px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
     .mini-btn:active { transform: scale(0.95); }
     .mini-btn:disabled { opacity: 0.35; cursor: default; }
-    .actions { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
-    .btn-main { border: none; background: linear-gradient(135deg, #1B75BC, #38BDF8); color: #fff; font-size: 1.05rem; font-weight: 900; padding: 15px 34px; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 24px rgba(27,117,188,0.4); transition: transform 0.15s; }
-    .btn-main:active { transform: scale(0.96); }
-    .btn-ghost { border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #E2E8F0; font-size: 1rem; font-weight: 700; padding: 15px 26px; border-radius: 999px; cursor: pointer; }
+    .actions { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .btn-sub { border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #E2E8F0; font-size: 0.95rem; font-weight: 700; padding: 12px 22px; border-radius: 999px; cursor: pointer; }
     .done-note { display: none; margin-top: 14px; color: #6EE7B7; font-weight: 700; font-size: 0.95rem; text-align: center; line-height: 1.6; }
     .done-note.on { display: block; }
+    .donebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: none; justify-content: center; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: rgba(9, 15, 28, 0.92); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.1); }
+    .donebar.on { display: flex; }
+    .donebar-inner { width: 100%; max-width: 760px; display: flex; align-items: center; gap: 10px; }
+    .nav-btn { border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #E2E8F0; font-weight: 800; font-size: 0.92rem; padding: 13px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .nav-btn:disabled { opacity: 0.3; }
+    .pos { color: #94A3B8; font-size: 0.85rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .btn-done { flex: 1; border: none; background: linear-gradient(135deg, #059669, #34D399); color: #fff; font-size: 1.02rem; font-weight: 900; padding: 14px 10px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 22px rgba(5,150,105,0.45); white-space: nowrap; }
+    .btn-done:disabled { opacity: 0.6; }
 </style>
 </head>
 <body>
@@ -57,19 +74,29 @@
 
     <div class="wrap">
         <h1>📷 相片遮樣・清 EXIF</h1>
-        <p class="subtitle">活動相出 Post、交報告之前，幫未簽同意書嘅參加者遮樣，<br>再清走相片入面嘅 GPS 位置等隱藏資料。</p>
+        <p class="subtitle">一次過揀成批活動相，幫未簽同意書嘅參加者遮樣，<br>再清走相片入面嘅 GPS 位置等隱藏資料，一次匯出晒。</p>
         <div class="privacy-note">🔒 全部喺你部機入面處理，相片唔會上傳去任何伺服器</div>
 
         <label class="drop" id="drop">
-            <div class="big">㩒呢度揀一張相，或者拖張相入嚟</div>
-            <div class="small">支援 JPG / PNG；原相唔會被改動，處理完匯出一個新檔案</div>
-            <input type="file" id="file" accept="image/*">
+            <div class="big">㩒呢度一次揀晒成批相，或者拖相入嚟</div>
+            <div class="small">支援 JPG / PNG，可以揀幾十張；原相唔會被改動，處理完匯出新檔案</div>
+            <input type="file" id="file" accept="image/*" multiple>
         </label>
+
+        <section class="queue" id="queue">
+            <div class="queue-head">
+                <div>
+                    <div class="queue-count" id="queueCount"></div>
+                    <div class="queue-hint">藍點 = 已遮樣；冇遮嘅相匯出時會自動淨清 EXIF</div>
+                </div>
+                <button class="add-btn" id="addBtn">＋ 加相</button>
+            </div>
+            <div class="strip" id="strip"></div>
+        </section>
 
         <section class="editor" id="editor">
             <div class="canvas-box"><canvas id="cv" width="800" height="600"></canvas></div>
             <div class="exif-line" id="exifLine"></div>
-
             <div class="toolbar">
                 <div class="tb-row">
                     <span class="tb-label">遮樣方式</span>
@@ -87,16 +114,23 @@
                 <div class="tb-row">
                     <span class="tb-label">改錯咗</span>
                     <button class="mini-btn" id="undoBtn" disabled>↩ 復原上一步</button>
-                    <button class="mini-btn" id="resetBtn">清除所有遮蓋</button>
+                    <button class="mini-btn" id="resetBtn">清除呢張所有遮蓋</button>
                 </div>
             </div>
-
             <div class="actions">
-                <button class="btn-main" id="exportBtn">⬇ 匯出處理好嘅相（已清 EXIF）</button>
-                <button class="btn-ghost" id="againBtn">換一張</button>
+                <button class="btn-sub" id="exportOneBtn">⬇ 淨係匯出呢張</button>
             </div>
             <p class="done-note" id="doneNote"></p>
         </section>
+    </div>
+
+    <div class="donebar" id="donebar">
+        <div class="donebar-inner">
+            <button class="nav-btn" id="prevBtn">← 上一張</button>
+            <span class="pos" id="posText"></span>
+            <button class="nav-btn" id="nextBtn">下一張 →</button>
+            <button class="btn-done" id="doneBtn">✅ 完成・匯出全部</button>
+        </div>
     </div>
 
     <div class="pk-modal-overlay" id="infoModal">
@@ -106,16 +140,17 @@
             <div class="pk-modal-body">
                 <p><strong>點用：</strong></p>
                 <ul>
-                    <li>揀一張活動相，工具會即刻話你知相入面有冇藏住 GPS 位置、拍攝時間、裝置型號等 EXIF 資料。</li>
-                    <li>用手指或滑鼠喺要遮嘅樣上面塗抹：可以揀「打格」、「柔化」或者「實色遮蓋」，筆刷大小隨時調校。</li>
-                    <li>㩒「匯出」，就會下載一張新相 — 遮蓋已經黐實，EXIF 資料亦會喺匯出時全部清走。</li>
+                    <li>一次揀成批活動相（幾十張都得），逐張㩒入去遮樣；唔使遮嘅相可以直接跳過。</li>
+                    <li>用手指或滑鼠喺要遮嘅樣上面塗抹：可以揀「打格」、「柔化」或者「實色遮蓋」，筆刷大小隨時調校。切換去另一張嗰陣，遮蓋會自動記住。</li>
+                    <li>搞掂晒就㩒畫面最底綠色嘅「✅ 完成・匯出全部」，會一次過下載一個 ZIP，入面係晒處理好嘅相。</li>
                 </ul>
-                <p><strong>點解要清 EXIF？</strong></p>
+                <p><strong>EXIF 點處理：</strong></p>
                 <ul>
-                    <li>手機影嘅相好多時藏住精確 GPS 座標，一出 Post 等於公開咗活動地點甚至參加者行蹤。</li>
-                    <li>私隱專員公署嘅匿名化指引建議，公開影像前應移除可識別個人身分嘅資料，並遮蓋未經同意者嘅樣貌。</li>
+                    <li>每張相都會話你知有冇藏住 GPS 位置、拍攝時間、裝置型號；縮圖上面有 ⚠GPS 標記嗰啲要特別留意。</li>
+                    <li>就算一張都唔遮，匯出嗰陣全部相都會重新編碼，EXIF 資料（包括 GPS）自動清走。</li>
+                    <li>匯出統一係 JPG，相片最長邊會縮到 2048px，方便出 Post 同交報告；原相唔會被改動。</li>
                 </ul>
-                <p><strong>私隱承諾：</strong>成個過程只喺你部裝置嘅瀏覽器入面做，唔經任何伺服器，離線都用得。原相唔會被改動。</p>
+                <p><strong>私隱承諾：</strong>成個過程只喺你部裝置嘅瀏覽器入面做，唔經任何伺服器，離線都用得。私隱專員公署嘅匿名化指引亦建議，公開影像前應移除可識別個人身分嘅資料，並遮蓋未經同意者嘅樣貌。</p>
             </div>
         </div>
     </div>
@@ -126,48 +161,73 @@
 
     var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
     var editor = document.getElementById('editor'), drop = document.getElementById('drop');
+    var queueEl = document.getElementById('queue'), strip = document.getElementById('strip');
     var exifLine = document.getElementById('exifLine'), doneNote = document.getElementById('doneNote');
-    var cleanImg = null;        // 未遮蓋嘅原圖（Image 物件）
-    var undoStack = [];         // 每筆之前嘅快照（dataURL）
+    var donebar = document.getElementById('donebar'), posText = document.getElementById('posText');
+    var items = [];        // {file, name, url, exif, editedBlob, thumbEl}
+    var current = -1;
+    var cleanImg = null;   // 目前相片嘅未遮蓋原圖
+    var undoStack = [];
     var mode = 'mosaic';
-    var drawing = false, lastPt = null;
+    var drawing = false, lastPt = null, exporting = false, touchedNow = false;
 
-    // ---------- 載入相片 ----------
-    document.getElementById('file').addEventListener('change', function(e) {
-        if (e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
+    // ---------- 揀相 ----------
+    var fileInput = document.getElementById('file');
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files && e.target.files.length) addFiles(e.target.files);
         e.target.value = '';
     });
+    document.getElementById('addBtn').addEventListener('click', function() { fileInput.click(); });
     ['dragover','dragleave','drop'].forEach(function(ev) {
         drop.addEventListener(ev, function(e) {
             e.preventDefault();
             drop.classList.toggle('over', ev === 'dragover');
-            if (ev === 'drop' && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+            if (ev === 'drop' && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
         });
     });
 
-    function loadFile(file) {
-        var isJpeg = /jpe?g/i.test(file.type) || /\.jpe?g$/i.test(file.name);
-        if (isJpeg) {
-            file.arrayBuffer().then(function(buf) { showExif(detectExif(buf), file.name); }).catch(function(){ showExif(null, file.name); });
+    function addFiles(fileList) {
+        var start = items.length;
+        Array.prototype.forEach.call(fileList, function(file) {
+            if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic)$/i.test(file.name)) return;
+            var item = { file: file, name: file.name, url: URL.createObjectURL(file), exif: undefined, editedBlob: null, thumbEl: null };
+            items.push(item);
+            buildThumb(item, items.length - 1);
+            detectForItem(item);
+        });
+        if (items.length && current < 0) selectPhoto(0);
+        else if (items.length > start) updateBar();
+        queueEl.classList.add('on');
+        donebar.classList.add('on');
+        updateCount();
+    }
+    function buildThumb(item, idx) {
+        var b = document.createElement('button');
+        b.className = 'thumb'; b.type = 'button';
+        b.innerHTML = '<img alt=""><span class="badge">…</span><span class="dot"></span>';
+        b.querySelector('img').src = item.url;
+        b.addEventListener('click', function() { selectPhoto(idx); });
+        item.thumbEl = b;
+        strip.appendChild(b);
+    }
+    function updateCount() {
+        var edited = items.filter(function(i) { return i.editedBlob; }).length;
+        document.getElementById('queueCount').textContent = '共 ' + items.length + ' 張相' + (edited ? '（已遮樣 ' + edited + ' 張）' : '');
+    }
+    function detectForItem(item) {
+        var badge = item.thumbEl.querySelector('.badge');
+        if (/jpe?g/i.test(item.file.type) || /\.jpe?g$/i.test(item.file.name)) {
+            item.file.arrayBuffer().then(function(buf) {
+                item.exif = detectExif(buf);
+                if (item.exif && item.exif.gps) { badge.textContent = '⚠GPS'; badge.classList.add('gps'); }
+                else if (item.exif && (item.exif.make || item.exif.model || item.exif.datetime)) { badge.textContent = 'EXIF'; }
+                else { badge.textContent = '✓ 清白'; }
+                if (items[current] === item) showExif(item);
+            }).catch(function() { item.exif = null; badge.textContent = '✓'; });
         } else {
-            exifLine.innerHTML = '呢張係 PNG 圖，一般唔藏 EXIF 位置資料；匯出時會重新編碼，確保唔帶走任何附加資料。';
+            item.exif = 'na';
+            badge.textContent = 'PNG';
         }
-        var url = URL.createObjectURL(file);
-        var img = new Image();
-        img.onload = function() {
-            var MAX = 2560, w = img.naturalWidth, h = img.naturalHeight;
-            var scale = Math.min(1, MAX / Math.max(w, h));
-            cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
-            ctx.drawImage(img, 0, 0, cv.width, cv.height);
-            cleanImg = img; undoStack = [];
-            document.getElementById('undoBtn').disabled = true;
-            doneNote.classList.remove('on');
-            editor.classList.add('on');
-            drop.style.display = 'none';
-            editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-        img.onerror = function() { alert('呢個檔案讀唔到，試下另一張相。'); };
-        img.src = url;
     }
 
     // ---------- EXIF 偵測（只睇有冇，唔顯示實際座標） ----------
@@ -206,17 +266,78 @@
         }
         return found;
     }
-    function showExif(found, name) {
-        if (!found || (!found.make && !found.model && !found.datetime && !found.gps)) {
-            exifLine.innerHTML = '<span class="ok">✓ 未偵測到 EXIF 資料</span> — 呢張相冇藏住拍攝資料，遮好樣就可以匯出。';
+    function showExif(item) {
+        if (item.exif === 'na') {
+            exifLine.innerHTML = '呢張係 PNG 圖，一般唔藏 EXIF 位置資料；匯出時會重新編碼，確保唔帶走任何附加資料。';
             return;
         }
-        var items = [];
-        if (found.gps) items.push('<span class="warn">⚠ GPS 位置</span>');
-        if (found.datetime) items.push('拍攝時間');
-        if (found.make || found.model) items.push('裝置型號');
-        exifLine.innerHTML = '呢張相藏住：' + items.join('、') + '。放心，㩒「匯出」嗰陣會全部清走，唔會跟住張相出街。';
+        var f = item.exif;
+        if (!f || (!f.make && !f.model && !f.datetime && !f.gps)) {
+            exifLine.innerHTML = '<span class="ok">✓ 未偵測到 EXIF 資料</span> — 呢張相冇藏住拍攝資料，遮好樣就可以。';
+            return;
+        }
+        var parts = [];
+        if (f.gps) parts.push('<span class="warn">⚠ GPS 位置</span>');
+        if (f.datetime) parts.push('拍攝時間');
+        if (f.make || f.model) parts.push('裝置型號');
+        exifLine.innerHTML = '呢張相藏住：' + parts.join('、') + '。匯出嗰陣會全部清走，唔會跟住張相出街。';
     }
+
+    // ---------- 揀相／切換（切換時自動記住遮蓋） ----------
+    function selectPhoto(idx) {
+        if (idx === current || idx < 0 || idx >= items.length) { updateBar(); return; }
+        saveCurrent(function() { loadPhoto(idx); });
+    }
+    function saveCurrent(cb) {
+        if (current < 0 || !items[current]) { cb(); return; }
+        var item = items[current];
+        if (!touchedNow) { item.editedBlob = null; item.thumbEl.classList.remove('edited'); updateCount(); cb(); return; }
+        cv.toBlob(function(b) {
+            if (b) { item.editedBlob = b; item.thumbEl.classList.add('edited'); updateCount(); }
+            cb();
+        }, 'image/png');
+    }
+    function loadPhoto(idx) {
+        current = idx;
+        var item = items[idx];
+        touchedNow = false;
+        undoStack = [];
+        document.getElementById('undoBtn').disabled = true;
+        doneNote.classList.remove('on');
+        items.forEach(function(it, i) { it.thumbEl.classList.toggle('active', i === idx); });
+        if (item.thumbEl.scrollIntoView) item.thumbEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        var orig = new Image();
+        orig.onload = function() {
+            cleanImg = orig;
+            if (item.editedBlob) {
+                var u = URL.createObjectURL(item.editedBlob);
+                var ed = new Image();
+                ed.onload = function() {
+                    cv.width = ed.naturalWidth; cv.height = ed.naturalHeight;
+                    ctx.drawImage(ed, 0, 0);
+                    URL.revokeObjectURL(u);
+                };
+                ed.src = u;
+            } else {
+                var MAX = 2560, w = orig.naturalWidth, h = orig.naturalHeight;
+                var scale = Math.min(1, MAX / Math.max(w, h));
+                cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
+                ctx.drawImage(orig, 0, 0, cv.width, cv.height);
+            }
+            showExif(item);
+            editor.classList.add('on');
+            updateBar();
+        };
+        orig.onerror = function() { alert('「' + item.name + '」讀唔到，試下另一張。'); };
+        orig.src = item.url;
+    }
+    function updateBar() {
+        posText.textContent = items.length ? ('第 ' + (current + 1) + ' / ' + items.length + ' 張') : '';
+        document.getElementById('prevBtn').disabled = current <= 0;
+        document.getElementById('nextBtn').disabled = current >= items.length - 1;
+    }
+    document.getElementById('prevBtn').addEventListener('click', function() { selectPhoto(current - 1); });
+    document.getElementById('nextBtn').addEventListener('click', function() { selectPhoto(current + 1); });
 
     // ---------- 遮樣筆刷 ----------
     document.getElementById('modeSeg').addEventListener('click', function(e) {
@@ -255,8 +376,8 @@
         ctx.restore();
     }
     cv.addEventListener('pointerdown', function(e) {
-        if (!cleanImg) return;
-        drawing = true;
+        if (current < 0) return;
+        drawing = true; touchedNow = true;
         cv.setPointerCapture(e.pointerId);
         undoStack.push(cv.toDataURL('image/png'));
         if (undoStack.length > 15) undoStack.shift();
@@ -288,29 +409,130 @@
     });
     document.getElementById('resetBtn').addEventListener('click', function() {
         if (!cleanImg) return;
+        touchedNow = false;
         undoStack.push(cv.toDataURL('image/png'));
         document.getElementById('undoBtn').disabled = false;
         ctx.clearRect(0, 0, cv.width, cv.height);
+        var scale = Math.min(1, 2560 / Math.max(cleanImg.naturalWidth, cleanImg.naturalHeight));
+        cv.width = Math.round(cleanImg.naturalWidth * scale); cv.height = Math.round(cleanImg.naturalHeight * scale);
         ctx.drawImage(cleanImg, 0, 0, cv.width, cv.height);
-    });
-    document.getElementById('againBtn').addEventListener('click', function() {
-        editor.classList.remove('on');
-        drop.style.display = '';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (items[current]) { items[current].editedBlob = null; items[current].thumbEl.classList.remove('edited'); updateCount(); }
     });
 
-    // ---------- 匯出（canvas 重新編碼 = EXIF 全清） ----------
-    document.getElementById('exportBtn').addEventListener('click', function() {
+    // ---------- 匯出呢張 ----------
+    document.getElementById('exportOneBtn').addEventListener('click', function() {
+        if (current < 0) return;
         cv.toBlob(function(blob) {
             if (!blob) return;
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'photo-clean.jpg';
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function() { URL.revokeObjectURL(a.href); }, 4000);
-            doneNote.innerHTML = '✓ 已匯出 photo-clean.jpg — 遮蓋已黐實，EXIF 資料（包括 GPS）已全部清走，可以安心出 Post／交報告。';
+            downloadBlob(blob, cleanName(items[current].name));
+            doneNote.innerHTML = '✓ 已匯出呢張（EXIF 已清走）。成批搞掂就㩒最底綠色掣一次過匯出全部。';
             doneNote.classList.add('on');
         }, 'image/jpeg', 0.88);
+    });
+    function cleanName(name) {
+        var base = name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_');
+        return base + '-clean.jpg';
+    }
+    function downloadBlob(blob, filename) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function() { URL.revokeObjectURL(a.href); }, 6000);
+    }
+
+    // ---------- ZIP（STORE 模式，唔壓縮，純本機打包） ----------
+    var CRC_TABLE = (function() {
+        var t = [];
+        for (var n = 0; n < 256; n++) {
+            var c = n;
+            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            t[n] = c >>> 0;
+        }
+        return t;
+    })();
+    function crc32(u8) {
+        var c = 0xFFFFFFFF;
+        for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    async function makeZip(files) {
+        var enc = new TextEncoder();
+        var chunks = [], central = [], offset = 0;
+        var now = new Date();
+        var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+        var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+        for (var i = 0; i < files.length; i++) {
+            var data = new Uint8Array(await files[i].blob.arrayBuffer());
+            var nameBytes = enc.encode(files[i].name);
+            var crc = crc32(data);
+            var lh = new DataView(new ArrayBuffer(30));
+            lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+            lh.setUint16(8, 0, true); lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true);
+            lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+            lh.setUint16(26, nameBytes.length, true); lh.setUint16(28, 0, true);
+            chunks.push(new Uint8Array(lh.buffer), nameBytes, data);
+            var ch = new DataView(new ArrayBuffer(46));
+            ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+            ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true);
+            ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+            ch.setUint16(28, nameBytes.length, true); ch.setUint32(42, offset, true);
+            central.push(new Uint8Array(ch.buffer), nameBytes);
+            offset += 30 + nameBytes.length + data.length;
+        }
+        var cdStart = offset, cdSize = 0;
+        central.forEach(function(c) { cdSize += c.length; });
+        var eocd = new DataView(new ArrayBuffer(22));
+        eocd.setUint32(0, 0x06054b50, true);
+        eocd.setUint16(8, files.length, true); eocd.setUint16(10, files.length, true);
+        eocd.setUint32(12, cdSize, true); eocd.setUint32(16, cdStart, true);
+        return new Blob(chunks.concat(central, [new Uint8Array(eocd.buffer)]), { type: 'application/zip' });
+    }
+
+    // ---------- 完成・匯出全部 ----------
+    function reencode(source, cb) {
+        // source: Blob（已遮蓋版）或 File（原圖）；統一縮到最長邊 2048、JPEG 0.85（重新編碼 = EXIF 全清）
+        var u = URL.createObjectURL(source);
+        var img = new Image();
+        img.onload = function() {
+            var scale = Math.min(1, 2048 / Math.max(img.naturalWidth, img.naturalHeight));
+            var c = document.createElement('canvas');
+            c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(u);
+            c.toBlob(function(b) { cb(b); }, 'image/jpeg', 0.85);
+        };
+        img.onerror = function() { URL.revokeObjectURL(u); cb(null); };
+        img.src = u;
+    }
+    document.getElementById('doneBtn').addEventListener('click', function() {
+        if (exporting || !items.length) return;
+        exporting = true;
+        var btn = this;
+        btn.disabled = true;
+        saveCurrent(async function() {
+            var files = [], used = {};
+            for (var i = 0; i < items.length; i++) {
+                btn.textContent = '處理緊 ' + (i + 1) + ' / ' + items.length + '…';
+                var item = items[i];
+                var blob = await new Promise(function(res) { reencode(item.editedBlob || item.file, res); });
+                if (!blob) continue;
+                var nm = cleanName(item.name);
+                if (used[nm]) { var k = 2; while (used[nm.replace('.jpg', ' (' + k + ').jpg')]) k++; nm = nm.replace('.jpg', ' (' + k + ').jpg'); }
+                used[nm] = true;
+                files.push({ name: nm, blob: blob });
+                await new Promise(function(r) { setTimeout(r, 10); });
+            }
+            btn.textContent = '打包緊…';
+            var zip = await makeZip(files);
+            downloadBlob(zip, 'photos-clean.zip');
+            btn.textContent = '✅ 完成・匯出全部';
+            btn.disabled = false;
+            exporting = false;
+            doneNote.innerHTML = '✓ 匯出完成：photos-clean.zip（共 ' + files.length + ' 張）— 遮蓋已黐實，全部 EXIF（包括 GPS）已清走，可以安心出 Post／交報告。';
+            doneNote.classList.add('on');
+            editor.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        });
     });
 </script>
 </body>
