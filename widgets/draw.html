@@ -12,7 +12,9 @@
 
         #number-display { font-size: 18rem; font-weight: bold; font-variant-numeric: tabular-nums; color: #FBBF24; text-shadow: 0 0 40px rgba(251, 191, 36, 0.4); line-height: 1; margin: 20px 0; }
         #status-text { background: rgba(255,255,255,0.1); padding: 10px 30px; border-radius: 50px; color: #E2E8F0; font-size: 1.2rem; font-weight: bold; text-align: center; }
-        #recent-line { margin-top: 12px; color: #94A3B8; font-size: 1.05rem; font-weight: bold; min-height: 1.4em; }
+        #recent-line { margin-top: 12px; color: #94A3B8; font-size: 1.05rem; font-weight: bold; min-height: 1.4em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .rchip { background: #FBBF24; color: #111827; border-radius: 50px; padding: 4px 16px; font-size: 1.35rem; font-weight: bold; font-variant-numeric: tabular-nums; }
+        .rchip:first-of-type { background: #FF453A; color: #fff; }
 
         /* Bingo 模式版面 */
         body.bingo #number-display { font-size: 9rem; margin: 8px 0; }
@@ -20,8 +22,8 @@
         body.bingo #display-area { flex: 0 0 auto; padding-top: 64px; }
         #bingo-board-wrap { display: none; }
         body.bingo #bingo-board-wrap { display: block; flex: 1 1 auto; overflow-y: auto; width: 100%; max-width: 920px; margin: 0 auto; padding: 6px 16px 12px; box-sizing: border-box; }
-        #bingo-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
-        .bcell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1E293B; color: #64748B; font-weight: bold; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+        #bingo-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; }
+        .bcell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #1E293B; color: #64748B; font-weight: bold; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
         .bcell.on { background: #FBBF24; color: #111827; }
         .bcell.latest { background: #FF453A; color: #fff; box-shadow: 0 0 0 3px #fff inset; }
 
@@ -81,8 +83,16 @@
         <div id="bingo-controls" style="display:none;">
             <button class="preset-btn active" id="preset-75" onclick="setPreset(75)">1 – 75</button>
             <button class="preset-btn" id="preset-90" onclick="setPreset(90)">1 – 90</button>
+            <button class="preset-btn" id="preset-custom" onclick="setPreset('custom')">自定</button>
             <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">🔇 廣東話報數</button>
             <button class="reset" onclick="reset()">重置</button>
+            <div id="custom-row" style="display:none; margin-top:12px;">
+                <span style="color:#94A3B8; font-weight:bold;">最大號碼</span>
+                <div class="input-group" style="margin: 0 10px;">
+                    <input type="number" id="custom-max" value="90" min="10" max="200">
+                </div>
+                <button class="reset" onclick="applyCustom()">套用</button>
+            </div>
         </div>
     </div>
 
@@ -94,7 +104,7 @@
                2. <strong>小組物資分配：</strong> 當遇上物資有限（如福袋、玩具），可透過簡單隨機抽號碼決定，公平公正。<br>
                3. <strong>課堂抽籤：</strong> 用作隨機抽取學童/參加者回答問題。</p>
             <p><strong>Bingo 叫號模式：</strong></p>
-            <p>專為長者中心及小組 Bingo 遊戲而設：揀 1–75 或 1–90，㩒一下抽一個，保證唔重複；下方核對總表會即時亮起已抽號碼，參加者可以逐格對卡；可開「廣東話報數」，抽到即讀出號碼（視乎裝置語音支援）。</p>
+            <p>專為長者中心及小組 Bingo 遊戲而設：揀 1–75、1–90 或自定最大號碼，㩒一下抽一個，保證唔重複；下方核對總表會即時亮起已抽號碼，參加者可以逐格對卡；可開「廣東話報數」，抽到即讀出號碼（視乎裝置語音支援）。</p>
             <button class="close-btn" onclick="toggleInfo()">完成設定</button>
         </div>
     </div>
@@ -125,9 +135,19 @@
         }
 
         function setPreset(n) {
-            bingoMax = n;
             document.getElementById('preset-75').classList.toggle('active', n === 75);
             document.getElementById('preset-90').classList.toggle('active', n === 90);
+            document.getElementById('preset-custom').classList.toggle('active', n === 'custom');
+            document.getElementById('custom-row').style.display = n === 'custom' ? 'block' : 'none';
+            if (n === 'custom') return;
+            bingoMax = n;
+            reset();
+        }
+
+        function applyCustom() {
+            let v = parseInt(document.getElementById('custom-max').value);
+            if (isNaN(v) || v < 10 || v > 200) { alert("請輸入 10 至 200 之間嘅最大號碼！"); return; }
+            bingoMax = v;
             reset();
         }
 
@@ -167,23 +187,30 @@
 
         function toggleDraw() {
             if (mode === 'bingo') { bingoDraw(); return; }
-            if (running) {
-                clearInterval(timer); running = false;
-                status.innerHTML = "🎉 恭喜中獎！(點擊再抽)";
-                display.style.color = "#FF453A";
-                display.style.textShadow = "0 0 40px rgba(255, 69, 58, 0.4)";
-            } else {
-                let min = parseInt(document.getElementById('min').value);
-                let max = parseInt(document.getElementById('max').value);
-                if (min >= max) { alert("範圍設定錯誤！"); return; }
-                running = true;
-                display.style.color = "#FBBF24";
-                display.style.textShadow = "0 0 40px rgba(251, 191, 36, 0.4)";
-                status.innerHTML = "🛑 點擊螢幕停止";
-                timer = setInterval(() => {
-                    display.innerText = Math.floor(Math.random() * (max - min + 1)) + min;
-                }, 40);
-            }
+            if (running) return;
+            let min = parseInt(document.getElementById('min').value);
+            let max = parseInt(document.getElementById('max').value);
+            if (min >= max) { alert("範圍設定錯誤！"); return; }
+            running = true;
+            display.style.color = "#FBBF24";
+            display.style.textShadow = "0 0 40px rgba(251, 191, 36, 0.4)";
+            status.innerHTML = "抽獎中…";
+            const DURATION = 1800;
+            const start = Date.now();
+            const step = () => {
+                display.innerText = Math.floor(Math.random() * (max - min + 1)) + min;
+                const elapsed = Date.now() - start;
+                if (elapsed >= DURATION) {
+                    running = false;
+                    display.style.color = "#FF453A";
+                    display.style.textShadow = "0 0 40px rgba(255, 69, 58, 0.4)";
+                    status.innerHTML = "🎉 恭喜中獎！(點擊再抽)";
+                    return;
+                }
+                const delay = 40 + (elapsed / DURATION) * 190;
+                timer = setTimeout(step, delay);
+            };
+            step();
         }
 
         function bingoDraw() {
@@ -209,8 +236,8 @@
                 const cell = document.getElementById('bcell-' + num);
                 if (cell) { cell.classList.add('on'); cell.classList.add('latest'); }
                 status.innerHTML = "已抽 " + drawn.length + " 個 ・ 仲有 " + pool.length + " 個（點擊抽下一個）";
-                const recent = drawn.slice(-5).reverse().join('、');
-                recentLine.innerText = "最近抽出：" + recent;
+                const recent = drawn.slice(-8).reverse();
+                recentLine.innerHTML = '<span>最近抽出：</span>' + recent.map(n => '<span class="rchip">' + n + '</span>').join('');
                 if (voiceOn) speakText(num + '號');
                 if (pool.length === 0) status.innerHTML = "🎉 全部號碼抽完！㩒重置重新開始";
                 running = false;
@@ -218,7 +245,7 @@
         }
 
         function reset() {
-            clearInterval(timer); running = false;
+            clearInterval(timer); clearTimeout(timer); running = false;
             display.innerText = "00";
             display.style.color = "#FBBF24";
             display.style.textShadow = "0 0 40px rgba(251, 191, 36, 0.4)";
