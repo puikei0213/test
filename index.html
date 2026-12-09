@@ -98,6 +98,22 @@
         .pkx-badge { display: inline-block; margin-top: 6px; background: #E11D48; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
         .pkx-desc { font-size: 0.88rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.5; }
         @media (max-width: 760px) { .pkx-card { flex-basis: 88%; } }
+        /* 試版：走字帶＋手機版底部 Bar（只上首頁試行，BY 2026-12-09） */
+        .pkm-band { overflow: hidden; background: linear-gradient(90deg, #0B2545, #14467f 50%, #0B2545); padding: 10px 0; }
+        .pkm-track { display: flex; width: max-content; animation: pkm-scroll 30s linear infinite; }
+        .pkm-group { display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; color: #EAF2FF; font-weight: 700; font-size: .95rem; letter-spacing: .02em; }
+        .pkm-group i { color: #7FB3F0; font-style: normal; }
+        @keyframes pkm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) { .pkm-track { animation: none; } }
+        .pkb-bar { display: none; }
+        @media (max-width: 760px) {
+            pui-kei-nav { display: none; }
+            body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+            .pkb-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: rgba(255,255,255,.97); border-top: 1px solid #E2E8F0; box-shadow: 0 -4px 18px rgba(15,42,82,.08); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
+            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 60px; padding: 4px 6px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .68rem; font-weight: 700; }
+            .pkb-item svg { width: 23px; height: 23px; }
+            .pkb-item.on { color: #0066FF; }
+        }
     </style>
 </head>
 <body>
@@ -131,11 +147,17 @@
             </div>
         </div>
     </header>
+    <div class="pkm-band" aria-hidden="true">
+        <div class="pkm-track">
+            <div class="pkm-group"><span>免安裝即用</span><i>✦</i><span>離線都得</span><i>✦</i><span>唔留資料</span><i>✦</i><span>23 個社福小工具</span><i>✦</i><span>每日社福知識</span><i>✦</i><span>數碼趣聞</span><i>✦</i><span>專為社福同工而設</span><i>✦</i></div>
+            <div class="pkm-group"><span>免安裝即用</span><i>✦</i><span>離線都得</span><i>✦</i><span>唔留資料</span><i>✦</i><span>23 個社福小工具</span><i>✦</i><span>每日社福知識</span><i>✦</i><span>數碼趣聞</span><i>✦</i><span>專為社福同工而設</span><i>✦</i></div>
+        </div>
+    </div>
     <section class="pk-stats-band">
         <div class="container">
             <div class="pk-stats">
                 <div class="pk-stat"><b>23<em>個</em></b><span>小工具</span></div>
-                <div class="pk-stat"><b>20<em>篇</em></b><span>文章・教案・教學</span></div>
+                <div class="pk-stat"><b>18<em>篇</em></b><span>文章・教案・教學</span></div>
                 <div class="pk-stat"><b>100<em>%</em></b><span>本地運算</span></div>
                 <div class="pk-stat"><b>每週</b><span>更新社福動向</span></div>
             </div>
@@ -424,12 +446,12 @@
         
         <section class="articles-section" id="daily-knowledge" style="margin-top: 10px;">
             <h2 class="section-title">📚 每日社福知識</h2>
-            <a class="kb-today-card" href="knowledge/2026-12-09-cdf.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
-                <img src="images/knowledge-cdf.jpg" alt="兒童發展基金：儲蓄、師友與個人發展規劃">
+            <a class="kb-today-card" href="knowledge/2026-12-07-ccsv.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
+                <img src="images/knowledge-ccsv.jpg" alt="長者社區照顧服務券：錢跟人走，能者多付">
                 <span class="kb-today-body" style="display:flex; flex-direction:column; gap:9px;">
-                    <span style="font-size:0.85rem; font-weight:900; letter-spacing:0.12em; color:#1B75BC;">今日一篇 ・ 12月9日</span>
-                    <span style="font-size:1.3rem; font-weight:900; line-height:1.4; color:#0F172A;">兒童發展基金：儲蓄、師友與個人發展規劃</span>
-                    <span style="color:#475569; line-height:1.7;">2008 年設立的三年制項目：每月儲蓄 200 元、為期兩年，連同配對捐款及政府獎勵最高 14,400 元；自 2024 年起對象為小三至小六學生。</span>
+                    <span style="font-size:0.85rem; font-weight:900; letter-spacing:0.12em; color:#059669;">今日一篇 ・ 12月7日</span>
+                    <span style="font-size:1.3rem; font-weight:900; line-height:1.4; color:#0F172A;">長者社區照顧服務券：錢跟人走，能者多付</span>
+                    <span style="color:#475569; line-height:1.7;">2013 年試驗起步，2023 年恆常化；社署按輪候次序發信邀請，自選面值，按收入分擔 5% 至 40% 共同付款，現時 12,000 張，2026-27 年度增至 16,000 張。</span>
                     <span style="font-weight:900; color:#1B75BC;">閱讀全文 →</span>
                 </span>
             </a>
@@ -788,5 +810,12 @@ document.querySelectorAll('.pkx-wrap').forEach(function(wrap) {
     go(0); auto();
 });
 </script>
+    <nav class="pkb-bar" aria-label="手機版主選單">
+        <a class="pkb-item on" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8"/></svg><span>首頁</span></a>
+        <a class="pkb-item" href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>小工具</span></a>
+        <a class="pkb-item" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.2 4.5 4.5 4.5v13c3.7 0 6 .5 7.5 2 1.5-1.5 3.8-2 7.5-2v-13c-3.7 0-6 .5-7.5 2z"/><path d="M12 6.5v13"/></svg><span>社福知識</span></a>
+        <a class="pkb-item" href="community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.9 10 20.5 12 13.9 14 12 20.5 10.1 14 3.5 12 10.1 10z"/></svg><span>數碼趣聞</span></a>
+        <a class="pkb-item" href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3C7 16.4 3.5 13.1 3.5 9.4 3.5 6.6 5.6 4.5 8.3 4.5c1.5 0 3 .8 3.7 2 .7-1.2 2.2-2 3.7-2 2.7 0 4.8 2.1 4.8 4.9 0 3.7-3.5 7-8.5 10.9z"/></svg><span>收藏</span></a>
+    </nav>
 </body>
 </html>
