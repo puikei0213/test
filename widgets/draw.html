@@ -6,27 +6,41 @@
 <title>幸運號碼抽獎機 | 配記</title>
     <style>
         body { margin: 0; padding: 0; font-family: -apple-system, sans-serif; background: #0F172A; color: #fff; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
-        
-        /* 統一懸浮導航列 */
-        .top-nav { position: fixed; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; z-index: 100; pointer-events: none; }
-        .nav-btn { pointer-events: auto; background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; font-size: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: 0.2s; }
-        .nav-btn:hover { background: rgba(255,255,255,0.2); }
 
-        #display-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+        #display-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; min-height: 0; }
         h1 { font-size: 2rem; color: #94A3B8; margin-bottom: 0; font-weight: 500; letter-spacing: 5px; }
-        
-        #number-display { font-size: 18rem; font-weight: bold; font-variant-numeric: tabular-nums; color: #FBBF24; text-shadow: 0 0 40px rgba(251, 191, 36, 0.4); line-height: 1; margin: 20px 0; }
-        #status-text { background: rgba(255,255,255,0.1); padding: 10px 30px; border-radius: 50px; color: #E2E8F0; font-size: 1.2rem; font-weight: bold; }
 
-        .controls { background: rgba(0,0,0,0.5); padding: 25px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        #number-display { font-size: 18rem; font-weight: bold; font-variant-numeric: tabular-nums; color: #FBBF24; text-shadow: 0 0 40px rgba(251, 191, 36, 0.4); line-height: 1; margin: 20px 0; }
+        #status-text { background: rgba(255,255,255,0.1); padding: 10px 30px; border-radius: 50px; color: #E2E8F0; font-size: 1.2rem; font-weight: bold; text-align: center; }
+        #recent-line { margin-top: 12px; color: #94A3B8; font-size: 1.05rem; font-weight: bold; min-height: 1.4em; }
+
+        /* Bingo 模式版面 */
+        body.bingo #number-display { font-size: 9rem; margin: 8px 0; }
+        body.bingo h1 { font-size: 1.3rem; }
+        body.bingo #display-area { flex: 0 0 auto; padding-top: 64px; }
+        #bingo-board-wrap { display: none; }
+        body.bingo #bingo-board-wrap { display: block; flex: 1 1 auto; overflow-y: auto; width: 100%; max-width: 920px; margin: 0 auto; padding: 6px 16px 12px; box-sizing: border-box; }
+        #bingo-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
+        .bcell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1E293B; color: #64748B; font-weight: bold; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+        .bcell.on { background: #FBBF24; color: #111827; }
+        .bcell.latest { background: #FF453A; color: #fff; box-shadow: 0 0 0 3px #fff inset; }
+
+        .controls { background: rgba(0,0,0,0.5); padding: 18px 25px 22px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .mode-switch { display: inline-flex; background: #1E293B; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+        .mode-btn { background: transparent; border: none; color: #94A3B8; padding: 10px 22px; border-radius: 9px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .mode-btn.active { background: #F59E0B; color: #fff; }
         .input-group { display: inline-block; background: #1E293B; padding: 5px; border-radius: 12px; margin-right: 15px; }
         input[type="number"] { background: transparent; border: none; color: white; font-size: 1.2rem; width: 60px; text-align: center; outline: none; font-weight: bold; }
         button.reset { background: #334155; color: #fff; border: none; padding: 12px 25px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
         button.reset:active { transform: scale(0.95); }
+        .preset-btn { background: #1E293B; color: #E2E8F0; border: 2px solid transparent; padding: 10px 18px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-right: 8px; }
+        .preset-btn.active { border-color: #FBBF24; color: #FBBF24; }
+        .voice-btn { background: #1E293B; color: #94A3B8; border: 2px solid transparent; padding: 10px 18px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-right: 8px; }
+        .voice-btn.active { background: #065F46; color: #A7F3D0; border-color: #34D399; }
 
         /* 說明書 Modal */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
-        .modal-content { background: white; color: #333; padding: 30px; border-radius: 20px; max-width: 400px; }
+        .modal-content { background: white; color: #333; padding: 30px; border-radius: 20px; max-width: 400px; max-height: 85vh; overflow-y: auto; }
         .modal-content h2 { margin-top: 0; color: #F59E0B; }
         .modal-content p { font-size: 1rem; line-height: 1.6; }
         .close-btn { width: 100%; background: #F59E0B; color: white; border: none; padding: 12px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
@@ -45,57 +59,162 @@
         <h1>LUCKY DRAW</h1>
         <div id="number-display">00</div>
         <div id="status-text">👆 點擊螢幕開始</div>
+        <div id="recent-line"></div>
+    </div>
+
+    <div id="bingo-board-wrap">
+        <div id="bingo-board"></div>
     </div>
 
     <div class="controls">
-        <div class="input-group">
-            <input type="number" id="min" value="1"> <span style="color:#64748B;">至</span> 
-            <input type="number" id="max" value="100">
+        <div class="mode-switch">
+            <button class="mode-btn active" id="mode-normal" onclick="setMode('normal')">🎲 一般抽獎</button>
+            <button class="mode-btn" id="mode-bingo" onclick="setMode('bingo')">🔢 Bingo 叫號</button>
         </div>
-        <button class="reset" onclick="reset()">重置</button>
+        <div id="normal-controls">
+            <div class="input-group">
+                <input type="number" id="min" value="1"> <span style="color:#64748B;">至</span>
+                <input type="number" id="max" value="100">
+            </div>
+            <button class="reset" onclick="reset()">重置</button>
+        </div>
+        <div id="bingo-controls" style="display:none;">
+            <button class="preset-btn active" id="preset-75" onclick="setPreset(75)">1 – 75</button>
+            <button class="preset-btn" id="preset-90" onclick="setPreset(90)">1 – 90</button>
+            <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">🔇 廣東話報數</button>
+            <button class="reset" onclick="reset()">重置</button>
+        </div>
     </div>
 
     <div id="infoModal" class="modal" onclick="toggleInfo()">
         <div class="modal-content" onclick="event.stopPropagation()">
             <h2>🎲 幸運號碼抽獎機</h2>
-            <p><strong>應用場景：</strong></p>
+            <p><strong>一般抽獎：</strong></p>
             <p>1. <strong>節日大會/講座：</strong> 全螢幕大字體設計，接駁投影機後，可供全場觀看抽獎過程。<br>
                2. <strong>小組物資分配：</strong> 當遇上物資有限（如福袋、玩具），可透過簡單隨機抽號碼決定，公平公正。<br>
                3. <strong>課堂抽籤：</strong> 用作隨機抽取學童/參加者回答問題。</p>
+            <p><strong>Bingo 叫號模式：</strong></p>
+            <p>專為長者中心及小組 Bingo 遊戲而設：揀 1–75 或 1–90，㩒一下抽一個，保證唔重複；下方核對總表會即時亮起已抽號碼，參加者可以逐格對卡；可開「廣東話報數」，抽到即讀出號碼（視乎裝置語音支援）。</p>
             <button class="close-btn" onclick="toggleInfo()">完成設定</button>
         </div>
     </div>
 
     <script>
+        let mode = 'normal';
         let running = false; let timer;
+        let pool = []; let drawn = []; let bingoMax = 75;
+        let voiceOn = false;
         const display = document.getElementById('number-display');
         const status = document.getElementById('status-text');
+        const recentLine = document.getElementById('recent-line');
 
         function toggleInfo() {
             const modal = document.getElementById('infoModal');
             modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
         }
 
+        function setMode(m) {
+            if (mode === m) return;
+            mode = m;
+            document.getElementById('mode-normal').classList.toggle('active', m === 'normal');
+            document.getElementById('mode-bingo').classList.toggle('active', m === 'bingo');
+            document.getElementById('normal-controls').style.display = m === 'normal' ? 'block' : 'none';
+            document.getElementById('bingo-controls').style.display = m === 'bingo' ? 'block' : 'none';
+            document.body.classList.toggle('bingo', m === 'bingo');
+            reset();
+        }
+
+        function setPreset(n) {
+            bingoMax = n;
+            document.getElementById('preset-75').classList.toggle('active', n === 75);
+            document.getElementById('preset-90').classList.toggle('active', n === 90);
+            reset();
+        }
+
+        function toggleVoice() {
+            voiceOn = !voiceOn;
+            const btn = document.getElementById('voice-btn');
+            btn.classList.toggle('active', voiceOn);
+            btn.innerText = voiceOn ? '🔊 廣東話報數' : '🔇 廣東話報數';
+            if (voiceOn) speakText('廣東話報數已開啟');
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'yue-Hant-HK';
+                const voices = window.speechSynthesis.getVoices();
+                const v = voices.find(v => /^yue/i.test(v.lang)) || voices.find(v => /^zh[-_]HK/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
+                if (v) { u.voice = v; u.lang = v.lang; }
+                u.rate = 0.92;
+                window.speechSynthesis.speak(u);
+            } catch (e) { /* 語音唔支援就算 */ }
+        }
+
+        function buildBoard() {
+            const board = document.getElementById('bingo-board');
+            board.innerHTML = '';
+            for (let n = 1; n <= bingoMax; n++) {
+                const cell = document.createElement('div');
+                cell.className = 'bcell';
+                cell.id = 'bcell-' + n;
+                cell.innerText = n;
+                board.appendChild(cell);
+            }
+        }
+
         function toggleDraw() {
+            if (mode === 'bingo') { bingoDraw(); return; }
             if (running) {
                 clearInterval(timer); running = false;
                 status.innerHTML = "🎉 恭喜中獎！(點擊再抽)";
-                display.style.color = "#FF453A"; 
+                display.style.color = "#FF453A";
                 display.style.textShadow = "0 0 40px rgba(255, 69, 58, 0.4)";
             } else {
                 let min = parseInt(document.getElementById('min').value);
                 let max = parseInt(document.getElementById('max').value);
-                if(min >= max) { alert("範圍設定錯誤！"); return; }
-
+                if (min >= max) { alert("範圍設定錯誤！"); return; }
                 running = true;
                 display.style.color = "#FBBF24";
                 display.style.textShadow = "0 0 40px rgba(251, 191, 36, 0.4)";
                 status.innerHTML = "🛑 點擊螢幕停止";
-                
                 timer = setInterval(() => {
                     display.innerText = Math.floor(Math.random() * (max - min + 1)) + min;
-                }, 40); 
+                }, 40);
             }
+        }
+
+        function bingoDraw() {
+            if (running) return;
+            if (pool.length === 0) {
+                status.innerHTML = "🎉 全部號碼抽完！㩒重置重新開始";
+                return;
+            }
+            running = true;
+            status.innerHTML = "抽緊…";
+            const spin = setInterval(() => {
+                display.innerText = pool[Math.floor(Math.random() * pool.length)];
+            }, 50);
+            setTimeout(() => {
+                clearInterval(spin);
+                const idx = Math.floor(Math.random() * pool.length);
+                const num = pool.splice(idx, 1)[0];
+                drawn.push(num);
+                display.innerText = num;
+                display.style.color = "#FF453A";
+                display.style.textShadow = "0 0 40px rgba(255, 69, 58, 0.4)";
+                document.querySelectorAll('.bcell.latest').forEach(c => c.classList.remove('latest'));
+                const cell = document.getElementById('bcell-' + num);
+                if (cell) { cell.classList.add('on'); cell.classList.add('latest'); }
+                status.innerHTML = "已抽 " + drawn.length + " 個 ・ 仲有 " + pool.length + " 個（點擊抽下一個）";
+                const recent = drawn.slice(-5).reverse().join('、');
+                recentLine.innerText = "最近抽出：" + recent;
+                if (voiceOn) speakText(num + '號');
+                if (pool.length === 0) status.innerHTML = "🎉 全部號碼抽完！㩒重置重新開始";
+                running = false;
+            }, 700);
         }
 
         function reset() {
@@ -103,8 +222,20 @@
             display.innerText = "00";
             display.style.color = "#FBBF24";
             display.style.textShadow = "0 0 40px rgba(251, 191, 36, 0.4)";
-            status.innerHTML = "👆 點擊螢幕開始";
+            recentLine.innerText = "";
+            if (mode === 'bingo') {
+                pool = [];
+                for (let n = 1; n <= bingoMax; n++) pool.push(n);
+                drawn = [];
+                buildBoard();
+                status.innerHTML = "👆 點擊螢幕抽第一個號碼（共 " + bingoMax + " 個）";
+            } else {
+                status.innerHTML = "👆 點擊螢幕開始";
+            }
         }
+
+        if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
+        reset();
     </script>
 <script>
 if ('serviceWorker' in navigator) {
