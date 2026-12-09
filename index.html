@@ -99,19 +99,19 @@
         .pkx-desc { font-size: 0.88rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.5; }
         @media (max-width: 760px) { .pkx-card { flex-basis: 88%; } }
         /* 試版：走字帶＋手機版底部 Bar（只上首頁試行，BY 2026-12-09） */
-        .pkm-band { overflow: hidden; background: linear-gradient(90deg, #0B2545, #14467f 50%, #0B2545); padding: 10px 0; }
+        .pkm-band { overflow: hidden; background: linear-gradient(90deg, #D9EAFB, #EAF3FE 50%, #D9EAFB); padding: 10px 0; }
         .pkm-track { display: flex; width: max-content; animation: pkm-scroll 30s linear infinite; }
-        .pkm-group { display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; color: #EAF2FF; font-weight: 700; font-size: .95rem; letter-spacing: .02em; }
-        .pkm-group i { color: #7FB3F0; font-style: normal; }
+        .pkm-group { display: flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; color: #1B4F8A; font-weight: 700; font-size: .95rem; letter-spacing: .02em; }
+        .pkm-group i { color: #5B93D6; font-style: normal; }
         @keyframes pkm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: reduce) { .pkm-track { animation: none; } }
         .pkb-bar { display: none; }
         @media (max-width: 760px) {
             pui-kei-nav { display: none; }
-            body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
             .pkb-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: rgba(255,255,255,.97); border-top: 1px solid #E2E8F0; box-shadow: 0 -4px 18px rgba(15,42,82,.08); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
-            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 60px; padding: 4px 6px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .68rem; font-weight: 700; }
-            .pkb-item svg { width: 23px; height: 23px; }
+            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 62px; padding: 5px 6px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .82rem; font-weight: 700; }
+            .pkb-item svg { width: 26px; height: 26px; }
             .pkb-item.on { color: #0066FF; }
         }
     </style>
@@ -446,12 +446,12 @@
         
         <section class="articles-section" id="daily-knowledge" style="margin-top: 10px;">
             <h2 class="section-title">📚 每日社福知識</h2>
-            <a class="kb-today-card" href="knowledge/2026-12-07-ccsv.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
-                <img src="images/knowledge-ccsv.jpg" alt="長者社區照顧服務券：錢跟人走，能者多付">
+            <a class="kb-today-card" href="knowledge/2026-12-09-cdf.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
+                <img src="images/knowledge-cdf.jpg" alt="兒童發展基金：儲蓄、師友與個人發展規劃">
                 <span class="kb-today-body" style="display:flex; flex-direction:column; gap:9px;">
-                    <span style="font-size:0.85rem; font-weight:900; letter-spacing:0.12em; color:#059669;">今日一篇 ・ 12月7日</span>
-                    <span style="font-size:1.3rem; font-weight:900; line-height:1.4; color:#0F172A;">長者社區照顧服務券：錢跟人走，能者多付</span>
-                    <span style="color:#475569; line-height:1.7;">2013 年試驗起步，2023 年恆常化；社署按輪候次序發信邀請，自選面值，按收入分擔 5% 至 40% 共同付款，現時 12,000 張，2026-27 年度增至 16,000 張。</span>
+                    <span style="font-size:0.85rem; font-weight:900; letter-spacing:0.12em; color:#059669;">今日一篇 ・ 12月9日</span>
+                    <span style="font-size:1.3rem; font-weight:900; line-height:1.4; color:#0F172A;">兒童發展基金：儲蓄、師友與個人發展規劃</span>
+                    <span style="color:#475569; line-height:1.7;">2008 年設立的三年制項目：學員每月儲蓄 200 元、為期兩年，連同私人或企業配對捐款及政府配對獎勵，總額最高 14,400 元；自 2024 年起對象定位為小三至小六學生。</span>
                     <span style="font-weight:900; color:#1B75BC;">閱讀全文 →</span>
                 </span>
             </a>
