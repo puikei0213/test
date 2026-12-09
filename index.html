@@ -85,6 +85,12 @@
     </style>
     <link rel="manifest" href="manifest.json">
 <style>
+        html { scroll-behavior: smooth; }
+        #homeTools { scroll-margin-top: 84px; }
+        .pkx-card, .article-card, .usp-card { border-color: #D2DCEA; }
+        .pkx-card { box-shadow: 0 2px 5px rgba(15,42,82,.05), 0 14px 30px -14px rgba(15,42,82,.20); }
+        .article-card { box-shadow: 0 2px 5px rgba(15,42,82,.05), 0 14px 30px -14px rgba(15,42,82,.16); }
+        .usp-card { box-shadow: 0 2px 5px rgba(15,42,82,.05), 0 14px 30px -14px rgba(15,42,82,.14); }
         .coffee-slim { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 16px; padding: 18px 24px; max-width: 700px; margin: 0 auto 50px; }
         .coffee-slim p { margin: 0; color: #854D0E; font-weight: 600; font-size: 1rem; line-height: 1.6; flex: 1 1 300px; }
         .coffee-slim-btn { background: #FFDD00; color: #333; padding: 11px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 14px rgba(255,221,0,.35); }
@@ -147,7 +153,7 @@
                 <span class="story-line">專為帶活動而設，實踐「配合己用，己得所用」。</span>
             </p>
             <div class="hero-actions">
-                <a href="#tools" class="btn-hero-primary">
+                <a href="#homeTools" class="btn-hero-primary">
                     <i class="fas fa-play mr-2"></i> 探索小工具
                 </a>
             </div>
@@ -212,9 +218,9 @@
             </div>
         </details>
 
-        <section class="pkx-wrap" aria-label="最新上架工具">
+        <section class="pkx-wrap" id="homeTools" aria-label="小工具">
             <div class="pkx-head">
-                <h2 class="pkx-title">🆕 最新上架</h2>
+                <h2 class="pkx-title">🆕 小工具</h2>
                 <div class="pkx-nav"><button class="pkx-arrow" data-pkx-prev aria-label="上一組">‹</button><button class="pkx-arrow" data-pkx-next aria-label="下一組">›</button></div>
             </div>
             <div class="pkx-viewport"><div class="pkx-track">
