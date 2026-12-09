@@ -46,6 +46,7 @@ class PuiKeiFooter extends HTMLElement {
             <footer class="site-footer" style="text-align:center; padding:40px; color:#94A3B8; font-size:0.9rem; border-top: 1px solid #E2E8F0;">
                 <nav aria-label="頁尾導覽" style="display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin-bottom:16px;">
                     <a href="${PUIKEI_BASE}about.html" style="color:#64748B;">關於配記</a>
+                    <a href="https://buymeacoffee.com/ypkd" target="_blank" rel="noopener noreferrer" style="color:#64748B;">贊助我們</a>
                     <a href="${PUIKEI_BASE}privacy.html" style="color:#64748B;">私隱政策</a>
                     <a href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer" style="color:#64748B;">聯絡／許願</a>
                 </nav>
