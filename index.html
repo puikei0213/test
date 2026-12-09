@@ -92,11 +92,12 @@
         .pkx-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
         .pkx-viewport { overflow: hidden; }
         .pkx-track { display: flex; gap: 16px; transition: transform 0.55s ease; }
-        .pkx-card { flex: 0 0 calc((100% - 32px) / 3); display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 20px; padding: 18px; text-decoration: none; color: #1E293B; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
-        .pkx-card img { width: 118px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; flex: none; }
-        .pkx-name { font-weight: 800; display: block; font-size: 1.08rem; line-height: 1.35; }
+        .pkx-card { flex: 0 0 calc((100% - 32px) / 3); display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 14px 20px; text-decoration: none; color: #1E293B; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .pkx-card:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -10px rgba(15,23,42,0.15); }
+        .pkx-card img { width: 118px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 10px; flex: none; }
+        .pkx-name { font-weight: 900; display: block; font-size: 1.12rem; line-height: 1.35; color: #0F172A; }
         .pkx-badge { display: inline-block; margin-top: 6px; background: #E11D48; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
-        .pkx-desc { font-size: 0.88rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.5; }
+        .pkx-desc { font-size: 0.92rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.55; }
         @media (max-width: 760px) { .pkx-card { flex-basis: 88%; } }
         /* 試版：走字帶＋手機版底部 Bar（只上首頁試行，BY 2026-12-09） */
         .pkm-band { overflow: hidden; background: linear-gradient(90deg, #D9EAFB, #EAF3FE 50%, #D9EAFB); padding: 10px 0; }
@@ -108,10 +109,10 @@
         .pkb-bar { display: none; }
         @media (max-width: 760px) {
             pui-kei-nav { display: none; }
-            body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
             .pkb-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: rgba(255,255,255,.97); border-top: 1px solid #E2E8F0; box-shadow: 0 -4px 18px rgba(15,42,82,.08); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
-            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 62px; padding: 5px 6px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .82rem; font-weight: 700; }
-            .pkb-item svg { width: 26px; height: 26px; }
+            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1 1 0; min-width: 0; padding: 5px 2px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .93rem; font-weight: 700; white-space: nowrap; }
+            .pkb-item svg { width: 28px; height: 28px; }
             .pkb-item.on { color: #0066FF; }
         }
     </style>
@@ -493,7 +494,7 @@
         </section>
 
         <section class="articles-section" id="articles">
-            <h2 class="section-title">📚 應用分享與貼士</h2>
+            <h2 class="section-title">📚 文章專欄</h2>
             <div class="articles-grid" id="articleList">
                 
                 <article class="article-card">
@@ -813,6 +814,7 @@ document.querySelectorAll('.pkx-wrap').forEach(function(wrap) {
     <nav class="pkb-bar" aria-label="手機版主選單">
         <a class="pkb-item on" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8"/></svg><span>首頁</span></a>
         <a class="pkb-item" href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>小工具</span></a>
+        <a class="pkb-item" href="articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12.5h6M9 16.5h4"/></svg><span>文章</span></a>
         <a class="pkb-item" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.2 4.5 4.5 4.5v13c3.7 0 6 .5 7.5 2 1.5-1.5 3.8-2 7.5-2v-13c-3.7 0-6 .5-7.5 2z"/><path d="M12 6.5v13"/></svg><span>社福知識</span></a>
         <a class="pkb-item" href="community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.9 10 20.5 12 13.9 14 12 20.5 10.1 14 3.5 12 10.1 10z"/></svg><span>數碼趣聞</span></a>
         <a class="pkb-item" href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3C7 16.4 3.5 13.1 3.5 9.4 3.5 6.6 5.6 4.5 8.3 4.5c1.5 0 3 .8 3.7 2 .7-1.2 2.2-2 3.7-2 2.7 0 4.8 2.1 4.8 4.9 0 3.7-3.5 7-8.5 10.9z"/></svg><span>收藏</span></a>

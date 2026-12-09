@@ -39,11 +39,12 @@
         .pkx-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #C0C7D2; background: #fff; color: #005C99; font-size: 1.3rem; font-weight: 900; cursor: pointer; line-height: 1; }
         .pkx-viewport { overflow: hidden; }
         .pkx-track { display: flex; gap: 16px; transition: transform 0.55s ease; }
-        .pkx-card { flex: 0 0 calc((100% - 32px) / 3); display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #C0C7D2; border-radius: 20px; padding: 18px; text-decoration: none; color: #1E293B; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
-        .pkx-card img { width: 118px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 12px; flex: none; }
-        .pkx-name { font-weight: 800; display: block; font-size: 1.08rem; line-height: 1.35; }
+        .pkx-card { flex: 0 0 calc((100% - 32px) / 3); display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid #E2E8F0; border-radius: 18px; padding: 14px 20px; text-decoration: none; color: #1E293B; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .pkx-card:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -10px rgba(15,23,42,0.15); }
+        .pkx-card img { width: 118px; aspect-ratio: 668 / 388; object-fit: cover; border-radius: 10px; flex: none; }
+        .pkx-name { font-weight: 900; display: block; font-size: 1.12rem; line-height: 1.35; color: #0F172A; }
         .pkx-badge { display: inline-block; margin-top: 6px; background: #E11D48; color: #fff; font-size: 0.7rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
-        .pkx-desc { font-size: 0.88rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.5; }
+        .pkx-desc { font-size: 0.92rem; color: #64748B; display: block; margin-top: 6px; line-height: 1.55; }
         @media (max-width: 760px) { .pkx-card { flex-basis: 88%; } }
     </style>
     <link rel="manifest" href="manifest.json">
