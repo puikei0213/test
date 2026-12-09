@@ -111,7 +111,7 @@
             pui-kei-nav { display: none; }
             body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
             .pkb-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; background: rgba(255,255,255,.97); border-top: 1px solid #E2E8F0; box-shadow: 0 -4px 18px rgba(15,42,82,.08); padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
-            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1 1 0; min-width: 0; padding: 5px 2px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .93rem; font-weight: 700; white-space: nowrap; }
+            .pkb-item { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1 1 0; min-width: 0; padding: 5px 2px; border-radius: 12px; color: #64748B; text-decoration: none; font-size: .88rem; font-weight: 700; white-space: nowrap; }
             .pkb-item svg { width: 28px; height: 28px; }
             .pkb-item.on { color: #0066FF; }
         }
@@ -227,207 +227,86 @@
                 </a>
             </div></div>
         </section>
-
-        <div class="category-filters">
-            <button class="filter-btn active" data-filter="all">全部顯示</button>
-            <button class="filter-btn" data-filter="mini-game">小遊戲</button>
-            <button class="filter-btn" data-filter="group">抽獎分組</button>
-            <button class="filter-btn" data-filter="game">遊戲工具</button>
-            <button class="filter-btn" data-filter="reaction">反應計分</button>
-            <button class="filter-btn" data-filter="relax">情緒放鬆</button>
-            <button class="filter-btn" data-filter="utility">實用行政</button>
-            <button class="filter-btn" data-filter="sen-mental">SEN</button>
+        <div style="text-align:center; margin: 2px 0 6px;">
+            <a href="tools.html" class="btn-load-more" style="text-decoration:none; display:inline-block;">查看更多小工具 &rarr;</a>
         </div>
 
-        <div class="grid-container" id="tools">
-            <article class="card" data-category="group"><button class="fav-btn" data-fav="draw" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-draw.webp" alt="幸運號碼抽獎">
-                <div class="card-content">
-                    <h3>幸運號碼抽獎</h3>
-                    <p>全螢幕大字體，支援 1-100 自訂範圍。</p>
-                </div>
-                <a href="widgets/draw.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="utility"><button class="fav-btn" data-fav="whatsapp" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-whatsapp.webp" alt="WhatsApp 連結">
-                <div class="card-content">
-                    <h3>WhatsApp 連結</h3>
-                    <p>輸入電話，自動生成連結方便發送。</p>
-                </div>
-                <a href="widgets/whatsapp.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="utility"><button class="fav-btn" data-fav="ppt_prompt" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-ppt_prompt.webp" alt="「PPT」內容提示詞產生器">
-                <div class="card-content">
-                    <h3>「PPT」內容提示詞產生器</h3>
-                    <p>選擇想要的風格，生成專業提示詞！</p>
-                </div>
-                <a href="widgets/ppt_prompt.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="utility"><button class="fav-btn" data-fav="mindmap" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-mindmap.webp" alt="簡易 MindMap 神器">
-                <div class="card-content">
-                    <h3>簡易 MindMap 神器</h3>
-                    <p>拖拉分支、自動擴展嘅心智圖，可匯出高清圖。</p>
-                </div>
-                <a href="widgets/mindmap.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="scoreboard" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-scoreboard.webp" alt="紅藍大對決計分板">
-                <div class="card-content">
-                    <h3>紅藍大對決計分板</h3>
-                    <p>㩒畫面加分自動出聲，連倒數計時（可自訂時間）。</p>
-                </div>
-                <a href="widgets/scoreboard.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="reaction" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-reaction.webp" alt="反應速度測試">
-                <div class="card-content">
-                    <h3>反應速度測試</h3>
-                    <p>看到綠燈立即按！訓練手眼協調。</p>
-                </div>
-                <a href="widgets/reaction.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="game"><button class="fav-btn" data-fav="traffic" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-traffic.webp" alt="123 紅綠燈主持版">
-                <div class="card-content">
-                    <h3>123 紅綠燈主持版</h3>
-                    <p>自動隨機轉燈，主持集體遊戲唔使嗌到聲沙。</p>
-                </div>
-                <a href="widgets/traffic.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="relax"><button class="fav-btn" data-fav="breathe" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-breathe.webp" alt="4-7-8 呼吸">
-                <div class="card-content">
-                    <h3>4-7-8 呼吸</h3>
-                    <p>跟隨圓圈縮放深呼吸，放鬆情緒。</p>
-                </div>
-                <a href="widgets/breathe.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="reaction"><button class="fav-btn" data-fav="color-tracker" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-color-tracker.webp" alt="幻彩追蹤">
-                <div class="card-content">
-                    <h3>幻彩追蹤</h3>
-                    <p>鍛鍊手眼協調與視覺專注的反應力挑戰。</p>
-                </div>
-                <a href="widgets/color-tracker.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="game"><button class="fav-btn" data-fav="whiteboard" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-whiteboard.webp" alt="網上白板">
-                <div class="card-content">
-                    <h3>網上白板</h3>
-                    <p>簡單的網上畫板，方便在 iPad 上寫字展示或畫猜。</p>
-                </div>
-                <a href="widgets/whiteboard.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="relax"><button class="fav-btn" data-fav="relax001" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-relax001.webp" alt="星塵流體">
-                <div class="card-content">
-                    <h3>星塵流體</h3>
-                    <p>輕滑指尖星塵，AI 專屬聲光療癒，讓疲憊大腦深呼吸。</p>
-                </div>
-                <a href="widgets/relax001.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="relax"><button class="fav-btn" data-fav="worry-shredder" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-worry-shredder.webp" alt="煩惱碎紙機">
-                <div class="card-content">
-                    <h3>煩惱碎紙機</h3>
-                    <p>寫低負面情緒，透過視覺粉碎進行心理外化與釋放。</p>
-                </div>
-                <a href="widgets/worry-shredder.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="game"><button class="fav-btn" data-fav="bubble-icebreaker" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-bubble-icebreaker.webp" alt="破冰波波池 2.0">
-                <div class="card-content">
-                    <h3>破冰波波池 2.0</h3>
-                    <p>分類題庫＋自訂題目＋分隊計分，開組熱身必備。</p>
-                </div>
-                <a href="widgets/bubble-icebreaker.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="relax"><button class="fav-btn" data-fav="mood-palette" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-mood-palette.webp" alt="小組心情簽到牆">
-                <div class="card-content">
-                    <h3>小組心情簽到牆</h3>
-                    <p>組員逐個調色簽到，砌成全組心情牆再傾偈。</p>
-                </div>
-                <a href="widgets/mood-palette.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="group"><button class="fav-btn" data-fav="group" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-                <img class="card-thumb" src="images/thumbs-group.webp" alt="隨機分組器">
-                <div class="card-content">
-                    <h3>隨機分組器</h3>
-                    <p>輸入名單自動平均分組，公平公正節省時間。</p>
-                </div>
-                <a href="widgets/group.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card widget-hidden" data-category="mini-game">
-                <img class="card-thumb" src="images/thumbs-game_memory.webp" alt="記憶翻牌遊戲">
-                <div class="card-content">
-                    <h3>記憶翻牌遊戲</h3>
-                    <p>訓練短期記憶，可自訂難度，認知訓練必備。</p>
-                </div>
-                <a href="widgets/game_memory.html" class="btn">立即開啟</a>
-            </article>
-            <article class="card" data-category="mini-game"><button class="fav-btn" data-fav="game_artifact" aria-label="收藏呢個工具" title="加入我的最愛"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.7 1-1a5.5 5.5 0 0 0 0-7.9z"/></svg></button>
-            <img class="card-thumb" src="images/thumbs-game_artifact.webp" alt="數字密碼邏輯推理">
-            <div class="card-content">
-            <h3>數字密碼邏輯推理</h3>
-                <p>根據線索推斷 3 位數密碼，訓練邏輯推理與解難能力。</p>
+        <section class="articles-section" id="articles">
+            <h2 class="section-title">📚 文章專欄</h2>
+            <div class="articles-grid" id="articleList">
+                <article class="article-card">
+                    <img class="article-thumb" src="images/photo-tips-20.jpg" alt="手錶無聲記下對話摘要？從 Apple Watch 新功能看社福保密與無障礙兩難">
+                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
+                    <h3>手錶無聲記下對話摘要？從 Apple Watch 新功能看社福保密與無障礙兩難</h3>
+                    <p class="article-desc">Apple Watch 測試持續聆聽摘要功能引發美國州檢察部門私隱審查，本文剖析 Live Rewind 與 Siri Recap 對聽障長者輔助與社福面談保密界線的雙重衝擊。</p>
+                    <div class="article-meta">
+                        <span>2026/12/09</span>
+                        <a href="articles/tips-20.html" class="read-more">閱讀全文 &rarr;</a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <img class="article-thumb" src="images/photo-tips-19.jpg" alt="Amazon 下架高風險 AI 對話玩具：從兒童私隱外洩看家長與前線選購指引">
+                    <div class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</div>
+                    <h3>Amazon 下架高風險 AI 對話玩具：從兒童私隱外洩看家長與前線選購指引</h3>
+                    <p class="article-desc">Amazon 下架多款 AI 對話玩具並改行預先審批，測試揭發不當對話與約五萬條兒童對話紀錄外洩，本文整理家長與前線同工的四項選購把關準則。</p>
+                    <div class="article-meta">
+                        <span>2026/12/08</span>
+                        <a href="articles/tips-19.html" class="read-more">閱讀全文 &rarr;</a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <img class="article-thumb" src="images/photo-tips-18.jpg" alt="3 億元「社福 AI 實驗室」拆解：雲端 AI 與數據共享下，前線點守住個案私隱？">
+                    <div class="article-tag" style="background:#FFEDD5; color:#C2410C;">政策解讀</div>
+                    <h3>3 億元「社福 AI 實驗室」拆解：雲端 AI 與數據共享下，前線點守住個案私隱？</h3>
+                    <p class="article-desc">2026 施政報告撥款 3 億元成立社福 AI 實驗室，本文拆解已知框架，並提出前線使用雲端 AI 時要守住的三條私隱界線。</p>
+                    <div class="article-meta">
+                        <span>2026/12/08</span>
+                        <a href="articles/tips-18.html" class="read-more">閱讀全文 &rarr;</a>
+                    </div>
+                </article>
             </div>
-                <a href="widgets/game_artifact.html" class="btn">立即開啟</a>
-            </article>
-                <article class="card widget-hidden" data-category="game">
-                <img class="card-thumb" src="images/thumbs-soundboard.webp" alt="活動音效板">
-                <div class="card-content">
-                    <h3>活動音效板</h3>
-                    <p>答中、答錯、升級、注意音效一鍵播放，帶動全場氣氛。</p>
-                </div>
-                <a href="widgets/soundboard.html" class="btn">立即開啟</a>
-            </article>
-            
-           <article class="card widget-hidden" data-category="utility">
-                <img class="card-thumb" src="images/thumbs-luckydraw.webp" alt="一鍵抽籤">
-                <div class="card-content">
-                    <h3>一鍵抽籤</h3>
-                    <p>系統將會隨機抽籤並列出次序，最後一鍵匯出結果。</p>
-                </div>
-                <a href="widgets/luckydraw.html" class="btn">立即開啟</a>
-            </article>
-
-            <article class="card widget-hidden" data-category="relax">
-                <img class="card-thumb" src="images/thumbs-life-pulse.webp" alt="生命波頻">
-                <div class="card-content">
-                    <h3>生命波頻</h3>
-                    <p>敘事輔導工具，用動態波形畫出人生起伏。</p>
-                </div>
-                <a href="widgets/life-pulse.html" class="btn">立即開啟</a>
-            </article>
-
-            <article class="card widget-hidden" data-category="sen-mental">
-                <img class="card-thumb" src="images/thumbs-social-cue-tuner.webp" alt="社交微調解碼儀">
-                <div class="card-content">
-                    <h3>社交微調解碼儀</h3>
-                    <p>用光譜滑桿拆解微表情，幫 SEN 學童讀懂社交線索。</p>
-                </div>
-                <a href="widgets/social-cue-tuner.html" class="btn">立即開啟</a>
-            </article>
-
-        </div> <div class="load-more-container" style="margin-bottom: 60px;">
-            <button id="loadMoreWidgetsBtn" class="btn-load-more">查看更多工具 ↓</button>
+            <div style="text-align:center; margin-top:24px;">
+            <a href="articles.html" class="btn-load-more" style="text-decoration:none; display:inline-block;">查看更多文章 &rarr;</a>
         </div>
-        
-        
+        </section>
+
         <section class="articles-section" id="daily-knowledge" style="margin-top: 10px;">
             <h2 class="section-title">📚 每日社福知識</h2>
-            <a class="kb-today-card" href="knowledge/2026-12-09-cdf.html" style="gap:0; background:#fff; border:1px solid #E2E8F0; border-radius:20px; overflow:hidden; text-decoration:none;">
-                <img src="images/knowledge-cdf.jpg" alt="兒童發展基金：儲蓄、師友與個人發展規劃">
-                <span class="kb-today-body" style="display:flex; flex-direction:column; gap:9px;">
-                    <span style="font-size:0.85rem; font-weight:900; letter-spacing:0.12em; color:#059669;">今日一篇 ・ 12月9日</span>
-                    <span style="font-size:1.3rem; font-weight:900; line-height:1.4; color:#0F172A;">兒童發展基金：儲蓄、師友與個人發展規劃</span>
-                    <span style="color:#475569; line-height:1.7;">2008 年設立的三年制項目：學員每月儲蓄 200 元、為期兩年，連同私人或企業配對捐款及政府配對獎勵，總額最高 14,400 元；自 2024 年起對象定位為小三至小六學生。</span>
-                    <span style="font-weight:900; color:#1B75BC;">閱讀全文 →</span>
-                </span>
-            </a>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <img class="article-thumb" src="images/knowledge-cdf.jpg" alt="兒童發展基金：儲蓄、師友與個人發展規劃">
+                    <div class="article-tag tag-blue">家庭及兒童福利</div>
+                    <h3>兒童發展基金：儲蓄、師友與個人發展規劃</h3>
+                    <p class="article-desc">2008 年設立的三年制項目：學員每月儲蓄 200 元、為期兩年，連同私人或企業配對捐款及政府配對獎勵，總額最高 14,400 元；自 2024 年起對象定位為小三至小六學生。</p>
+                    <div class="article-meta">
+                        <span>2026/12/09</span>
+                        <a href="knowledge/2026-12-09-cdf.html" class="read-more">閱讀全文 &rarr;</a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <img class="article-thumb" src="images/knowledge-wfa.jpg" alt="在職家庭津貼：工時掛鈎，支援在職貧窮家庭">
+                    <div class="article-tag tag-blue">社會保障</div>
+                    <h3>在職家庭津貼：工時掛鈎，支援在職貧窮家庭</h3>
+                    <p class="article-desc">前身為 2016 年低收入在職家庭津貼，2018 年易名並擴展至一人住戶：工時達 144 小時起可申領，全額住戶津貼 1,150 元至 1,610 元，每名合資格兒童另有 1,610 元。</p>
+                    <div class="article-meta">
+                        <span>2026/12/08</span>
+                        <a href="knowledge/2026-12-08-wfa.html" class="read-more">閱讀全文 &rarr;</a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <img class="article-thumb" src="images/knowledge-ccsv.jpg" alt="長者社區照顧服務券：錢跟人走，能者多付">
+                    <div class="article-tag tag-blue">安老服務</div>
+                    <h3>長者社區照顧服務券：錢跟人走，能者多付</h3>
+                    <p class="article-desc">2013 年試驗起步，2023 年恆常化：經統一評估並在中央輪候冊的長者，由社署發信邀請申請，自選每月 4,526 元至 10,824 元面值，按收入分擔 5% 至 40% 共同付款。</p>
+                    <div class="article-meta">
+                        <span>2026/12/07</span>
+                        <a href="knowledge/2026-12-07-ccsv.html" class="read-more">閱讀全文 &rarr;</a>
+                    </div>
+                </article>
+            </div>
+            <div style="text-align:center; margin-top:24px;">
+            <a href="knowledge.html" class="btn-load-more" style="text-decoration:none; display:inline-block;">查看更多社福知識 &rarr;</a>
+        </div>
         </section>
         <section class="articles-section" id="sector" style="margin-top: 10px;">
             <h2 class="section-title">📡 社福動向（最新）</h2>
@@ -465,93 +344,45 @@
             </div>
         </section>
 
-        <section class="articles-section" id="articles">
-            <h2 class="section-title">📚 文章專欄</h2>
-            <div class="articles-grid" id="articleList">
-                
+        
+
+        <section class="articles-section" id="fun" style="margin-top: 10px;">
+            <h2 class="section-title">✨ 數碼趣聞</h2>
+            <div class="articles-grid">
                 <article class="article-card">
-                    <img class="article-thumb" src="images/thumbs-tips-02.webp" alt="分享你的數碼活動教案">
-                    <div class="article-tag tag-blue">歡迎投稿</div>
-                    <h3>分享你的數碼活動教案</h3>
-                    <p class="article-desc">如果你有使用這些工具的心得，歡迎投稿！我們會將你的經驗分享給更多同工。</p>
+                    <img class="article-thumb" src="images/fun-009.svg" alt="Windows 開個視窗，就行到成個 iOS 27：vphone-windows">
+                    <div class="article-tag tag-blue">軟件・App</div>
+                    <h3>Windows 開個視窗，就行到成個 iOS 27：vphone-windows</h3>
+                    <p class="article-desc">開源專案 vphone-windows：喺普通 Windows PC 開一個視窗就行完整 iOS 27 真系統，HKEPC 實測主畫面、Safari、天氣都行到，開 app 捲動約 70 FPS。</p>
                     <div class="article-meta">
-                        <span>置頂公告</span>
-                        <a href="articles/tips-02.html" class="read-more">了解詳情 &rarr;</a>
+                        <span>2026/12/07</span>
+                        <a href="https://github.com/atomsprout/vphone-windows" class="read-more" target="_blank" rel="noopener noreferrer">查看原文 &rarr;</a>
                     </div>
                 </article>
-                
-
-                
-<article class="article-card">
-                    <img class="article-thumb" src="images/thumbs-tips-07.webp" alt="不一定要望住螢幕：如何用 AI 幫小朋友學 Coding 邏輯？">
-                    <div class="article-tag" style="background:#DBEAFE; color:#1E40AF;">STEM 教育</div>
-                    <h3>不一定要望住螢幕：如何用 AI 幫小朋友學 Coding 邏輯？</h3>
-                    <p class="article-desc">用箭頭卡片和故事關卡帶小朋友練習編程邏輯；AI 可協助備課，活動內容仍由帶領者按年齡調整。</p>
-                    <div class="article-meta">
-                        <span>2026/04/24</span>
-                        <a href="articles/tips-07.html" class="read-more">閱讀全文 &rarr;</a>
-                    </div>
-                </article>
-
                 <article class="article-card">
-                    <img class="article-thumb" src="images/thumbs-tips-06.webp" alt="用 AI 圖像作為青年活動的表達引子">
-                    <div class="article-tag" style="background:#FEF08A; color:#854D0E;">青年工作</div>
-                    <h3>用 AI 圖像作為青年活動的表達引子</h3>
-                    <p class="article-desc">以圖像作為可選的對話起點，尊重青年是否參與；文章亦提醒不要把 AI 圖像當成心理評估或輸入個人資料。</p>
+                    <img class="article-thumb" src="images/fun-008.svg" alt="一條雨巷，全部用 code 寫出嚟：Claude × Blender 造 3D 場景">
+                    <div class="article-tag" >AI 工具</div>
+                    <h3>一條雨巷，全部用 code 寫出嚟：Claude × Blender 造 3D 場景</h3>
+                    <p class="article-desc">創作者 Obsidian Diffusion 用 Claude 寫 code，喺 Blender 逐樣生成一條落雨後巷，冇下載過任何模型，去到第 5 版點燈一刻最驚喜。</p>
                     <div class="article-meta">
-                        <span>2026/04/23</span>
-                        <a href="articles/tips-06.html" class="read-more">閱讀全文 &rarr;</a>
+                        <span>2026/12/04</span>
+                        <a href="https://www.instagram.com/reel/Dghw8jDp18B/" class="read-more" target="_blank" rel="noopener noreferrer">查看原文 &rarr;</a>
                     </div>
                 </article>
-                
-                <article class="article-card hidden">
-                    <img class="article-thumb" src="images/thumbs-tips-01.webp" alt="如何利用 iPad 帶領長者進行認知訓練？">
-                    <div class="article-tag">實戰技巧</div>
-                    <h3>如何利用 iPad 帶領長者進行認知訓練？</h3>
-                    <p class="article-desc">分享 3 個帶領活動時的小技巧，讓不熟悉科技的長者也能投入數碼遊戲，增加互動樂趣。</p>
+                <article class="article-card">
+                    <img class="article-thumb" src="images/fun-001.jpg" alt="成條片都係 AI 砌？Claude agent 一次生成串流平台喜劇">
+                    <div class="article-tag" >AI 工具</div>
+                    <h3>成條片都係 AI 砌？Claude agent 一次生成串流平台喜劇</h3>
+                    <p class="article-desc">巴西創作者 Marcos Levi 嘅示範：實景枱面加螢幕入面嘅虛構串流平台，7 個角色、5 把聲全部由 Claude agent 生成，冇逐格人手做動畫。</p>
                     <div class="article-meta">
-                        <span>2026/01/12</span>
-                        <a href="articles/tips-01.html" class="read-more">閱讀全文 &rarr;</a>
+                        <span>2026/12/03</span>
+                        <a href="https://www.instagram.com/reel/DgZ-bs3Balv/" class="read-more" target="_blank" rel="noopener noreferrer">查看原文 &rarr;</a>
                     </div>
                 </article>
-                
-                 <article class="article-card hidden">
-                    <img class="article-thumb" src="images/thumbs-tips-03.webp" alt="第一次使用 WhatsApp 連結生成器？">
-                    <div class="article-tag">新手教學</div>
-                    <h3>第一次使用 WhatsApp 連結生成器？</h3>
-                    <p class="article-desc">教你如何將連結發送到 Broadcast List，一次過通知所有會員活動安排。</p>
-                    <div class="article-meta">
-                        <span>2026/01/10</span>
-                        <a href="articles/tips-03.html" class="read-more">閱讀全文 &rarr;</a>
-                    </div>
-                </article>
-
-                <article class="article-card hidden">
-                    <img class="article-thumb" src="images/thumbs-tips-04.webp" alt="紅藍大對決：適合輪椅使用者的玩法">
-                    <div class="article-tag">活動設計</div>
-                    <h3>紅藍大對決：適合輪椅使用者的玩法</h3>
-                    <p class="article-desc">不需要跑動，只需要舉手或按鈴，讓行動不便的長者也能享受競技樂趣。</p>
-                    <div class="article-meta">
-                        <span>2026/01/08</span>
-                        <a href="articles/tips-04.html" class="read-more">閱讀全文 &rarr;</a>
-                    </div>
-                </article>
-
-                 <article class="article-card hidden">
-                    <img class="article-thumb" src="images/thumbs-tips-05.webp" alt="如何將配記加到手機主畫面？">
-                    <div class="article-tag">小貼士</div>
-                    <h3>如何將配記加到手機主畫面？</h3>
-                    <p class="article-desc">主畫面捷徑方便下次開啟；網站支援離線使用，第一次開啟後會自動快取。</p>
-                    <div class="article-meta">
-                        <span>2026/01/05</span>
-                        <a href="articles/tips-05.html" class="read-more">閱讀全文 &rarr;</a>
-                    </div>
-                </article>
-                
             </div>
-            <div class="load-more-container">
-                <button id="loadMoreBtn" class="btn-load-more">查看更多文章 ↓</button>
-            </div>
+            <div style="text-align:center; margin-top:24px;">
+            <a href="community.html" class="btn-load-more" style="text-decoration:none; display:inline-block;">查看更多數碼趣聞 &rarr;</a>
+        </div>
         </section>
 
         <section class="wish-box" id="wishlist" style="margin-top: 60px;">
@@ -788,6 +619,7 @@ document.querySelectorAll('.pkx-wrap').forEach(function(wrap) {
         <a class="pkb-item" href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>小工具</span></a>
         <a class="pkb-item" href="articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12.5h6M9 16.5h4"/></svg><span>文章</span></a>
         <a class="pkb-item" href="knowledge.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.2 4.5 4.5 4.5v13c3.7 0 6 .5 7.5 2 1.5-1.5 3.8-2 7.5-2v-13c-3.7 0-6 .5-7.5 2z"/><path d="M12 6.5v13"/></svg><span>社福知識</span></a>
+        <a class="pkb-item" href="sector.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.7 7.7a6.1 6.1 0 0 0 0 8.6M16.3 7.7a6.1 6.1 0 0 1 0 8.6M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>社福動向</span></a>
         <a class="pkb-item" href="community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.9 10 20.5 12 13.9 14 12 20.5 10.1 14 3.5 12 10.1 10z"/></svg><span>數碼趣聞</span></a>
         <a class="pkb-item" href="favorites.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3C7 16.4 3.5 13.1 3.5 9.4 3.5 6.6 5.6 4.5 8.3 4.5c1.5 0 3 .8 3.7 2 .7-1.2 2.2-2 3.7-2 2.7 0 4.8 2.1 4.8 4.9 0 3.7-3.5 7-8.5 10.9z"/></svg><span>收藏</span></a>
     </nav>
