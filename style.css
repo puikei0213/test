@@ -206,9 +206,9 @@ body {
 .usp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; width: 100%; }
 .usp-card { background: #FFFFFF; border-radius: 20px; padding: 30px 25px; text-align: center; border: 1px solid #E2E8F0; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02); transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .usp-card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0, 102, 255, 0.08); border-color: #BAE6FD; }
-.usp-icon { font-size: 2.5rem; margin-bottom: 15px; display: inline-block; background: #F8FAFC; width: 70px; height: 70px; line-height: 70px; border-radius: 50%; }
-.usp-card h3 { font-size: 1.15rem; color: #1E293B; margin-bottom: 12px; font-weight: 700; }
-.usp-card p { font-size: 0.95rem; color: #64748B; line-height: 1.6; margin: 0; }
+.usp-icon { font-size: 3rem; margin-bottom: 15px; display: inline-block; background: #F8FAFC; width: 84px; height: 84px; line-height: 84px; border-radius: 50%; }
+.usp-card h3 { font-size: 1.45rem; color: #1E293B; margin-bottom: 12px; font-weight: 700; }
+.usp-card p { font-size: 1.08rem; color: #64748B; line-height: 1.7; margin: 0; }
 @media (max-width: 768px) { .usp-grid { grid-template-columns: 1fr; gap: 15px; } .usp-card { padding: 20px; display: flex; flex-direction: column; align-items: center; } }
 
 
