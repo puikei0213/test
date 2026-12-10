@@ -100,3 +100,44 @@ document.addEventListener('DOMContentLoaded', function () {
         if (el) el.textContent = n;
     } catch (e) {}
 });
+
+// 5. 手機版底部浮動 Dock — 由首頁擴展至全站主要頁面（BY 2026-12-10）
+// 小工具頁面（/widgets/）唔加：佢哋有自己嘅懸浮導航，而且 youthcorner 絕對唔可以掂。
+// 首頁已有自己嘅 dock（偵測到 .pkb-bar 就跳過），唔會重複。
+document.addEventListener('DOMContentLoaded', function () {
+    try {
+        var path = window.location.pathname;
+        if (path.indexOf('/widgets/') !== -1) return;
+        if (document.querySelector('.pkb-bar')) return;
+        var items = [
+            ['index.html', '首頁', '<path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8"/>'],
+            ['tools.html', '小工具', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'],
+            ['articles.html', '文章', '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12.5h6M9 16.5h4"/>'],
+            ['knowledge.html', '社福知識', '<path d="M12 6.5C10.5 5 8.2 4.5 4.5 4.5v13c3.7 0 6 .5 7.5 2 1.5-1.5 3.8-2 7.5-2v-13c-3.7 0-6 .5-7.5 2z"/><path d="M12 6.5v13"/>'],
+            ['sector.html', '社福動向', '<circle cx="12" cy="12" r="2"/><path d="M7.7 7.7a6.1 6.1 0 0 0 0 8.6M16.3 7.7a6.1 6.1 0 0 1 0 8.6M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>'],
+            ['community.html', '數碼趣聞', '<path d="M12 3.5 13.9 10 20.5 12 13.9 14 12 20.5 10.1 14 3.5 12 10.1 10z"/>'],
+            ['favorites.html', '收藏', '<path d="M12 20.3C7 16.4 3.5 13.1 3.5 9.4 3.5 6.6 5.6 4.5 8.3 4.5c1.5 0 3 .8 3.7 2 .7-1.2 2.2-2 3.7-2 2.7 0 4.8 2.1 4.8 4.9 0 3.7-3.5 7-8.5 10.9z"/>']
+        ];
+        var active = -1;
+        if (/knowledge/.test(path)) active = 3;
+        else if (/sector\.html/.test(path)) active = 4;
+        else if (/community\.html/.test(path)) active = 5;
+        else if (/favorites\.html/.test(path)) active = 6;
+        else if (/tools\.html/.test(path)) active = 1;
+        else if (/articles\.html|\/articles\//.test(path)) active = 2;
+        else if (/index\.html/.test(path) || /\/$/.test(path)) active = 0;
+        var css = '.pkb-bar{display:none}@media (max-width:760px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}.pkb-bar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:1000;background:rgba(255,255,255,.97);border:1px solid #E2E8F0;border-radius:22px;box-shadow:0 10px 28px rgba(15,23,42,.16);padding:6px 4px;justify-content:space-around}.pkb-item{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0;min-width:0;padding:5px 2px;border-radius:12px;color:#64748B;text-decoration:none;font-size:.88rem;font-weight:700;white-space:nowrap}.pkb-item svg{width:28px;height:28px}.pkb-item.on{color:#0066FF}}';
+        var st = document.createElement('style');
+        st.textContent = css;
+        document.head.appendChild(st);
+        var nav = document.createElement('nav');
+        nav.className = 'pkb-bar';
+        nav.setAttribute('aria-label', '手機版主選單');
+        var html = '';
+        items.forEach(function (it, i) {
+            html += '<a class="pkb-item' + (i === active ? ' on' : '') + '" href="' + PUIKEI_BASE + it[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + it[2] + '</svg><span>' + it[1] + '</span></a>';
+        });
+        nav.innerHTML = html;
+        document.body.appendChild(nav);
+    } catch (e) {}
+});
