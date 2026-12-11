@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 388" width="668" height="388">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#12314F"/>
+      <stop offset="0.6" stop-color="#0B1E33"/>
+      <stop offset="1" stop-color="#060D18"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="668" height="388" fill="url(#bg)"/>
+  <!-- sound waves -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.35" stroke-linecap="round">
+    <path d="M120 140 a80 80 0 0 0 0 108" stroke-width="10"/>
+    <path d="M84 112 a122 122 0 0 0 0 164" stroke-width="10" stroke-opacity="0.22"/>
+    <path d="M548 140 a80 80 0 0 1 0 108" stroke-width="10"/>
+    <path d="M584 112 a122 122 0 0 1 0 164" stroke-width="10" stroke-opacity="0.22"/>
+  </g>
+  <!-- traffic light housing -->
+  <rect x="264" y="34" width="140" height="320" rx="42" fill="#0A1826" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+  <g filter="url(#glow)">
+    <circle cx="334" cy="100" r="40" fill="#EF4444"/>
+    <circle cx="334" cy="194" r="40" fill="#FACC15"/>
+    <circle cx="334" cy="288" r="40" fill="#22C55E"/>
+  </g>
+  <g fill="rgba(255,255,255,0.35)">
+    <circle cx="320" cy="86" r="11"/>
+    <circle cx="320" cy="180" r="11"/>
+    <circle cx="320" cy="274" r="11"/>
+  </g>
+  <!-- frame: white inner line + brand-blue outer -->
+  <rect x="10" y="10" width="648" height="368" rx="30" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  <rect x="3" y="3" width="662" height="382" rx="34" fill="none" stroke="#1B75BC" stroke-width="6"/>
+</svg>

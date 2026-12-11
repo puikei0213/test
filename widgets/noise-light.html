@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小組聲量提示燈 | 配記</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin:0; min-height:100vh; display:flex; flex-direction:column;
+            align-items:center; justify-content:center; background:#101828;
+            color:white; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            user-select: none; -webkit-user-select: none; padding: 40px 16px;
+            transition: background-color 0.45s ease;
+        }
+        body.state-green  { background:#14532D; }
+        body.state-yellow { background:#713F12; }
+        body.state-red    { background:#7F1D1D; }
+        h1.page-title { font-size: 1.6rem; margin: 0 0 6px; letter-spacing: 2px; text-align:center; }
+        .page-sub { color:#CBD5E1; margin: 0 0 26px; font-size: 1rem; text-align:center; }
+
+        .setup { width: 100%; max-width: 520px; text-align: center; }
+        .setup-label { font-size: 1rem; font-weight: 700; color: #CBD5E1; margin: 18px 0 10px; letter-spacing: 1px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .chip {
+            background: rgba(255,255,255,0.08); color: white; border: 2px solid rgba(255,255,255,0.18);
+            padding: 12px 20px; border-radius: 999px; font-size: 1.15rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+        }
+        .chip:active { transform: scale(0.95); }
+        .chip.selected { background: #1B75BC; border-color: #38BDF8; }
+        .start-btn {
+            margin-top: 30px; width: 100%; background: linear-gradient(135deg, #1B75BC, #38BDF8);
+            color: white; border: none; padding: 18px; border-radius: 18px;
+            font-size: 1.4rem; font-weight: 900; letter-spacing: 4px; cursor: pointer; transition: 0.2s;
+            box-shadow: 0 10px 30px rgba(27,117,188,0.45);
+        }
+        .start-btn:active { transform: scale(0.97); }
+        .demo-link {
+            margin-top: 16px; background: none; border: none; color: #94A3B8;
+            font-size: 1rem; text-decoration: underline; cursor: pointer; padding: 8px;
+        }
+        .privacy-note { color:#94A3B8; font-size: 0.95rem; margin-top: 22px; line-height: 1.6; }
+        .error-box {
+            display:none; margin-top: 20px; background: rgba(220,38,38,0.15);
+            border: 2px solid rgba(248,113,113,0.5); border-radius: 16px;
+            padding: 16px; font-size: 1.05rem; line-height: 1.6; text-align: left;
+        }
+
+        /* 即時燈號畫面 */
+        .live { width: 100%; max-width: 640px; text-align: center; display: none; }
+        .lamp-row { display: flex; gap: 18px; justify-content: center; margin-bottom: 10px; }
+        .lamp {
+            width: 74px; height: 74px; border-radius: 50%;
+            background: rgba(255,255,255,0.10); border: 3px solid rgba(255,255,255,0.22);
+            transition: all 0.3s ease;
+        }
+        .lamp.on-green  { background:#22C55E; border-color:#BBF7D0; box-shadow: 0 0 42px rgba(34,197,94,0.85); }
+        .lamp.on-yellow { background:#FACC15; border-color:#FEF08A; box-shadow: 0 0 42px rgba(250,204,21,0.85); }
+        .lamp.on-red    { background:#EF4444; border-color:#FECACA; box-shadow: 0 0 42px rgba(239,68,68,0.9); }
+        .state-text { font-size: clamp(3rem, 13vw, 5.2rem); font-weight: 900; letter-spacing: 6px; margin: 8px 0 4px; }
+        .state-sub  { font-size: 1.2rem; color: rgba(255,255,255,0.85); margin: 0 0 22px; }
+        .meter-wrap {
+            height: 22px; border-radius: 999px; background: rgba(0,0,0,0.35);
+            overflow: hidden; margin: 0 auto 8px; max-width: 520px;
+            border: 2px solid rgba(255,255,255,0.25);
+        }
+        .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#22C55E 55%,#FACC15 78%,#EF4444 96%); transition: width 0.08s linear; }
+        .meter-labels { display:flex; justify-content:space-between; max-width:520px; margin:0 auto 20px; color:rgba(255,255,255,0.75); font-size:0.9rem; }
+        .live .chip { font-size: 1rem; padding: 10px 16px; }
+        .sens-row { display:flex; align-items:center; gap:12px; justify-content:center; margin: 18px auto 4px; max-width: 520px; color:#E2E8F0; font-weight:700; }
+        .sens-row input[type="range"] { flex: 1; height: 34px; accent-color: #38BDF8; }
+        .stop-btn {
+            margin-top: 24px; background: rgba(255,255,255,0.12); color: white;
+            border: 2px solid rgba(255,255,255,0.35); padding: 14px 44px; border-radius: 999px;
+            font-size: 1.15rem; font-weight: 800; letter-spacing: 3px; cursor: pointer;
+        }
+        .stop-btn:active { transform: scale(0.96); }
+        .demo-badge {
+            display:none; margin: 0 auto 14px; width: fit-content;
+            background: rgba(250,204,21,0.2); border: 2px solid rgba(250,204,21,0.6);
+            color:#FEF08A; border-radius: 999px; padding: 6px 18px; font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+    <div class="setup" id="setupView">
+        <h1 class="page-title">🚦 小組聲量提示燈</h1>
+        <p class="page-sub">開咪量度房間聲量，全螢幕綠／黃／紅提示<br>幫全組自己調節，唔使嗌到聲沙</p>
+
+        <div class="setup-label">揀情境</div>
+        <div class="chip-row" id="presetRow">
+            <button class="chip" data-preset="quiet">🤫 安靜做功課</button>
+            <button class="chip selected" data-preset="discuss">💬 小組討論</button>
+            <button class="chip" data-preset="active">🎉 活動時間</button>
+        </div>
+
+        <button class="start-btn" id="startBtn">🎙 開咪開始</button>
+        <br>
+        <button class="demo-link" id="demoBtn">未開組？先睇示範模式（唔開咪）</button>
+
+        <div class="error-box" id="errorBox"></div>
+
+        <p class="privacy-note">🔒 只即時量度音量大細，<b>唔錄音、唔儲存、唔上傳</b>。<br>聲音只會喺你部裝置入面運算，閂咗頁面就乜都冇留低。</p>
+    </div>
+
+    <div class="live" id="liveView">
+        <div class="demo-badge" id="demoBadge">示範模式・冇開咪</div>
+        <div class="lamp-row">
+            <div class="lamp" id="lampGreen"></div>
+            <div class="lamp" id="lampYellow"></div>
+            <div class="lamp" id="lampRed"></div>
+        </div>
+        <div class="state-text" id="stateText">啱啱好</div>
+        <p class="state-sub" id="stateSub">保持呢個聲量，做得好！</p>
+        <div class="meter-wrap"><div class="meter-fill" id="meterFill"></div></div>
+        <div class="meter-labels"><span>細聲</span><span>聲量</span><span>大聲</span></div>
+
+        <div class="chip-row" id="presetRowLive">
+            <button class="chip" data-preset="quiet">🤫 安靜做功課</button>
+            <button class="chip selected" data-preset="discuss">💬 小組討論</button>
+            <button class="chip" data-preset="active">🎉 活動時間</button>
+        </div>
+        <div class="sens-row">
+            <span>唔敏感</span>
+            <input type="range" id="sensSlider" min="-10" max="10" step="1" value="0" aria-label="靈敏度校準">
+            <span>好敏感</span>
+        </div>
+        <button class="stop-btn" id="stopBtn">■ 停止</button>
+    </div>
+
+    <script>
+    (function () {
+        'use strict';
+        // 三檔情境門檻（dBFS，RMS）：黃燈／紅燈
+        var PRESETS = {
+            quiet:   { yellow: -38, red: -28 },
+            discuss: { yellow: -30, red: -20 },
+            active:  { yellow: -22, red: -14 }
+        };
+        var STATES = {
+            green:  { text: '啱啱好',   sub: '保持呢個聲量，做得好！' },
+            yellow: { text: '細聲少少', sub: '就快太嘈喇，收細少少啦' },
+            red:    { text: '太嘈喇',   sub: '停一停，深呼吸，細聲啲再傾' }
+        };
+
+        var preset = 'discuss';
+        var sensitivity = 0; // dB 偏移：正數 = 更敏感（門檻降低）
+        var running = false, demoMode = false;
+        var stream = null, audioCtx = null, analyser = null, rafId = null, demoTimer = null;
+        var smoothedDb = -80;
+        var currentState = 'green', pendingState = null, pendingSince = 0;
+        var wakeLock = null;
+
+        var setupView = document.getElementById('setupView');
+        var liveView = document.getElementById('liveView');
+        var errorBox = document.getElementById('errorBox');
+        var stateText = document.getElementById('stateText');
+        var stateSub = document.getElementById('stateSub');
+        var meterFill = document.getElementById('meterFill');
+        var lamps = {
+            green: document.getElementById('lampGreen'),
+            yellow: document.getElementById('lampYellow'),
+            red: document.getElementById('lampRed')
+        };
+
+        function setPreset(p) {
+            preset = p;
+            document.querySelectorAll('[data-preset]').forEach(function (b) {
+                b.classList.toggle('selected', b.getAttribute('data-preset') === p);
+            });
+        }
+        document.querySelectorAll('[data-preset]').forEach(function (b) {
+            b.addEventListener('click', function () { setPreset(b.getAttribute('data-preset')); });
+        });
+        document.getElementById('sensSlider').addEventListener('input', function (e) {
+            sensitivity = parseInt(e.target.value, 10) || 0;
+        });
+
+        function stateForDb(db) {
+            var t = PRESETS[preset];
+            if (db >= t.red - sensitivity) return 'red';
+            if (db >= t.yellow - sensitivity) return 'yellow';
+            return 'green';
+        }
+
+        function applyState(s) {
+            currentState = s;
+            document.body.className = 'state-' + s;
+            stateText.textContent = STATES[s].text;
+            stateSub.textContent = STATES[s].sub;
+            ['green', 'yellow', 'red'].forEach(function (k) {
+                lamps[k].className = 'lamp' + (k === s ? ' on-' + k : '');
+            });
+        }
+
+        // 餵入一個 dB 值（真咪或示範共用）：平滑＋防閃爍
+        function feedDb(db, now) {
+            // 快攻慢放：升得快、跌得慢，燈號穩定唔閃
+            if (db > smoothedDb) smoothedDb += (db - smoothedDb) * 0.55;
+            else smoothedDb += (db - smoothedDb) * 0.12;
+            var pct = Math.max(0, Math.min(100, (smoothedDb + 60) / 55 * 100));
+            meterFill.style.width = pct.toFixed(1) + '%';
+
+            var want = stateForDb(smoothedDb);
+            if (want === currentState) { pendingState = null; return; }
+            if (pendingState !== want) { pendingState = want; pendingSince = now; return; }
+            var holdMs = (want === 'red') ? 150 : 300;
+            if (now - pendingSince >= holdMs) { applyState(want); pendingState = null; }
+        }
+
+        function micLoop() {
+            if (!running || demoMode) return;
+            var buf = new Float32Array(analyser.fftSize);
+            analyser.getFloatTimeDomainData(buf);
+            var sum = 0;
+            for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+            var rms = Math.sqrt(sum / buf.length);
+            var db = rms > 0 ? 20 * Math.log10(rms) : -80;
+            feedDb(Math.max(-80, db), performance.now());
+            rafId = requestAnimationFrame(micLoop);
+        }
+
+        function requestWake() {
+            if ('wakeLock' in navigator) {
+                navigator.wakeLock.request('screen').then(function (w) { wakeLock = w; }).catch(function () {});
+            }
+        }
+        function releaseWake() {
+            if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+        }
+
+        function showLive(isDemo) {
+            demoMode = isDemo;
+            running = true;
+            smoothedDb = -80; pendingState = null;
+            setupView.style.display = 'none';
+            liveView.style.display = 'block';
+            document.getElementById('demoBadge').style.display = isDemo ? 'block' : 'none';
+            applyState('green');
+            requestWake();
+        }
+
+        function showError(msg) {
+            errorBox.innerHTML = msg;
+            errorBox.style.display = 'block';
+        }
+
+        document.getElementById('startBtn').addEventListener('click', function () {
+            errorBox.style.display = 'none';
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showError('⚠️ 呢部裝置或者瀏覽器唔支援開咪量度。可以試下用 Chrome／Safari 最新版，或者先睇示範模式。');
+                return;
+            }
+            navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+            }).then(function (s) {
+                stream = s;
+                var AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+                var src = audioCtx.createMediaStreamSource(stream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 2048;
+                src.connect(analyser);
+                showLive(false);
+                micLoop();
+            }).catch(function (err) {
+                if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
+                    showError('⚠️ 未俾到咪高峰權限，所以開唔到。請㩒瀏覽器網址列旁邊嘅設定，容許呢個網站用咪高峰，再㩒多次「開咪開始」。放心，工具只量度音量，唔會錄音。');
+                } else if (err && err.name === 'NotFoundError') {
+                    showError('⚠️ 搵唔到咪高峰。請檢查裝置有冇咪，或者插返耳機咪再試。');
+                } else {
+                    showError('⚠️ 開咪失敗（' + (err && err.name ? err.name : '未知錯誤') + '）。可以重新整理頁面再試，或者先睇示範模式。');
+                }
+            });
+        });
+
+        document.getElementById('demoBtn').addEventListener('click', function () {
+            showLive(true);
+            var t0 = performance.now();
+            demoTimer = setInterval(function () {
+                if (!running) return;
+                var t = (performance.now() - t0) / 1000;
+                // 合成聲量：喺綠→黃→紅之間慢慢來回，方便睇效果
+                var db = -30 + 16 * Math.sin(t * 0.55) + 4 * Math.sin(t * 2.3);
+                feedDb(db, performance.now());
+            }, 60);
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', function () {
+            running = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            if (demoTimer) clearInterval(demoTimer);
+            if (stream) stream.getTracks().forEach(function (tr) { tr.stop(); });
+            if (audioCtx) audioCtx.close().catch(function () {});
+            stream = null; audioCtx = null; analyser = null;
+            releaseWake();
+            document.body.className = '';
+            liveView.style.display = 'none';
+            setupView.style.display = '';
+        });
+
+        // 俾驗證用嘅細 hook（唔影響正常使用）
+        window.__noiseLight = { stateForDb: stateForDb, feedDb: feedDb,
+            getState: function () { return currentState; },
+            setPreset: setPreset,
+            setSensitivity: function (v) { sensitivity = v; } };
+    })();
+    </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
