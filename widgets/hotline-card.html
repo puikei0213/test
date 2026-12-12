@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>求助熱線大字卡產生器 | 配記</title>
+    <meta name="description" content="按對象揀熱線包、加自己中心電話，即砌一張大字高對比、可列印嘅求助熱線卡。本機處理，零上傳。">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="widget-shell.css">
     <style>
         * { box-sizing: border-box; }
         body {
             margin:0; min-height:100vh; background:#F1F5F9; color:#0F172A;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
-            padding: 28px 16px 48px;
+            padding: 92px 16px 48px;
         }
         .wrap { max-width: 640px; margin: 0 auto; }
         h1.page-title { font-size: 1.7rem; margin: 0 0 6px; text-align:center; letter-spacing: 1px; }
@@ -69,6 +72,10 @@
     </style>
 </head>
 <body>
+    <nav class="pk-topbar no-print">
+        <a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+        <button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+    </nav>
 <div class="wrap">
     <div class="no-print">
         <h1 class="page-title">求助熱線大字卡產生器</h1>
@@ -226,6 +233,28 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('../sw.js').catch(function () {});
   });
 }
+</script>
+
+    <div class="pk-modal-overlay no-print" id="infoModal">
+        <div class="pk-modal-content">
+            <h2>📖 說明書</h2>
+            <p><strong>呢個工具做咩：</strong>幫你即場砌一張大字、高對比嘅求助熱線卡，印出嚟派俾服務使用者帶返屋企貼喺雪櫃門口，唔使再手抄號碼。</p>
+            <p><strong>點用：</strong></p>
+            <ul>
+                <li>揀派俾邊個：長者／家長／青少年／照顧者，每包已經揀好啱嗰類對象嘅熱線。</li>
+                <li>入自己中心名同電話（可留空），會印喺卡底藍色格入面。</li>
+                <li>號碼可以逐個改，印之前核對一次先好派。</li>
+                <li>㩒「列印大字卡」，揀 A5 紙；冇 A5 就用 A4，張卡會置中印出，剪開就用得。</li>
+            </ul>
+            <p><strong>號碼邊度嚟：</strong>四個包嘅熱線全部對過社會福利署、衞生署學生健康服務同教育局嘅官方資料（2026 年 12 月核實），卡底亦印咗來源同核實日期。熱線資料可能更新，派之前建議再核對。</p>
+            <p><strong>私隱：</strong>全部喺你部機本機砌卡，中心名同電話唔會上傳，離線都用得。</p>
+            <p><strong>緊急情況：</strong>如遇即時危險，請即致電 999 或前往急症室。</p>
+            <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+        </div>
+    </div>
+<script>
+function toggleInfo(show) { document.getElementById('infoModal').style.display = show ? 'flex' : 'none'; }
+document.getElementById('infoModal').addEventListener('click', function (e) { if (e.target === this) toggleInfo(false); });
 </script>
 </body>
 </html>
