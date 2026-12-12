@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>精神健康綜合社區中心：個案經理與復元導向如何運作 | 每日社福知識 | 配記</title>
+    <meta name="description" content="精神健康綜合社區中心（ICCMW）全港 24 間、覆蓋 18 區，為 15 歲或以上精神復元人士、懷疑有精神健康問題人士、中學生及其家人照顧者提供一站式地區支援，服務免費，可自行申請或經專業人員轉介。">
+    <link rel="icon" type="image/png" href="../icon.png">
+    <link rel="apple-touch-icon" href="../icon-app.png">
+    <script src="../components.js?v=8.3" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=7.7">
+    <style>
+        body { background: #F8F9FF; }
+        .kb2-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 60px; }
+        .kb2-chip { display: inline-block; background: #EA580C; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 6px 16px; border-radius: 999px; margin: 30px 0 14px; }
+        .kb2-cat { display: inline-block; font-weight: 700; font-size: 0.88rem; padding: 6px 16px; border-radius: 999px; margin: 30px 0 14px 8px; }
+        .kb2-date { color: #48607D; font-weight: 600; font-size: 0.95rem; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+        .kb2-title { font-size: 36px; line-height: 46px; font-weight: 900; color: #0F172A; margin: 10px 0 8px; }
+        .kb2-meta { color: #48607D; font-size: 0.95rem; margin-bottom: 22px; }
+        .kb2-hero { width: 100%; border-radius: 20px; display: block; }
+        .kb2-points { background: #F2F3FA; border-radius: 16px; padding: 22px 26px; margin: 28px 0 6px; }
+        .kb2-points h2 { font-size: 1.05rem; margin: 0 0 12px; color: #0F172A; }
+        .kb2-points ul { list-style: none; margin: 0; padding: 0; }
+        .kb2-points li { position: relative; padding-left: 22px; line-height: 1.8; color: #334155; margin-bottom: 8px; }
+        .kb2-points li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: #EA580C; }
+        .kb2-body h2 { font-size: 24px; line-height: 34px; font-weight: 700; color: #0F172A; margin: 40px 0 12px; }
+        .kb2-body p { font-size: 17px; line-height: 31px; color: #334155; margin: 0 0 16px; }
+        .kb2-body strong { color: #0F172A; }
+        .kb2-table { width: 100%; border-collapse: collapse; margin: 6px 0 20px; font-size: 0.95rem; background: #fff; border-radius: 12px; overflow: hidden; }
+        .kb2-table th, .kb2-table td { border: 1px solid #C0C7D2; padding: 10px 12px; text-align: left; line-height: 1.6; vertical-align: top; }
+        .kb2-table th { background: #F2F3FA; font-weight: 700; }
+        .kb2-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 10px 0 22px; }
+        .kb2-stat { background: #fff; border: 1px solid #C0C7D2; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+        .kb2-stat-num { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 32px; line-height: 36px; font-weight: 700; color: #EA580C; }
+        .kb2-stat-label { color: #48607D; font-size: 0.88rem; line-height: 1.6; margin-top: 6px; }
+        @media (max-width: 640px) { .kb2-stats { grid-template-columns: 1fr; } .kb2-title { font-size: 30px; line-height: 40px; } }
+        .kb2-timeline { margin: 10px 0 6px 8px; border-left: 2px solid #C0C7D2; padding-left: 26px; }
+        .kb2-tl-item { position: relative; padding-bottom: 24px; }
+        .kb2-tl-item::before { content: ''; position: absolute; left: -33px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #EA580C; }
+        .kb2-year { display: inline-block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700; background: #FFEDD5; color: #9A3412; padding: 3px 12px; border-radius: 999px; font-size: 0.92rem; }
+        .kb2-year-now { background: #EA580C; color: #fff; }
+        .kb2-tl-item h3 { display: inline; font-size: 1.02rem; font-weight: 700; margin-left: 8px; color: #0F172A; }
+        .kb2-tl-item p { color: #64748B; line-height: 1.75; margin: 6px 0 0; font-size: 0.98rem; }
+        .kb2-sources { background: #F2F3FA; border-radius: 16px; padding: 22px 26px; margin-top: 40px; }
+        .kb2-sources h2 { font-size: 1.05rem; margin: 0 0 10px; }
+        .kb2-sources ol { margin: 0; padding-left: 22px; line-height: 1.9; color: #334155; }
+        .kb2-sources a { color: #005C99; }
+        .kb2-foot { color: #94A3B8; font-size: 0.88rem; margin-top: 22px; line-height: 1.7; }
+        .kb2-back { display: inline-block; margin-top: 18px; font-weight: 700; color: #005C99; text-decoration: none; }
+    </style>
+    <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+    <pui-kei-nav></pui-kei-nav>
+    <main class="kb2-wrap">
+        <span class="kb2-chip">服務知識</span><span class="kb2-cat" style="background:#EDE9FE; color:#5B21B6;">康復服務</span>
+        <div class="kb2-date">2026.12.12</div>
+        <h1 class="kb2-title">精神健康綜合社區中心：個案經理與復元導向如何運作</h1>
+        <div class="kb2-meta">每日社福知識 ・ 閱讀時間約 6 分鐘</div>
+        <img class="kb2-hero" src="../images/knowledge-iccmw.jpg" alt="精神健康綜合社區中心：個案經理與復元導向如何運作">
+        <div class="kb2-points">
+            <h2>文章要點</h2>
+            <ul>
+                <li>精神健康綜合社區中心（Integrated Community Centre for Mental Wellness，簡稱 ICCMW）由社會福利署資助非政府機構營辦，全港 24 間，覆蓋 18 區，提供一站式、地區為本的社區精神健康支援。</li>
+                <li>服務對象包括 15 歲或以上精神復元人士及懷疑有精神健康問題人士、有精神健康需要的中學生、其家人與照顧者，以及有意改善精神健康的區內居民；服務免費。</li>
+                <li>可自行向所屬地區中心申請，亦可經醫生、社工、專職醫療人員或政府部門轉介；臨床評估與精神科治療則轉介醫院管理局跟進。</li>
+            </ul>
+        </div>
+        <div class="kb2-body">
+            <h2>一、服務定位：由預防到危機管理</h2>
+            <p>政府在 2010 年重整社區精神健康支援服務，同年 10 月在全港 18 區設立 24 間綜合社區中心。社署的定位寫得很清楚：為精神復元人士、懷疑有精神健康問題的人士、他們的家人與照顧者，以及居住當區的居民，提供<strong>由及早預防以至危機管理</strong>的一站式、地區為本和便捷的社區精神健康支援服務。</p>
+            <p>「地區為本」是這項服務的骨幹：每間中心服務指定地區，居民按居住地址找所屬中心。服務不設住院或住宿安排，醫療診斷與處方亦不在中心進行；需要臨床評估或精神科治療的個案，中心會轉介至醫管局社區精神科服務。遇上即時自傷或傷人風險，應即時聯絡緊急服務或前往醫院急症室，中心服務不能代替緊急救援。</p>
+            <div class="kb2-stats">
+                <div class="kb2-stat"><div class="kb2-stat-num">24間</div><div class="kb2-stat-label">全港綜合社區中心數目，2010 年 10 月起在 18 區設立</div></div>
+                <div class="kb2-stat"><div class="kb2-stat-num">15歲+</div><div class="kb2-stat-label">精神復元人士及懷疑有精神健康問題人士的年齡門檻；中學生自 2019 年 10 月起納入服務對象</div></div>
+                <div class="kb2-stat"><div class="kb2-stat-num">免費</div><div class="kb2-stat-label">申請、轉介與服務均不收費（社署服務簡介）</div></div>
+            </div>
+            <h2>二、誰可以使用</h2>
+            <table class="kb2-table">
+                <tr><th style="width:34%;">服務對象</th><th>說明</th></tr>
+                <tr><td>精神復元人士／懷疑有精神健康問題人士</td><td>年滿 15 歲，居於中心服務地區</td></tr>
+                <tr><td>有精神健康需要的中學生</td><td>2019 年 10 月起擴展至在當區居住或就讀的中學生</td></tr>
+                <tr><td>家人與照顧者</td><td>上述人士的家屬及照顧者，同樣是服務使用者</td></tr>
+                <tr><td>區內居民</td><td>有意進一步認識或改善精神健康的居民，可參與社區聯繫與公眾教育活動</td></tr>
+                <tr><td>私營殘疾人士院舍院友</td><td>居於私營殘疾人士院舍，並有精神健康問題或懷疑有精神健康問題的院友</td></tr>
+            </table>
+            <h2>三、服務內容與跨專業團隊</h2>
+            <p>社署列明的服務範圍包括：偶到服務、外展服務、個案輔導工作、治療及支援小組工作、社交及康樂活動、日間訓練、外展職業治療服務、朋輩支援服務、臨床心理服務、精神健康公眾教育活動，以及精神健康推廣大使培訓先導計劃。中心由跨專業團隊運作，常見專業包括社工、臨床心理學家、精神科護士與職業治療師，並設朋輩支援員，以自身復元經驗陪伴服務使用者。</p>
+            <p>實務上，<strong>個案經理（case manager）</strong>是串連各項介入的樞紐：由初步評估開始，了解服務使用者的精神狀況、生活功能、家庭支援與風險因素，與他一起訂立復元計劃，再統籌輔導、小組、職業治療與醫療跟進，並定期檢視進度。部分中心設外展隊，主動接觸隱蔽或抗拒求助的個案。</p>
+            <h2>四、復元導向：由「治療者」變「同行者」</h2>
+            <p>復元導向（recovery-oriented）介入與傳統醫療模式最大的分別，在於目標由服務使用者自己訂立：重返工作、修讀課程、改善家庭關係、重建生活節奏，都可以是復元計劃的內容。同工的角色由「治療者」轉為「同行者」與「教練」，重視希望感、充權（empowerment）與個人優勢（strengths-based approach），而不是只盯着病徵有沒有消失。</p>
+            <p>對前線同工而言，這意味轉介之後的工作不是「交出去便完」：個案經理、精神科醫生、社區精神科護士與家庭社工之間，要在取得服務使用者同意下建立定期個案會議與資訊共享，避免服務碎片化。面對抗拒服藥或拒絕服務的個案，與其標籤為「病識感不足」，不如運用動機式訪談（motivational interviewing），先探索他的生活目標，再把治療與個人願景連結。</p>
+            <h2>五、轉介途徑與前線實務提醒</h2>
+            <p>轉介途徑有兩條：服務對象<strong>自行向中心申請</strong>，或經<strong>醫生、社工、專職醫療人員或政府部門轉介</strong>。申請與轉介均不收費。轉介時如能提供清晰資料，包括診斷（如有）、服藥情況、近期住院紀錄、風險評估、家庭支援狀況與服務使用者意願，有助中心快速分流與配對。</p>
+            <p>另外兩點值得記住。第一，<strong>照顧者同樣是服務使用者</strong>：長期照顧精神復元人士的家人常面對耗竭、污名與經濟壓力，主動邀請他們參與照顧者小組與心理教育，有助降低家庭衝突與復發風險。第二，<strong>留意語言與文化需要</strong>：轉介非華語個案前，先向中心查詢語言支援與外展安排，免得個案到門口才發現溝通不了。</p>
+            <h2>中英對照詞彙</h2>
+            <table class="kb2-table">
+                <tr><th style="width:44%;">中文</th><th>English</th></tr>
+                <tr><td>精神健康綜合社區中心</td><td>Integrated Community Centre for Mental Wellness (ICCMW)</td></tr>
+                <tr><td>復元導向</td><td>Recovery-oriented</td></tr>
+                <tr><td>個案經理</td><td>Case manager</td></tr>
+                <tr><td>精神復元人士</td><td>Person in mental recovery</td></tr>
+                <tr><td>照顧者</td><td>Carer</td></tr>
+                <tr><td>復元計劃</td><td>Recovery plan</td></tr>
+                <tr><td>充權</td><td>Empowerment</td></tr>
+                <tr><td>優勢為本</td><td>Strengths-based approach</td></tr>
+                <tr><td>動機式訪談</td><td>Motivational interviewing</td></tr>
+                <tr><td>朋輩支援</td><td>Peer support</td></tr>
+                <tr><td>心理教育</td><td>Psychoeducation</td></tr>
+                <tr><td>職業治療</td><td>Occupational therapy</td></tr>
+            </table>
+            <h2>制度演變時間線</h2>
+            <div class="kb2-timeline">
+                <div class="kb2-tl-item"><span class="kb2-year">2010</span><h3>24 間中心在 18 區設立</h3><p>政府重整社區精神健康支援服務，10 月起以一站式、地區為本模式在全港設立 24 間綜合社區中心。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year">2019</span><h3>服務對象擴展至中學生</h3><p>10 月起，在當區居住或就讀的中學生納入服務對象，及早介入青少年精神健康需要。</p></div>
+                <div class="kb2-tl-item"><span class="kb2-year kb2-year-now">現時</span><h3>免費、自行申請或專業轉介</h3><p>申請與轉介均不收費；臨床評估與精神科治療轉介醫管局，中心專注社區支援與復元介入。</p></div>
+            </div>
+        </div>
+        <div class="kb2-sources">
+            <h2>資料來源（2026 年 12 月 12 日核實）</h2>
+            <ol>
+                <li><a href="https://www.swd.gov.hk/tc/pubsvc/rehab/cat_supportcom/centrebase/iccmw/" target="_blank" rel="noopener noreferrer">社會福利署：精神健康綜合社區中心</a>（服務簡介、服務對象、服務內容、申請手續、費用全免）</li>
+                <li><a href="https://www.districtcouncils.gov.hk/tw/doc/2024_2027/tc/committee_meetings_doc/SWC/25768/annex1.pdf" target="_blank" rel="noopener noreferrer">精神健康綜合社區中心服務簡介（中英對照）</a>（一站式地區為本定位、2019 年 10 月擴展至中學生、轉介途徑）</li>
+                <li><a href="https://www.info.gov.hk/gia/general/201711/29/P2017112900646.htm" target="_blank" rel="noopener noreferrer">政府新聞公報：立法會十題，精神健康服務（2017 年 11 月 29 日）</a>（2010 年重整服務、全港 24 個服務點、服務對象類別）</li>
+            </ol>
+        </div>
+        <p class="kb2-foot">每日社福知識：每日一篇，講一個香港社福知識、政策或歷史議題。內容刊出前經核實來源；如發現有誤，歡迎經許願池告知。</p>
+        <a class="kb2-back" href="../knowledge.html">返回社福知識目錄</a>
+    </main>
+    <pui-kei-footer></pui-kei-footer>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function (e) { console.warn('SW registration failed', e); });
+  });
+}
+</script>
+</body>
+</html>
