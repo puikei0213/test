@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 388" width="668" height="388">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#12314F"/>
+      <stop offset="0.6" stop-color="#0B1E33"/>
+      <stop offset="1" stop-color="#071627"/>
+    </radialGradient>
+  </defs>
+  <rect width="668" height="388" fill="url(#bg)"/>
+  <!-- big card -->
+  <g transform="rotate(-3 334 194)">
+    <rect x="154" y="54" width="360" height="280" rx="22" fill="#FFFFFF"/>
+    <rect x="154" y="54" width="360" height="64" rx="22" fill="#1B75BC"/>
+    <rect x="154" y="96" width="360" height="22" fill="#1B75BC"/>
+    <text x="334" y="100" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="36" font-weight="900" fill="#FFFFFF" letter-spacing="6">求助熱線</text>
+    <text x="334" y="196" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="84" font-weight="900" fill="#B91C1C" letter-spacing="4">18111</text>
+    <text x="334" y="244" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="30" font-weight="700" fill="#334155">情緒通・24 小時</text>
+    <line x1="194" y1="272" x2="474" y2="272" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="8 7"/>
+    <text x="334" y="314" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="28" font-weight="800" fill="#0F172A">大字・高對比・可列印</text>
+  </g>
+  <!-- phone handset badge -->
+  <circle cx="540" cy="96" r="46" fill="#22C55E"/>
+  <path d="M 518 74 c -6 22 8 44 28 52 l 10 -12 -16 -8 -6 6 c -8 -6 -14 -14 -16 -24 l 7 -4 -4 -14 z" fill="#FFFFFF" transform="translate(4 2) scale(1.05)"/>
+</svg>

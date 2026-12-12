@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>求助熱線大字卡產生器 | 配記</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin:0; min-height:100vh; background:#F1F5F9; color:#0F172A;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+            padding: 28px 16px 48px;
+        }
+        .wrap { max-width: 640px; margin: 0 auto; }
+        h1.page-title { font-size: 1.7rem; margin: 0 0 6px; text-align:center; letter-spacing: 1px; }
+        .page-sub { color:#475569; margin: 0 0 24px; font-size: 1rem; text-align:center; }
+        .setup-label { font-size: 1rem; font-weight: 800; color: #334155; margin: 20px 0 10px; letter-spacing: 1px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip {
+            background: white; color: #0F172A; border: 2px solid #CBD5E1;
+            padding: 12px 22px; border-radius: 999px; font-size: 1.15rem; font-weight: 800; cursor: pointer; transition: 0.15s;
+        }
+        .chip:active { transform: scale(0.95); }
+        .chip.selected { background: #1B75BC; border-color: #1B75BC; color: white; }
+        .field { display:flex; gap:10px; flex-wrap:wrap; }
+        .field input {
+            flex:1 1 200px; padding: 14px 16px; font-size: 1.1rem; border: 2px solid #CBD5E1;
+            border-radius: 14px; background: white; color:#0F172A;
+        }
+        .field input:focus { outline: none; border-color: #1B75BC; }
+        .edit-list { display:flex; flex-direction:column; gap:8px; }
+        .edit-row { display:flex; align-items:center; gap:10px; background:white; border:2px solid #E2E8F0; border-radius:14px; padding:10px 14px; }
+        .edit-row label { flex:1; font-weight:700; font-size:1rem; }
+        .edit-row input { width: 170px; padding:10px 12px; font-size:1.1rem; font-weight:800; border:2px solid #CBD5E1; border-radius:10px; text-align:center; }
+        .edit-row input:focus { outline:none; border-color:#1B75BC; }
+        .print-btn {
+            margin-top: 26px; width: 100%; background: linear-gradient(135deg, #1B75BC, #38BDF8);
+            color: white; border: none; padding: 18px; border-radius: 18px;
+            font-size: 1.35rem; font-weight: 900; letter-spacing: 3px; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(27,117,188,0.35);
+        }
+        .print-btn:active { transform: scale(0.97); }
+        .hint { color:#64748B; font-size:0.92rem; text-align:center; margin-top:12px; line-height:1.6; }
+
+        /* ---- printable card (A5) ---- */
+        #card {
+            margin-top: 28px; background: white; border: 3px solid #0F172A; border-radius: 20px;
+            padding: 30px 28px 22px; text-align: center;
+        }
+        #card .card-kicker { font-size: 1.05rem; font-weight: 800; color:#1B75BC; letter-spacing: 4px; margin:0 0 4px; }
+        #card h2 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: 2px; }
+        #card .card-audience { font-size: 1.15rem; color:#334155; margin: 0 0 18px; font-weight:700; }
+        #card .hotline { border-top: 2px dashed #CBD5E1; padding: 13px 0 11px; }
+        #card .hotline:first-of-type { border-top: none; }
+        #card .hotline .name { font-size: 1.2rem; font-weight: 800; color:#0F172A; }
+        #card .hotline .note { font-size: 0.95rem; color:#64748B; font-weight:600; }
+        #card .hotline .num { font-size: 2.5rem; font-weight: 900; letter-spacing: 2px; color:#B91C1C; line-height:1.15; }
+        #card .centre { margin-top: 16px; background:#EFF6FF; border:2px solid #BFDBFE; border-radius:14px; padding:14px; display:none; }
+        #card .centre .cname { font-size:1.25rem; font-weight:900; }
+        #card .centre .cnum { font-size:2rem; font-weight:900; color:#1B75BC; letter-spacing:2px; }
+        #card .card-foot { margin-top: 16px; font-size: 0.82rem; color:#94A3B8; line-height:1.6; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .no-print { display: none !important; }
+            #card { margin: 0; border-width: 2.5px; border-radius: 0; }
+            @page { size: A5 portrait; margin: 10mm; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="no-print">
+        <h1 class="page-title">求助熱線大字卡產生器</h1>
+        <p class="page-sub">揀對象、加自己中心電話，即砌一張大字卡俾服務使用者帶返屋企</p>
+
+        <div class="setup-label">1. 派俾邊個？</div>
+        <div class="chip-row" id="packRow"></div>
+
+        <div class="setup-label">2. 自己中心（可留空）</div>
+        <div class="field">
+            <input id="centreName" type="text" placeholder="中心名稱，例如：美孚青少年綜合服務中心">
+            <input id="centrePhone" type="tel" placeholder="中心電話">
+        </div>
+
+        <div class="setup-label">3. 號碼可逐個改（印之前核對一次）</div>
+        <div class="edit-list" id="editList"></div>
+
+        <button class="print-btn" id="printBtn">🖨 列印大字卡</button>
+        <p class="hint">全部喺你部機本機砌卡，唔上傳任何資料，離線都用得。<br>列印時揀 A5 紙；冇 A5 就用 A4，張卡會置中印出。</p>
+    </div>
+
+    <div id="card">
+        <p class="card-kicker">有需要・唔好自己撐</p>
+        <h2>求助熱線</h2>
+        <p class="card-audience" id="cardAudience"></p>
+        <div id="cardLines"></div>
+        <div class="centre" id="cardCentre">
+            <div class="cname" id="cardCentreName"></div>
+            <div class="cnum" id="cardCentrePhone"></div>
+        </div>
+        <p class="card-foot">資料來源：社會福利署、衞生署學生健康服務、教育局（2026 年 12 月核實）<br>如遇緊急危險，請即致電 999 或前往急症室。配記 puikei.com</p>
+    </div>
+</div>
+
+<script>
+(function () {
+    var PACKS = {
+        elder: { label: '長者', lines: [
+            { name: '「情緒通」精神健康支援熱線', note: '24 小時・專人接聽', num: '18111' },
+            { name: '珍愛生命長者熱線（生命熱線）', note: '', num: '2382 0881' },
+            { name: '社會福利署熱線', note: '', num: '2343 2255' },
+            { name: '明愛向晴熱線', note: '24 小時', num: '18288' },
+            { name: '生命熱線', note: '24 小時預防自殺熱線', num: '2382 0000' },
+            { name: '緊急求助', note: '警察・消防・救護', num: '999' }
+        ]},
+        parent: { label: '家長', lines: [
+            { name: '「情緒通」精神健康支援熱線', note: '24 小時・專人接聽', num: '18111' },
+            { name: '社會福利署熱線', note: '', num: '2343 2255' },
+            { name: '防止虐待兒童會・求助及親子支援熱線', note: '', num: '2755 1122' },
+            { name: '明愛向晴熱線', note: '24 小時', num: '18288' },
+            { name: '東華三院芷若園', note: '24 小時・性暴力／家庭暴力求助', num: '18281' },
+            { name: '緊急求助', note: '警察・消防・救護', num: '999' }
+        ]},
+        youth: { label: '青少年', lines: [
+            { name: '「情緒通」精神健康支援熱線', note: '24 小時・專人接聽', num: '18111' },
+            { name: 'Open噏（賽馬會青少年情緒健康網上支援）', note: '24 小時・WhatsApp 文字輔導', num: '9101 2012' },
+            { name: '青協「關心一線」', note: '星期一至六 下午 2 時至凌晨 2 時', num: '2777 8899' },
+            { name: '協青社', note: '24 小時・24 歲或以下', num: '9088 1023' },
+            { name: '青少年生命專線（生命熱線）', note: '', num: '2382 0777' },
+            { name: '緊急求助', note: '警察・消防・救護', num: '999' }
+        ]},
+        carer: { label: '照顧者', lines: [
+            { name: '「情緒通」精神健康支援熱線', note: '24 小時・專人接聽', num: '18111' },
+            { name: '明愛向晴熱線', note: '24 小時', num: '18288' },
+            { name: '醫院管理局精神科熱線', note: '24 小時', num: '2466 7350' },
+            { name: '社會福利署熱線', note: '', num: '2343 2255' },
+            { name: '生命熱線', note: '24 小時預防自殺熱線', num: '2382 0000' },
+            { name: '緊急求助', note: '警察・消防・救護', num: '999' }
+        ]}
+    };
+
+    var currentPack = 'elder';
+    var packRow = document.getElementById('packRow');
+    var editList = document.getElementById('editList');
+    var cardLines = document.getElementById('cardLines');
+    var cardAudience = document.getElementById('cardAudience');
+    var centreName = document.getElementById('centreName');
+    var centrePhone = document.getElementById('centrePhone');
+
+    Object.keys(PACKS).forEach(function (key) {
+        var b = document.createElement('button');
+        b.className = 'chip' + (key === currentPack ? ' selected' : '');
+        b.textContent = PACKS[key].label;
+        b.setAttribute('data-pack', key);
+        b.addEventListener('click', function () { setPack(key); });
+        packRow.appendChild(b);
+    });
+
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function render() {
+        var pack = PACKS[currentPack];
+        cardAudience.textContent = '俾' + pack.label + '嘅一張卡，貼喺雪櫃門口就搵到';
+        cardLines.innerHTML = pack.lines.map(function (l) {
+            return '<div class="hotline"><div class="name">' + esc(l.name) +
+                (l.note ? ' <span class="note">（' + esc(l.note) + '）</span>' : '') +
+                '</div><div class="num">' + esc(l.num) + '</div></div>';
+        }).join('');
+        var cn = centreName.value.trim(), cp = centrePhone.value.trim();
+        document.getElementById('cardCentre').style.display = (cn || cp) ? 'block' : 'none';
+        document.getElementById('cardCentreName').textContent = cn;
+        document.getElementById('cardCentrePhone').textContent = cp;
+    }
+
+    function renderEditor() {
+        editList.innerHTML = '';
+        PACKS[currentPack].lines.forEach(function (l, i) {
+            var row = document.createElement('div');
+            row.className = 'edit-row';
+            var lab = document.createElement('label');
+            lab.textContent = l.name;
+            var inp = document.createElement('input');
+            inp.type = 'tel';
+            inp.value = l.num;
+            inp.setAttribute('aria-label', l.name + ' 電話');
+            inp.addEventListener('input', function () {
+                PACKS[currentPack].lines[i].num = inp.value;
+                render();
+            });
+            row.appendChild(lab);
+            row.appendChild(inp);
+            editList.appendChild(row);
+        });
+    }
+
+    function setPack(key) {
+        currentPack = key;
+        var chips = packRow.querySelectorAll('.chip');
+        chips.forEach(function (c) {
+            c.classList.toggle('selected', c.getAttribute('data-pack') === key);
+        });
+        renderEditor();
+        render();
+    }
+
+    centreName.addEventListener('input', render);
+    centrePhone.addEventListener('input', render);
+    document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+
+    renderEditor();
+    render();
+
+    // 俾驗證用嘅細 hook（唔影響正常使用）
+    window.__hotlineCard = { setPack: setPack, packs: PACKS,
+        getPack: function () { return currentPack; } };
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
