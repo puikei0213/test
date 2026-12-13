@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 388" width="668" height="388">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0" stop-color="#12314F"/>
+      <stop offset="0.6" stop-color="#0B1E33"/>
+      <stop offset="1" stop-color="#071627"/>
+    </radialGradient>
+  </defs>
+  <rect width="668" height="388" fill="url(#bg)"/>
+  <g transform="rotate(-3 334 194)">
+    <rect x="154" y="54" width="360" height="280" rx="22" fill="#FFFFFF"/>
+    <rect x="154" y="54" width="360" height="64" rx="22" fill="#1B75BC"/>
+    <rect x="154" y="96" width="360" height="22" fill="#1B75BC"/>
+    <text x="334" y="100" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="36" font-weight="900" fill="#FFFFFF" letter-spacing="6">限期推算</text>
+    <text x="334" y="196" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="72" font-weight="900" fill="#B91C1C" letter-spacing="2">10 工作天</text>
+    <text x="334" y="252" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="30" font-weight="700" fill="#334155">自動跳過假期週末</text>
+    <text x="334" y="300" text-anchor="middle" font-family="'Noto Sans TC','PingFang HK','Microsoft JhengHei',sans-serif" font-size="24" font-weight="600" fill="#64748B">工作天／曆日一撳即知</text>
+  </g>
+</svg>

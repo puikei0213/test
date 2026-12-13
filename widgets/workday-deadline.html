@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作天／曆日限期推算器 | 配記</title>
+    <meta name="description" content="輸入開始日期同日數，即推算工作天或曆日截止日期，自動跳過星期六日同香港公眾假期，並列出跨越假期明細。本機處理，離線可用。">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="widget-shell.css">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin:0; min-height:100vh; background:#F1F5F9; color:#0F172A;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+            padding: 92px 16px 48px;
+        }
+        .wrap { max-width: 640px; margin: 0 auto; }
+        h1.page-title { font-size: 1.7rem; margin: 0 0 6px; text-align:center; letter-spacing: 1px; }
+        .page-sub { color:#475569; margin: 0 0 24px; font-size: 1rem; text-align:center; }
+        .setup-label { font-size: 1rem; font-weight: 800; color: #334155; margin: 20px 0 10px; letter-spacing: 1px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chip {
+            background: white; color: #0F172A; border: 2px solid #CBD5E1;
+            padding: 12px 20px; border-radius: 999px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: 0.15s;
+            font-family: inherit;
+        }
+        .chip:active { transform: scale(0.95); }
+        .chip.selected { background: #1B75BC; border-color: #1B75BC; color: white; }
+        .chip.preset { font-size: 0.98rem; padding: 10px 16px; border-style: dashed; }
+        .field { display:flex; gap:10px; flex-wrap:wrap; }
+        .field input {
+            flex:1 1 160px; padding: 14px 16px; font-size: 1.15rem; border: 2px solid #CBD5E1;
+            border-radius: 14px; background: white; color:#0F172A; font-family: inherit; font-weight: 700;
+        }
+        .field input:focus { outline: none; border-color: #1B75BC; }
+        .toggle-row {
+            display:flex; align-items:center; justify-content:space-between; gap:12px;
+            background:white; border:2px solid #E2E8F0; border-radius:14px; padding:14px 16px; margin-top:14px;
+        }
+        .toggle-row .t-label { font-weight:800; font-size:1.05rem; }
+        .toggle-row .t-note { color:#64748B; font-size:0.9rem; font-weight:600; margin-top:2px; }
+        .switch { position:relative; width:60px; height:34px; flex:0 0 auto; }
+        .switch input { opacity:0; width:0; height:0; }
+        .switch .track {
+            position:absolute; inset:0; background:#CBD5E1; border-radius:999px; transition:0.2s; cursor:pointer;
+        }
+        .switch .track:before {
+            content:""; position:absolute; width:26px; height:26px; left:4px; top:4px;
+            background:white; border-radius:50%; transition:0.2s; box-shadow:0 2px 6px rgba(0,0,0,0.25);
+        }
+        .switch input:checked + .track { background:#1B75BC; }
+        .switch input:checked + .track:before { transform:translateX(26px); }
+        .toggle-row.disabled { opacity:0.45; }
+        #result {
+            margin-top: 28px; background: white; border: 3px solid #1B75BC; border-radius: 20px;
+            padding: 26px 24px 20px; text-align: center;
+        }
+        #result .r-kicker { font-size: 1rem; font-weight: 800; color:#1B75BC; letter-spacing: 4px; margin:0 0 6px; }
+        #result .r-date { font-size: 2.05rem; font-weight: 900; white-space: nowrap; letter-spacing: 1px; line-height:1.2; }
+        #result .r-weekday { font-size: 1.3rem; font-weight: 800; color:#334155; margin-top:2px; }
+        #result .r-summary { color:#475569; font-size:1rem; font-weight:600; margin-top:10px; line-height:1.6; }
+        #result .r-warn { color:#B45309; font-weight:800; font-size:0.98rem; margin-top:8px; line-height:1.6; }
+        .copy-btn {
+            margin-top: 16px; width: 100%; background: linear-gradient(135deg, #1B75BC, #38BDF8);
+            color: white; border: none; padding: 15px; border-radius: 16px;
+            font-size: 1.15rem; font-weight: 900; letter-spacing: 2px; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(27,117,188,0.35); font-family: inherit;
+        }
+        .copy-btn:active { transform: scale(0.97); }
+        .breakdown { margin-top: 22px; background:white; border:2px solid #E2E8F0; border-radius:16px; padding:18px 20px; }
+        .breakdown h2 { font-size:1.1rem; margin:0 0 10px; color:#334155; letter-spacing:1px; }
+        .breakdown ul { margin:0; padding-left:20px; line-height:1.9; font-size:1rem; font-weight:600; color:#334155; }
+        .breakdown .none { color:#64748B; font-weight:600; }
+        .hint { color:#64748B; font-size:0.92rem; text-align:center; margin-top:16px; line-height:1.6; }
+        @media print { .no-print { display:none !important; } body { padding-top:16px; } }
+    </style>
+</head>
+<body>
+    <nav class="pk-topbar no-print">
+        <a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+        <button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+    </nav>
+<div class="wrap">
+    <div class="no-print">
+        <h1 class="page-title">工作天／曆日限期推算器</h1>
+        <p class="page-sub">入開始日期同日數，即刻知截止日，唔使再逐日數手指</p>
+
+        <div class="setup-label">常用限期（撳一下自動填）</div>
+        <div class="chip-row" id="presets">
+            <button class="chip preset" data-days="3" data-mode="cal">3 曆日・特別事故報告</button>
+            <button class="chip preset" data-days="10" data-mode="work">10 工作天・投訴聯絡</button>
+            <button class="chip preset" data-days="5" data-mode="work">5 工作天</button>
+            <button class="chip preset" data-days="14" data-mode="cal">14 曆日</button>
+            <button class="chip preset" data-days="30" data-mode="cal">30 曆日</button>
+        </div>
+
+        <div class="setup-label">1. 開始日期</div>
+        <div class="field"><input type="date" id="startDate"></div>
+
+        <div class="setup-label">2. 日數</div>
+        <div class="field"><input type="number" id="days" min="0" max="3650" step="1" value="10" inputmode="numeric"></div>
+
+        <div class="setup-label">3. 計法</div>
+        <div class="chip-row" id="modeRow">
+            <button class="chip selected" data-mode="work">工作天</button>
+            <button class="chip" data-mode="cal">曆日</button>
+        </div>
+
+        <div class="toggle-row" id="satRow">
+            <div>
+                <div class="t-label">星期六計工作天</div>
+                <div class="t-note">部分機構星期六照常辦公，先至開啟</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="satCounts"><span class="track"></span></label>
+        </div>
+    </div>
+
+    <div id="result" aria-live="polite">
+        <p class="r-kicker">截止日期</p>
+        <div class="r-date" id="rDate">—</div>
+        <div class="r-weekday" id="rWeekday"></div>
+        <p class="r-summary" id="rSummary"></p>
+        <p class="r-warn" id="rWarn"></p>
+        <button class="copy-btn no-print" id="copyBtn">複製結果</button>
+    </div>
+
+    <div class="breakdown" id="breakdownBox">
+        <h2 id="breakdownTitle">計算明細</h2>
+        <div id="breakdownBody"></div>
+    </div>
+
+    <p class="hint">假期資料：DATA.GOV.HK《香港公眾假期數據》（1823 提供），涵蓋 2025–2027 年。<br>本工具只作推算參考，正式限期以有關機構／法例條文為準。</p>
+</div>
+
+    <div class="pk-modal-overlay no-print" id="infoModal">
+        <div class="pk-modal-content">
+            <h2>📖 說明書</h2>
+            <p><strong>點用：</strong>揀開始日期、入日數、揀「工作天」定「曆日」，截止日期即刻出，唔使撳任何掣。上面有常用限期捷徑，撳一下自動填好。</p>
+            <ul>
+                <li><strong>點計：</strong>開始嗰日唔計入去，由翌日起逐日數。例如星期五開始、1 個工作天，截止就係下一個工作天。</li>
+                <li><strong>工作天：</strong>自動跳過星期日、公眾假期；星期六預設唔計，如果你機構星期六照常辦公，可以開啟「星期六計工作天」。</li>
+                <li><strong>曆日：</strong>星期六日同假期照計，截止日就係開始日期加日數；如果截止日撞正假期或週末，會提你留意。</li>
+                <li><strong>明細：</strong>下面會列出計算期間跳過（或跨越）嘅週末同公眾假期，方便你向主管／服務使用者交代。</li>
+                <li><strong>假期資料：</strong>內置 2025–2027 年香港公眾假期，來源係 DATA.GOV.HK《香港公眾假期數據》數據集（由 1823 提供，跟政府憲報）。超出呢個範圍嘅日期，假期未必齊全，結果會出提示。</li>
+                <li><strong>私隱：</strong>全部喺你部機計算，唔上傳、唔留資料，離線都用得。</li>
+            </ul>
+            <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+        </div>
+    </div>
+
+<script>
+var HOLIDAYS = {"2025-01-01": "一月一日", "2025-01-29": "農曆年初一", "2025-01-30": "農曆年初二", "2025-01-31": "農曆年初三", "2025-04-04": "清明節", "2025-04-18": "耶穌受難節", "2025-04-19": "耶穌受難節翌日", "2025-04-21": "復活節星期一", "2025-05-01": "勞動節", "2025-05-05": "佛誕", "2025-05-31": "端午節", "2025-07-01": "香港特別行政區成立紀念日", "2025-10-01": "國慶日", "2025-10-07": "中秋節翌日", "2025-10-29": "重陽節", "2025-12-25": "聖誕節", "2025-12-26": "聖誕節後第一個周日", "2026-01-01": "一月一日", "2026-02-17": "農曆年初一", "2026-02-18": "農曆年初二", "2026-02-19": "農曆年初三", "2026-04-03": "耶穌受難節", "2026-04-04": "耶穌受難節翌日", "2026-04-06": "清明節翌日", "2026-04-07": "復活節星期一翌日", "2026-05-01": "勞動節", "2026-05-25": "佛誕翌日", "2026-06-19": "端午節", "2026-07-01": "香港特別行政區成立紀念日", "2026-09-26": "中秋節翌日", "2026-10-01": "國慶日", "2026-10-19": "重陽節翌日", "2026-12-25": "聖誕節", "2026-12-26": "聖誕節後第一個周日", "2027-01-01": "一月一日", "2027-02-06": "農曆年初一", "2027-02-08": "農曆年初三", "2027-02-09": "農曆年初四", "2027-03-26": "耶穌受難節", "2027-03-27": "耶穌受難節翌日", "2027-03-29": "復活節星期一", "2027-04-05": "清明節", "2027-05-01": "勞動節", "2027-05-13": "佛誕", "2027-06-09": "端午節", "2027-07-01": "香港特別行政區成立紀念日", "2027-09-16": "中秋節翌日", "2027-10-01": "國慶日", "2027-10-08": "重陽節", "2027-12-25": "聖誕節", "2027-12-27": "聖誕節後第一個周日"};
+var COVERAGE_START = '2025-01-01', COVERAGE_END = '2027-12-31';
+var WEEKDAYS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+var state = { mode: 'work' };
+
+function toggleInfo(show) {
+    document.getElementById('infoModal').classList.toggle('show', !!show);
+}
+document.getElementById('infoModal').addEventListener('click', function (e) {
+    if (e.target === this) toggleInfo(false);
+});
+
+function parseDate(s) {
+    var p = s.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+}
+function fmt(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+}
+function fmtZh(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+
+// Core calculation. startStr 'YYYY-MM-DD', days >= 0, mode 'work'|'cal', satCounts bool.
+// Start day itself is not counted. Returns deadline + skipped/crossed list.
+function calc(startStr, days, mode, satCounts) {
+    var start = parseDate(startStr);
+    var skipped = [];   // work mode: days not counted, with reasons
+    var crossed = [];   // cal mode: weekends/holidays inside the span
+    var d = new Date(start), counted = 0, guard = 0;
+    if (mode === 'cal') {
+        for (var i = 0; i < days; i++) {
+            d.setDate(d.getDate() + 1);
+            var key = fmt(d), dow = d.getDay();
+            var reasons = [];
+            if (HOLIDAYS[key]) reasons.push('公眾假期：' + HOLIDAYS[key]);
+            if (dow === 0) reasons.push('星期日');
+            if (dow === 6) reasons.push('星期六');
+            if (reasons.length) crossed.push({ date: key, weekday: WEEKDAYS[dow], reasons: reasons });
+        }
+        counted = days;
+    } else {
+        while (counted < days && guard++ < 20000) {
+            d.setDate(d.getDate() + 1);
+            var k2 = fmt(d), dow2 = d.getDay();
+            var r2 = [];
+            if (HOLIDAYS[k2]) r2.push('公眾假期：' + HOLIDAYS[k2]);
+            if (dow2 === 0) r2.push('星期日');
+            if (dow2 === 6 && !satCounts) r2.push('星期六');
+            if (r2.length) {
+                skipped.push({ date: k2, weekday: WEEKDAYS[dow2], reasons: r2 });
+            } else {
+                counted++;
+            }
+        }
+    }
+    var deadlineKey = fmt(d);
+    var outOfCoverage = startStr < COVERAGE_START || deadlineKey > COVERAGE_END;
+    var deadlineNote = [];
+    if (HOLIDAYS[deadlineKey]) deadlineNote.push('公眾假期（' + HOLIDAYS[deadlineKey] + '）');
+    if (d.getDay() === 0) deadlineNote.push('星期日');
+    if (d.getDay() === 6) deadlineNote.push('星期六');
+    return {
+        start: startStr, days: days, mode: mode, satCounts: !!satCounts,
+        deadline: deadlineKey, deadlineWeekday: WEEKDAYS[d.getDay()],
+        skipped: skipped, crossed: crossed,
+        outOfCoverage: outOfCoverage, deadlineNote: deadlineNote
+    };
+}
+
+function render() {
+    var startStr = document.getElementById('startDate').value;
+    var days = parseInt(document.getElementById('days').value, 10);
+    if (!startStr || isNaN(days) || days < 0) {
+        document.getElementById('rDate').textContent = '—';
+        document.getElementById('rWeekday').textContent = '';
+        document.getElementById('rSummary').textContent = '請揀開始日期同入日數（0 或以上）。';
+        document.getElementById('rWarn').textContent = '';
+        document.getElementById('breakdownBody').innerHTML = '';
+        return;
+    }
+    if (days > 3650) days = 3650;
+    var sat = document.getElementById('satCounts').checked;
+    var r = calc(startStr, days, state.mode, sat);
+    var dl = parseDate(r.deadline), st = parseDate(startStr);
+    document.getElementById('rDate').textContent = fmtZh(dl);
+    document.getElementById('rWeekday').textContent = r.deadlineWeekday;
+    var modeName = state.mode === 'work' ? '工作天' : '曆日';
+    document.getElementById('rSummary').textContent =
+        '由 ' + fmtZh(st) + '（' + WEEKDAYS[st.getDay()] + '）起計 ' + days + ' 個' + modeName +
+        (state.mode === 'work' ? (sat ? '（星期六計工作天）' : '（星期六唔計）') : '') + '，開始嗰日唔計入去。';
+    var warns = [];
+    if (state.mode === 'cal' && r.deadlineNote.length)
+        warns.push('留意：截止日撞正' + r.deadlineNote.join('、') + '，請確認有關機構嘅順延安排。');
+    if (days === 0 && r.deadlineNote.length)
+        warns.push('留意：開始日期本身係' + r.deadlineNote.join('、') + '。');
+    if (r.outOfCoverage)
+        warns.push('提示：日期超出內置假期資料範圍（2025–2027 年），公眾假期可能未齊全，請自行核對。');
+    document.getElementById('rWarn').textContent = warns.join(' ');
+
+    var list = state.mode === 'work' ? r.skipped : r.crossed;
+    document.getElementById('breakdownTitle').textContent =
+        state.mode === 'work' ? '計算明細：跳過咗邊啲日子' : '計算明細：期間跨越嘅週末／假期';
+    var body = document.getElementById('breakdownBody');
+    if (!list.length) {
+        body.innerHTML = '<p class="none">' + (state.mode === 'work'
+            ? '期間冇跳過任何週末或公眾假期。'
+            : '期間冇跨越週末或公眾假期。') + '</p>';
+    } else {
+        var html = '<ul>';
+        list.forEach(function (it) {
+            var dd = parseDate(it.date);
+            html += '<li>' + fmtZh(dd) + '（' + it.weekday + '）：' + it.reasons.join('、') + '</li>';
+        });
+        body.innerHTML = html + '</ul>';
+    }
+    window.__workday.last = r;
+}
+
+function setMode(mode) {
+    state.mode = mode;
+    var chips = document.querySelectorAll('#modeRow .chip');
+    chips.forEach(function (c) { c.classList.toggle('selected', c.dataset.mode === mode); });
+    document.getElementById('satRow').classList.toggle('disabled', mode !== 'work');
+    document.getElementById('satCounts').disabled = mode !== 'work';
+    render();
+}
+
+document.querySelectorAll('#modeRow .chip').forEach(function (c) {
+    c.addEventListener('click', function () { setMode(c.dataset.mode); });
+});
+document.querySelectorAll('#presets .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+        document.getElementById('days').value = c.dataset.days;
+        setMode(c.dataset.mode);
+    });
+});
+['startDate', 'days', 'satCounts'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render);
+    document.getElementById(id).addEventListener('change', render);
+});
+document.getElementById('copyBtn').addEventListener('click', function () {
+    var r = window.__workday.last;
+    if (!r) return;
+    var modeName = r.mode === 'work' ? '工作天' : '曆日';
+    var text = '限期推算：由 ' + fmtZh(parseDate(r.start)) + ' 起計 ' + r.days + ' 個' + modeName +
+        '，截止日期係 ' + fmtZh(parseDate(r.deadline)) + '（' + r.deadlineWeekday + '）。';
+    var btn = this;
+    function done() { btn.textContent = '已複製 ✓'; setTimeout(function () { btn.textContent = '複製結果'; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+    } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+    }
+});
+
+window.__workday = { calc: calc, holidays: HOLIDAYS, setMode: setMode, last: null };
+
+// default start = today (local)
+(function () {
+    var now = new Date();
+    document.getElementById('startDate').value = fmt(now);
+    render();
+})();
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+}
+</script>
+</body>
+</html>
