@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相片合併壓縮 PDF（限額版） | 配記</title>
+    <meta name="description" content="影低一疊單據相片，喺手機本機合併成一個 PDF，自動壓到啱好入到上載限額（2MB／5MB／10MB）。零上傳，離線可用。">
+    <link rel="manifest" href="../manifest.json">
+    <link rel="stylesheet" href="widget-shell.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin:0; min-height:100vh; background:#F1F5F9; color:#0F172A;
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;
+            padding:92px 16px 48px; }
+        .wrap { max-width:640px; margin:0 auto; }
+        h1.page-title { font-size:1.7rem; margin:0 0 6px; text-align:center; letter-spacing:1px; }
+        .page-sub { color:#475569; margin:0 0 24px; font-size:1rem; text-align:center; line-height:1.6; }
+        .setup-label { font-size:1rem; font-weight:800; color:#334155; margin:20px 0 10px; letter-spacing:1px; }
+        .chip-row { display:flex; flex-wrap:wrap; gap:10px; }
+        .chip { background:white; color:#0F172A; border:2px solid #CBD5E1; padding:12px 20px; border-radius:999px;
+            font-size:1.05rem; font-weight:800; cursor:pointer; font-family:inherit; }
+        .chip.selected { background:#1B75BC; border-color:#1B75BC; color:white; }
+        .pick-btn { width:100%; background:white; border:3px dashed #1B75BC; color:#1B75BC; padding:26px 16px;
+            border-radius:18px; font-size:1.15rem; font-weight:900; cursor:pointer; font-family:inherit; line-height:1.5; }
+        .pick-btn small { display:block; font-size:0.9rem; font-weight:700; color:#64748B; }
+        #list { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+        .item { display:flex; align-items:center; gap:12px; background:white; border:2px solid #E2E8F0;
+            border-radius:14px; padding:10px 12px; }
+        .item img { width:56px; height:56px; object-fit:cover; border-radius:10px; flex:0 0 auto; background:#E2E8F0; }
+        .item .meta { flex:1; min-width:0; }
+        .item .name { font-weight:800; font-size:0.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .item .size { color:#64748B; font-size:0.85rem; font-weight:600; }
+        .item .ops { display:flex; gap:6px; flex:0 0 auto; }
+        .item .ops button { width:40px; height:40px; border-radius:10px; border:2px solid #CBD5E1; background:white;
+            font-size:1rem; font-weight:900; cursor:pointer; font-family:inherit; }
+        .item .ops button:disabled { opacity:0.3; }
+        #estimate { margin-top:22px; background:white; border:3px solid #1B75BC; border-radius:20px;
+            padding:20px; text-align:center; display:none; }
+        #estimate .e-kicker { font-size:0.95rem; font-weight:800; color:#1B75BC; letter-spacing:4px; margin:0 0 6px; }
+        #estimate .e-size { font-size:2rem; font-weight:900; line-height:1.2; }
+        #estimate .e-note { color:#475569; font-weight:600; margin-top:8px; line-height:1.6; font-size:0.95rem; }
+        .go-btn { margin-top:16px; width:100%; background:linear-gradient(135deg,#1B75BC,#38BDF8); color:white;
+            border:none; padding:16px; border-radius:16px; font-size:1.15rem; font-weight:900; letter-spacing:2px;
+            cursor:pointer; box-shadow:0 10px 30px rgba(27,117,188,0.35); font-family:inherit; }
+        .go-btn:disabled { opacity:0.45; box-shadow:none; }
+        .hint { color:#64748B; font-size:0.92rem; text-align:center; margin-top:16px; line-height:1.6; }
+        @media print { .no-print { display:none !important; } body { padding-top:16px; } }
+    </style>
+</head>
+<body>
+    <nav class="pk-topbar no-print">
+        <a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+        <button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+    </nav>
+<div class="wrap">
+    <div class="no-print">
+        <h1 class="page-title">相片合併壓縮 PDF</h1>
+        <p class="page-sub">一疊單據相片合併成一個 PDF，自動壓到入限額<br>全部喺你部機處理，零上傳</p>
+
+        <div class="setup-label">1. 揀相片（可多選）</div>
+        <button class="pick-btn" id="pickBtn">📷 揀相片／影相<small>單據、收據、文件相都得；揀完可以再加</small></button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <div id="list"></div>
+
+        <div class="setup-label">2. 上載限額</div>
+        <div class="chip-row" id="targetRow">
+            <button class="chip" data-mb="2">2 MB</button>
+            <button class="chip" data-mb="5">5 MB</button>
+            <button class="chip selected" data-mb="10">10 MB</button>
+        </div>
+        <p class="hint" style="text-align:left">社署 e-Form 總上載上限 10MB；個別計劃每檔 2MB。唔肯定就揀 2MB 最穩陣。</p>
+
+        <div id="estimate" aria-live="polite">
+            <p class="e-kicker">預計 PDF 大細</p>
+            <div class="e-size" id="eSize">—</div>
+            <div class="e-note" id="eNote"></div>
+            <button class="go-btn" id="goBtn">合併並下載 PDF</button>
+        </div>
+        <p class="hint">相片唔會離開你部機；重新整理頁面就會清走。</p>
+    </div>
+
+    <div class="pk-modal-overlay no-print" id="infoModal">
+        <div class="pk-modal-content">
+            <h2>📖 說明書</h2>
+            <p><strong>點用：</strong>揀晒要交嘅單據／文件相片，用 ↑↓ 調好次序，揀上載限額，撳「合併並下載 PDF」就得。</p>
+            <ul>
+                <li><strong>自動壓縮：</strong>工具會自己試唔同解像度同畫質，揀啱好入到限額、又盡量清晰嘅組合，唔使你逐張縮圖。</li>
+                <li><strong>限額點揀：</strong>社署電子表格（e-Form）附件總上載上限 10MB；個別計劃（例如特別計劃配額制）每檔 2MB、總額 10MB。唔肯定就揀 2MB。</li>
+                <li><strong>一頁一張相：</strong>每張相一頁 A4，自動置中；橫相會自動轉做橫向頁。</li>
+                <li><strong>私隱：</strong>全部喺你部機運算，唔上傳、唔留資料，離線都用得。敏感文件唔使經任何第三方網站。</li>
+            </ul>
+            <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var items = []; // {name, size, bitmap, url}
+var targetMB = 10;
+var lastPlan = null;
+
+function toggleInfo(show){ document.getElementById('infoModal').classList.toggle('show', !!show); }
+document.getElementById('infoModal').addEventListener('click', function(e){ if(e.target===this) toggleInfo(false); });
+
+function fmtMB(bytes){ return (bytes/1048576).toFixed(2) + ' MB'; }
+
+document.getElementById('pickBtn').addEventListener('click', function(){ document.getElementById('fileInput').click(); });
+document.getElementById('fileInput').addEventListener('change', function(e){
+    addFiles(Array.prototype.slice.call(e.target.files));
+    e.target.value = '';
+});
+document.getElementById('targetRow').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    targetMB = parseFloat(b.dataset.mb);
+    Array.prototype.forEach.call(this.children, function(c){ c.classList.toggle('selected', c===b); });
+    plan();
+});
+
+function addFiles(files){
+    var imgs = files.filter(function(f){ return /^image\//.test(f.type); });
+    var chain = Promise.resolve();
+    imgs.forEach(function(f){
+        chain = chain.then(function(){
+            return createImageBitmap(f).then(function(bmp){
+                items.push({ name:f.name, size:f.size, bitmap:bmp, url:URL.createObjectURL(f) });
+            }).catch(function(){});
+        });
+    });
+    return chain.then(function(){ renderList(); return plan(); });
+}
+
+function renderList(){
+    var list = document.getElementById('list');
+    list.innerHTML = '';
+    items.forEach(function(it, i){
+        var div = document.createElement('div'); div.className = 'item';
+        div.innerHTML = '<img alt=""><div class="meta"><div class="name"></div><div class="size"></div></div>' +
+            '<div class="ops"><button data-op="up" aria-label="上移">↑</button><button data-op="down" aria-label="下移">↓</button><button data-op="del" aria-label="刪除">✕</button></div>';
+        div.querySelector('img').src = it.url;
+        div.querySelector('.name').textContent = (i+1) + '. ' + it.name;
+        div.querySelector('.size').textContent = fmtMB(it.size) + '・' + it.bitmap.width + '×' + it.bitmap.height;
+        var btns = div.querySelectorAll('button');
+        btns[0].disabled = i === 0; btns[1].disabled = i === items.length - 1;
+        div.querySelector('.ops').addEventListener('click', function(e){
+            var op = e.target.dataset.op; if(!op) return;
+            if(op === 'del'){ URL.revokeObjectURL(items[i].url); items.splice(i,1); }
+            if(op === 'up' && i > 0){ var t = items[i-1]; items[i-1] = items[i]; items[i] = t; }
+            if(op === 'down' && i < items.length-1){ var t2 = items[i+1]; items[i+1] = items[i]; items[i] = t2; }
+            renderList(); plan();
+        });
+        list.appendChild(div);
+    });
+}
+
+// encode one bitmap to JPEG at maxDim/quality -> {bytes:Uint8Array, w, h}
+function encodeJpeg(bmp, maxDim, quality){
+    var scale = Math.min(1, maxDim / Math.max(bmp.width, bmp.height));
+    var w = Math.max(1, Math.round(bmp.width * scale)), h = Math.max(1, Math.round(bmp.height * scale));
+    var canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,w,h);
+    ctx.drawImage(bmp, 0, 0, w, h);
+    return new Promise(function(resolve){
+        canvas.toBlob(function(blob){
+            blob.arrayBuffer().then(function(buf){ resolve({ bytes:new Uint8Array(buf), w:w, h:h }); });
+        }, 'image/jpeg', quality);
+    });
+}
+
+var LADDER = [
+    { maxDim:2480, q:0.85 }, { maxDim:2000, q:0.82 }, { maxDim:1600, q:0.80 },
+    { maxDim:1280, q:0.78 }, { maxDim:1024, q:0.75 }, { maxDim:800, q:0.72 },
+    { maxDim:640, q:0.68 }, { maxDim:480, q:0.62 }
+];
+
+function plan(){
+    var box = document.getElementById('estimate');
+    if(!items.length){ box.style.display = 'none'; lastPlan = null; return Promise.resolve(null); }
+    box.style.display = 'block';
+    document.getElementById('eSize').textContent = '計算中…';
+    document.getElementById('goBtn').disabled = true;
+    var budget = targetMB * 1048576 * 0.97; // safety margin
+    var step = function(idx){
+        var rung = LADDER[idx];
+        return Promise.all(items.map(function(it){ return encodeJpeg(it.bitmap, rung.maxDim, rung.q); }))
+        .then(function(pages){
+            var total = pages.reduce(function(s,p){ return s + p.bytes.length; }, 0) + pages.length * 600 + 1024;
+            if(total <= budget || idx === LADDER.length - 1){
+                lastPlan = { pages:pages, total:total, rung:rung, fits: total <= targetMB * 1048576 };
+                document.getElementById('eSize').textContent = '約 ' + fmtMB(total);
+                document.getElementById('eNote').textContent = lastPlan.fits
+                    ? items.length + ' 頁・入到 ' + targetMB + ' MB 限額 ✓（每頁最長邊 ' + rung.maxDim + 'px）'
+                    : items.length + ' 頁・已壓到最細都仲超出 ' + targetMB + ' MB，建議分兩份交或者刪走幾張。';
+                document.getElementById('goBtn').disabled = false;
+                return lastPlan;
+            }
+            return step(idx + 1);
+        });
+    };
+    return step(0);
+}
+
+// minimal PDF writer: one JPEG per A4 page (DCTDecode, no recompression)
+function buildPdf(pages){
+    var enc = new TextEncoder();
+    var chunks = [], offsets = [], pos = 0;
+    function push(data){ var b = typeof data === 'string' ? enc.encode(data) : data; chunks.push(b); pos += b.length; }
+    function obj(n, body){ offsets[n] = pos; push(n + ' 0 obj\n'); if(typeof body === 'function') body(); else push(body); push('\nendobj\n'); }
+    var n = pages.length;
+    var pageObj = function(i){ return 3 + i * 3; };
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    var kids = pages.map(function(_, i){ return pageObj(i) + ' 0 R'; }).join(' ');
+    obj(2, '<< /Type /Pages /Kids [' + kids + '] /Count ' + n + ' >>');
+    pages.forEach(function(p, i){
+        var landscape = p.w > p.h;
+        var pw = landscape ? 842 : 595, ph = landscape ? 595 : 842, margin = 28;
+        var scale = Math.min((pw - margin*2) / p.w, (ph - margin*2) / p.h);
+        var dw = (p.w * scale).toFixed(1), dh = (p.h * scale).toFixed(1);
+        var x = ((pw - dw) / 2).toFixed(1), y = ((ph - dh) / 2).toFixed(1);
+        var imgObj = pageObj(i) + 1, contentObj = pageObj(i) + 2;
+        obj(pageObj(i), '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pw + ' ' + ph + '] ' +
+            '/Resources << /XObject << /Im' + i + ' ' + imgObj + ' 0 R >> >> /Contents ' + contentObj + ' 0 R >>');
+        obj(imgObj, function(){
+            push('<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h +
+                ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.bytes.length + ' >>\nstream\n');
+            push(p.bytes);
+            push('\nendstream');
+        });
+        var content = 'q ' + dw + ' 0 0 ' + dh + ' ' + x + ' ' + y + ' cm /Im' + i + ' Do Q';
+        obj(contentObj, '<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
+    });
+    var xrefPos = pos, total = 3 + n * 3;
+    push('xref\n0 ' + total + '\n0000000000 65535 f \n');
+    for(var i = 1; i < total; i++){ push(String(offsets[i]).padStart(10, '0') + ' 00000 n \n'); }
+    push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
+    var out = new Uint8Array(pos), o = 0;
+    chunks.forEach(function(c){ out.set(c, o); o += c.length; });
+    return out;
+}
+
+document.getElementById('goBtn').addEventListener('click', function(){
+    if(!lastPlan) return;
+    var bytes = buildPdf(lastPlan.pages);
+    var blob = new Blob([bytes], { type:'application/pdf' });
+    var a = document.createElement('a');
+    var d = new Date(), pad = function(v){ return String(v).padStart(2,'0'); };
+    a.href = URL.createObjectURL(blob);
+    a.download = '文件合併-' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+});
+
+window.__pdfMerge = { addFiles:addFiles, plan:plan, buildPdf:buildPdf,
+    get items(){ return items; }, get lastPlan(){ return lastPlan; },
+    setTarget:function(mb){ targetMB = mb; return plan(); } };
+
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('../sw.js').catch(function(){}); }
+</script>
+</body>
+</html>
