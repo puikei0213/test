@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「而家／跟住」小組流程提示板 | 配記</title>
+<meta name="description" content="大字顯示而家做緊乜、跟住做乜嘅視覺流程提示板，俾 SEN／兒童小組一眼睇清次序，減少轉換焦慮。本機處理，離線可用。">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="widget-shell.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#FFF7ED;color:#0F172A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;padding:92px 16px 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1.page-title{font-size:1.8rem;margin:0 0 6px;text-align:center;letter-spacing:1px}
+.page-sub{color:#475569;margin:0 0 22px;font-size:1.05rem;text-align:center;line-height:1.6}
+.setup-label{font-size:1.05rem;font-weight:800;color:#334155;margin:22px 0 10px;letter-spacing:1px}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;color:#0F172A;border:2px dashed #CBD5E1;padding:12px 18px;border-radius:999px;font-size:1.02rem;font-weight:800;cursor:pointer;font-family:inherit}
+.chip:active{transform:scale(.95)}
+.step-row{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #E2E8F0;border-radius:16px;padding:10px;margin-bottom:10px}
+.step-num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#EA580C;color:#fff;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.icon-btn{flex:0 0 auto;width:56px;height:56px;font-size:1.9rem;background:#FFF7ED;border:2px solid #FDBA74;border-radius:14px;cursor:pointer}
+.step-row input[type=text]{flex:1;min-width:0;padding:14px;font-size:1.3rem;font-weight:800;border:2px solid #CBD5E1;border-radius:12px;font-family:inherit;color:#0F172A}
+.step-row input:focus{outline:none;border-color:#EA580C}
+.mini-btn{flex:0 0 auto;width:48px;height:56px;font-size:1.25rem;background:#F1F5F9;border:2px solid #E2E8F0;border-radius:12px;cursor:pointer;font-family:inherit}
+.mini-btn:disabled{opacity:.35}
+.mini-btn.del{background:#FEF2F2;border-color:#FECACA}
+.icon-picker{display:none;flex-wrap:wrap;gap:8px;background:#fff;border:2px solid #FDBA74;border-radius:16px;padding:12px;margin:-2px 0 12px}
+.icon-picker.show{display:flex}
+.icon-picker button{width:56px;height:56px;font-size:1.9rem;background:#FFF7ED;border:2px solid #FED7AA;border-radius:14px;cursor:pointer}
+.big-btn{width:100%;border:none;padding:18px;border-radius:18px;font-size:1.35rem;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit;margin-top:14px}
+.big-btn:active{transform:scale(.97)}
+.btn-add{background:#fff;color:#EA580C;border:3px dashed #FDBA74}
+.btn-start{background:linear-gradient(135deg,#EA580C,#F59E0B);color:#fff;box-shadow:0 10px 30px rgba(234,88,12,.35)}
+.btn-save{background:#1B75BC;color:#fff}
+.save-row{display:flex;gap:10px;flex-wrap:wrap}
+.save-row input{flex:1;min-width:160px;padding:14px 16px;font-size:1.1rem;font-weight:700;border:2px solid #CBD5E1;border-radius:14px;font-family:inherit}
+.save-row button{flex:0 0 auto;padding:14px 22px;border:none;border-radius:14px;background:#1B75BC;color:#fff;font-size:1.1rem;font-weight:900;cursor:pointer;font-family:inherit}
+.saved-item{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E2E8F0;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.saved-item .s-name{flex:1;font-size:1.15rem;font-weight:800}
+.saved-item button{padding:10px 16px;border-radius:12px;border:2px solid #E2E8F0;background:#F1F5F9;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
+.hint{color:#64748B;font-size:.95rem;text-align:center;margin-top:18px;line-height:1.7}
+/* Board mode */
+#board{display:none}
+body.board-mode{padding:16px;background:#FFF7ED}
+body.board-mode .pk-topbar,body.board-mode #editView{display:none}
+body.board-mode #board{display:block}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:900px;margin:0 auto 14px}
+.board-top button{padding:12px 20px;border-radius:999px;border:2px solid #CBD5E1;background:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;font-family:inherit}
+.progress-wrap{max-width:900px;margin:0 auto 18px}
+.progress-bar{height:18px;background:#E2E8F0;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#EA580C,#F59E0B);border-radius:999px;transition:width .4s}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.dot{width:20px;height:20px;border-radius:50%;background:#CBD5E0;background:#CBD5E1;border:3px solid #94A3B8}
+.dot.done{background:#22C55E;border-color:#16A34A}
+.dot.current{background:#F59E0B;border-color:#EA580C;transform:scale(1.35)}
+.now-card{max-width:900px;margin:0 auto;background:#fff;border:6px solid #EA580C;border-radius:32px;padding:36px 24px;text-align:center;box-shadow:0 18px 50px rgba(234,88,12,.22)}
+.kicker{font-size:1.6rem;font-weight:900;letter-spacing:8px;color:#EA580C;margin:0 0 10px}
+.now-icon{font-size:7rem;line-height:1.15}
+.now-text{font-size:clamp(2.6rem,9vw,4.6rem);font-weight:900;line-height:1.25;margin-top:8px;word-break:break-word}
+.next-card{max-width:900px;margin:18px auto 0;background:#EFF6FF;border:4px dashed #38BDF8;border-radius:28px;padding:22px;text-align:center}
+.next-card .kicker{color:#0284C7;font-size:1.3rem}
+.next-line{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:900;line-height:1.3}
+.done-btn{display:block;max-width:900px;width:100%;margin:22px auto 0;background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;border:none;padding:26px;border-radius:24px;font-size:2rem;font-weight:900;letter-spacing:4px;cursor:pointer;font-family:inherit;box-shadow:0 14px 36px rgba(22,163,74,.35)}
+.done-btn:active{transform:scale(.97)}
+.back-btn{display:block;max-width:900px;width:100%;margin:12px auto 0;background:#fff;color:#475569;border:2px solid #CBD5E1;padding:14px;border-radius:18px;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit}
+.finish-card{max-width:900px;margin:40px auto;background:#fff;border:6px solid #22C55E;border-radius:32px;padding:48px 24px;text-align:center}
+.finish-icon{font-size:8rem;line-height:1.1}
+.finish-text{font-size:clamp(2.4rem,8vw,4rem);font-weight:900;margin-top:10px}
+@media (max-width:560px){.step-row{gap:6px;padding:8px}.step-num{width:30px;height:30px;font-size:1rem}.icon-btn{width:48px;height:52px;font-size:1.6rem}.mini-btn{width:40px;height:52px}.step-row input[type=text]{padding:10px 8px;font-size:1.15rem}}
+@media print{.no-print{display:none!important}body{padding-top:16px}}
+</style>
+</head>
+<body>
+<nav class="pk-topbar no-print">
+<a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+<button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+</nav>
+
+<div class="wrap" id="editView">
+<h1 class="page-title">「而家／跟住」小組流程提示板</h1>
+<p class="page-sub">排好成節流程，大字顯示「而家做緊乜、跟住做乜」<br>俾組員一眼睇清次序，轉換嗰陣唔使估</p>
+
+<div class="setup-label">範本（撳一下載入，可再改）</div>
+<div class="chip-row" id="presetRow"></div>
+
+<div class="setup-label">流程步驟（撳圖示可換圖）</div>
+<div id="stepList"></div>
+<button class="big-btn btn-add" id="addBtn">＋ 加一步</button>
+<button class="big-btn btn-start" id="startBtn">▶ 開始提示板</button>
+
+<div class="setup-label">儲存呢個流程（存喺呢部裝置）</div>
+<div class="save-row">
+<input type="text" id="saveName" placeholder="流程名稱，例如：星期三小組" maxlength="30">
+<button id="saveBtn">儲存</button>
+</div>
+<div id="savedList" style="margin-top:14px"></div>
+<p class="hint">全部喺呢部裝置處理同儲存，唔上傳，離線都用得。<br>提示板模式可以撳「全螢幕」，將 iPad 擺枱面俾全組睇。</p>
+</div>
+
+<div id="board" aria-live="polite">
+<div class="board-top no-print">
+<button id="exitBoardBtn">✏️ 返回編輯</button>
+<button id="fsBtn">⛶ 全螢幕</button>
+</div>
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="dots" id="dots"></div>
+</div>
+<div id="boardMain"></div>
+</div>
+
+<div class="pk-modal-overlay no-print" id="infoModal">
+<div class="pk-modal-content">
+<h2>📖 說明書</h2>
+<p><strong>點用：</strong>先排好成節小組流程（或者撳範本載入再改），再撳「開始提示板」。畫面會大字顯示「而家」做緊嗰步同「跟住」嗰步；做完一步撳綠色「完成 ✓」，自動跳去下一步。</p>
+<ul>
+<li><strong>編輯步驟：</strong>打字改名稱、撳左邊圖示換圖、↑↓ 調次序、✕ 刪走嗰步；「＋ 加一步」加新步驟。</li>
+<li><strong>儲存流程：</strong>入個名撳「儲存」，下次開返呢頁就載入得返。只存喺呢部裝置，唔上傳。</li>
+<li><strong>全螢幕：</strong>提示板模式撳右上角「全螢幕」，iPad 擺枱面全組都睇到；撳「返回編輯」或者按 Esc 退出。</li>
+<li><strong>撳錯咗：</strong>提示板下面有「← 上一步」，可以退返轉頭。</li>
+<li><strong>點解有用：</strong>「而家／跟住」（Now / Next）係特殊教育常用嘅視覺提示策略，預先知道跟住發生咩事，可以減少轉換嗰陣嘅焦慮同重複提問。</li>
+<li><strong>私隱：</strong>全部本機處理，離線可用，唔留任何上傳紀錄。</li>
+</ul>
+<button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+</div>
+</div>
+
+<script>
+function toggleInfo(show){document.getElementById('infoModal').classList.toggle('show',!!show);}
+document.getElementById('infoModal').addEventListener('click',function(e){if(e.target===this)toggleInfo(false);});
+
+var ICONS=['✍️','🔥','🎲','☕','💬','🏁','👋','🎵','📖','✂️','🤖','⚽','🍎','🧘','🎨','🏃','🧩','❓','⭐','🛎️','🧼','🍽️','🚌','🏠'];
+var PRESETS=[
+ {name:'一般小組',steps:[['✍️','簽到'],['🔥','熱身'],['🎲','活動'],['☕','小休'],['💬','分享'],['🏁','總結']]},
+ {name:'兒童活動',steps:[['👋','打招呼'],['🎵','唱歌'],['🎨','做手工'],['🍎','茶點'],['🏃','玩遊戲'],['🏠','收拾回家']]},
+ {name:'課堂／訓練',steps:[['📖','聽講解'],['🤖','動手試'],['❓','問問題'],['🧩','小挑戰'],['⭐','頒獎']]}
+];
+var LS_KEY='pk-now-next-presets';
+var steps=PRESETS[0].steps.map(function(s){return{icon:s[0],text:s[1]};});
+var current=0, pickerFor=-1;
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cleanSteps(){return steps.filter(function(s){return s.text.trim();});}
+
+function renderPresets(){
+ var row=document.getElementById('presetRow');row.innerHTML='';
+ PRESETS.forEach(function(p,i){
+  var b=document.createElement('button');b.className='chip';b.textContent=p.name;
+  b.onclick=function(){steps=p.steps.map(function(s){return{icon:s[0],text:s[1]};});pickerFor=-1;renderSteps();};
+  row.appendChild(b);
+ });
+}
+function renderSteps(){
+ var list=document.getElementById('stepList');list.innerHTML='';
+ steps.forEach(function(s,i){
+  var row=document.createElement('div');row.className='step-row';
+  row.innerHTML='<span class="step-num">'+(i+1)+'</span>'+
+   '<button class="icon-btn" aria-label="換圖示">'+esc(s.icon)+'</button>'+
+   '<input type="text" maxlength="20" value="'+esc(s.text)+'" aria-label="步驟名稱">'+
+   '<button class="mini-btn" data-act="up" '+(i===0?'disabled':'')+' aria-label="上移">↑</button>'+
+   '<button class="mini-btn" data-act="down" '+(i===steps.length-1?'disabled':'')+' aria-label="下移">↓</button>'+
+   '<button class="mini-btn del" data-act="del" aria-label="刪除">✕</button>';
+  row.querySelector('.icon-btn').onclick=function(){pickerFor=(pickerFor===i?-1:i);renderSteps();};
+  row.querySelector('input').oninput=function(e){steps[i].text=e.target.value;};
+  row.querySelectorAll('.mini-btn').forEach(function(b){
+   b.onclick=function(){
+    var act=b.getAttribute('data-act');
+    if(act==='del'){steps.splice(i,1);pickerFor=-1;}
+    if(act==='up'&&i>0){var t=steps[i-1];steps[i-1]=steps[i];steps[i]=t;pickerFor=-1;}
+    if(act==='down'&&i<steps.length-1){var t2=steps[i+1];steps[i+1]=steps[i];steps[i]=t2;pickerFor=-1;}
+    renderSteps();
+   };
+  });
+  list.appendChild(row);
+  if(pickerFor===i){
+   var pk=document.createElement('div');pk.className='icon-picker show';
+   ICONS.forEach(function(ic){
+    var b=document.createElement('button');b.textContent=ic;b.setAttribute('aria-label','揀圖示 '+ic);
+    b.onclick=function(){steps[i].icon=ic;pickerFor=-1;renderSteps();};
+    pk.appendChild(b);
+   });
+   list.appendChild(pk);
+  }
+ });
+}
+document.getElementById('addBtn').onclick=function(){
+ steps.push({icon:'⭐',text:''});renderSteps();
+ var inputs=document.querySelectorAll('#stepList input');if(inputs.length)inputs[inputs.length-1].focus();
+};
+function loadSaved(){try{return JSON.parse(localStorage.getItem(LS_KEY)||'[]');}catch(e){return[];}}
+function renderSaved(){
+ var box=document.getElementById('savedList');box.innerHTML='';
+ loadSaved().forEach(function(p,i){
+  var d=document.createElement('div');d.className='saved-item';
+  d.innerHTML='<span class="s-name">💾 '+esc(p.name)+'</span><button data-act="load">載入</button><button data-act="del">刪除</button>';
+  d.querySelector('[data-act=load]').onclick=function(){steps=p.steps.map(function(s){return{icon:s.icon,text:s.text};});pickerFor=-1;renderSteps();window.scrollTo(0,0);};
+  d.querySelector('[data-act=del]').onclick=function(){var a=loadSaved();a.splice(i,1);localStorage.setItem(LS_KEY,JSON.stringify(a));renderSaved();};
+  box.appendChild(d);
+ });
+}
+document.getElementById('saveBtn').onclick=function(){
+ var name=document.getElementById('saveName').value.trim();
+ var cs=cleanSteps();
+ if(!name){alert('入個流程名稱先啦');return;}
+ if(!cs.length){alert('至少要有一步先儲存到');return;}
+ var a=loadSaved().filter(function(p){return p.name!==name;});
+ a.push({name:name,steps:cs});localStorage.setItem(LS_KEY,JSON.stringify(a));
+ document.getElementById('saveName').value='';renderSaved();
+};
+
+function renderBoard(){
+ var cs=cleanSteps();
+ var main=document.getElementById('boardMain');
+ var dots=document.getElementById('dots');dots.innerHTML='';
+ cs.forEach(function(s,i){
+  var d=document.createElement('span');
+  d.className='dot'+(i<current?' done':(i===current?' current':''));
+  dots.appendChild(d);
+ });
+ document.getElementById('progressFill').style.width=(cs.length?Math.min(100,current/cs.length*100):0)+'%';
+ if(current>=cs.length){
+  main.innerHTML='<div class="finish-card"><div class="finish-icon">🎉</div><div class="finish-text">全部完成！<br>做得好！</div></div>'+
+   '<button class="done-btn" id="againBtn">↺ 再嚟一次</button>'+
+   '<button class="back-btn" id="backBtn">← 上一步</button>';
+  document.getElementById('againBtn').onclick=function(){current=0;renderBoard();};
+ }else{
+  var now=cs[current],next=cs[current+1];
+  main.innerHTML='<div class="now-card"><p class="kicker">而 家</p><div class="now-icon">'+esc(now.icon)+'</div><div class="now-text">'+esc(now.text)+'</div></div>'+
+   (next?'<div class="next-card"><p class="kicker">跟 住</p><div class="next-line">'+esc(next.icon)+' '+esc(next.text)+'</div></div>'
+        :'<div class="next-card"><p class="kicker">跟 住</p><div class="next-line">🎉 完成晒啦</div></div>')+
+   '<button class="done-btn" id="doneBtn">完成 ✓</button>'+
+   (current>0?'<button class="back-btn" id="backBtn">← 上一步</button>':'');
+  document.getElementById('doneBtn').onclick=function(){current++;renderBoard();};
+ }
+ var bb=document.getElementById('backBtn');
+ if(bb)bb.onclick=function(){if(current>0)current--;renderBoard();};
+}
+function startBoard(){
+ if(!cleanSteps().length){alert('至少要有一步先開始到');return false;}
+ current=0;document.body.classList.add('board-mode');renderBoard();window.scrollTo(0,0);return true;
+}
+document.getElementById('startBtn').onclick=startBoard;
+document.getElementById('exitBoardBtn').onclick=function(){
+ document.body.classList.remove('board-mode');
+ if(document.fullscreenElement)document.exitFullscreen().catch(function(){});
+};
+document.getElementById('fsBtn').onclick=function(){
+ if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}
+ else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(function(){});}
+};
+renderPresets();renderSteps();renderSaved();
+
+window.__nowNext={
+ getState:function(){return{steps:steps.map(function(s){return{icon:s.icon,text:s.text};}),current:current,board:document.body.classList.contains('board-mode')};},
+ setSteps:function(arr){steps=arr.map(function(s){return{icon:s.icon||'⭐',text:s.text||''};});renderSteps();},
+ addStep:function(icon,text){steps.push({icon:icon||'⭐',text:text||''});renderSteps();},
+ start:startBoard,
+ done:function(){var b=document.getElementById('doneBtn');if(b)b.click();return current;}
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+</script>
+</body>
+</html>
