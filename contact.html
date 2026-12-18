@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>聯絡我們 | 配記</title>
+    <meta name="description" content="聯絡配記：工具問題、內容查詢、新工具建議和私隱查詢，請使用聯絡／許願表格。">
+
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-app.png">
+
+    <script src="components.js?v=8.3" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=8.2">
+
+    <style>
+        .about-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: left;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+            border: 1px solid #E2E8F0;
+        }
+        .about-card h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E0F2FE;
+            padding-bottom: 10px;
+        }
+        .about-card p {
+            color: var(--text-sub);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .about-card strong {
+            color: var(--text-main);
+        }
+        .about-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .about-card a:hover {
+            text-decoration: underline;
+        }
+        .about-card ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        .about-card li {
+            color: var(--text-sub);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .btn-contact {
+            display: inline-block;
+            background: var(--primary);
+            color: white !important;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        .btn-contact:hover {
+            text-decoration: none !important;
+            opacity: 0.9;
+        }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <pui-kei-nav></pui-kei-nav>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="page-eyebrow">聯絡</div>
+            <h1 class="brand-title">聯絡我們</h1>
+            <p class="page-desc">有問題、有建議，歡迎話我哋知</p>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 800px; padding-bottom: 60px;">
+
+        <div class="about-card">
+            <h2>聯絡／許願表格</h2>
+            <p>配記主要透過下面這份表格收集意見。以下情況都可以用表格聯絡我們：</p>
+            <ul>
+                <li><strong>工具問題：</strong>小工具用不到、出錯，或者畫面顯示不正常。</li>
+                <li><strong>內容查詢：</strong>文章、社福知識或社福動向的內容有疑問或需要更正。</li>
+                <li><strong>新工具建議：</strong>想許願一個新工具，或者分享教案和帶領點子。</li>
+                <li><strong>私隱查詢：</strong>查詢本網站如何處理資料，詳情可先看<a href="privacy.html">私隱政策</a>。</li>
+            </ul>
+            <a class="btn-contact" href="https://forms.gle/JYqK8oKGhbNr4m3x5" target="_blank" rel="noopener noreferrer">填寫聯絡／許願表格</a>
+        </div>
+
+        <div class="about-card">
+            <h2>社交平台</h2>
+            <p>我們在 Instagram 和 Threads 以「<strong>配記｜社福百寶袋</strong>」分享每日社福知識和新工具消息，也可以在那邊留言找我們：</p>
+            <ul>
+                <li><strong>Instagram：</strong><a href="https://www.instagram.com/puikei.hk/" target="_blank" rel="noopener noreferrer">@puikei.hk</a></li>
+                <li><strong>Threads：</strong>搜尋「配記｜社福百寶袋」</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h2>提交前請留意</h2>
+            <p>請勿在表格提交個案內容、服務使用者的姓名或其他敏感個人資料。如你需要社福服務支援，請直接聯絡所屬機構或社工。</p>
+        </div>
+
+    </main>
+
+    <pui-kei-footer></pui-kei-footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
