@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>服務名單去重＋香港電話格式統一器 | 配記</title>
+<meta name="description" content="貼上服務名單，本機抽出香港電話號碼、統一做 8 位格式、自動去重兼標示重複項，匯出可貼返 Excel 嘅清單。全部本機處理，零上傳。">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="widget-shell.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#EFF6FF;color:#0F172A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;padding:92px 16px 48px}
+.wrap{max-width:820px;margin:0 auto}
+h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1px}
+.page-sub{color:#475569;margin:0 0 20px;font-size:1.02rem;text-align:center;line-height:1.6}
+.panel{background:#fff;border:2px solid #DBEAFE;border-radius:18px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:1.05rem;margin:0 0 10px;color:#1D4ED8;letter-spacing:1px}
+textarea{width:100%;min-height:170px;padding:14px;font-size:1.05rem;line-height:1.55;border:2px solid #CBD5E1;border-radius:12px;font-family:inherit;color:#0F172A;resize:vertical}
+textarea:focus{outline:none;border-color:#2563EB}
+.drop{border:2px dashed #93C5FD;border-radius:12px;padding:12px;text-align:center;color:#475569;font-size:.98rem;margin-top:10px;background:#F8FAFC}
+.drop.over{background:#DBEAFE;border-color:#2563EB;color:#1D4ED8;font-weight:700}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.big-btn{flex:1;min-width:180px;border:none;padding:16px;border-radius:14px;font-size:1.2rem;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.big-btn:active{transform:scale(.97)}
+.btn-go{background:linear-gradient(135deg,#1D4ED8,#38BDF8);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.3)}
+.btn-ghost{background:#F1F5F9;color:#334155;border:2px solid #E2E8F0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.stat{flex:1;min-width:110px;background:#fff;border:2px solid #DBEAFE;border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:#1D4ED8}
+.stat.dup b{color:#D97706}.stat.bad b{color:#DC2626}
+.stat span{font-size:.9rem;color:#64748B}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tab{flex:1;padding:12px;border-radius:12px;border:2px solid #CBD5E1;background:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;color:#334155}
+.tab.on{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
+.out-list{background:#fff;border:2px solid #E2E8F0;border-radius:14px;overflow:hidden}
+.out-row{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-bottom:1px solid #F1F5F9;font-size:1.02rem;line-height:1.5;word-break:break-word}
+.out-row:last-child{border-bottom:none}
+.out-row .ph{font-weight:900;color:#1D4ED8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.out-row .tag{flex:0 0 auto;font-size:.8rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#92400E}
+.out-row .tag.bad{background:#FEE2E2;color:#991B1B}
+.empty{padding:22px;text-align:center;color:#94A3B8}
+.hint{color:#64748B;font-size:.95rem;text-align:center;margin-top:16px;line-height:1.7}
+.hidden{display:none!important}
+@media print{.no-print{display:none!important}body{padding-top:16px}}
+</style>
+</head>
+<body>
+<nav class="pk-topbar no-print">
+<a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+<button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+</nav>
+
+<div class="wrap">
+<h1 class="page-title">服務名單去重＋電話格式統一器</h1>
+<p class="page-sub">貼上成份名單，自動抽出香港電話、統一做 8 位格式、去重兼標出重複項<br>整理好嘅清單可以直接複製貼返 Excel</p>
+
+<div class="panel no-print">
+<h2>① 貼上名單（或者拖入 CSV／文字檔）</h2>
+<textarea id="input" placeholder="例如：&#10;陳大文 9123 4567&#10;李小玲 +852 6123-4567&#10;陳大文（重複）91234567&#10;王美琪 852 2345 6789"></textarea>
+<div class="drop" id="drop">📂 將 .csv 或 .txt 檔拖嚟呢度，或者撳下面揀檔（檔案只會喺呢部機讀，唔會上傳）</div>
+<input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" class="hidden">
+<div class="row-btns">
+<button class="big-btn btn-go" id="goBtn">🧹 整理名單</button>
+<button class="big-btn btn-ghost" id="fileBtn">📂 揀檔案</button>
+<button class="big-btn btn-ghost" id="clearBtn">清除</button>
+</div>
+</div>
+
+<div id="result" class="hidden">
+<div class="stats">
+<div class="stat"><b id="stTotal">0</b><span>輸入行數</span></div>
+<div class="stat"><b id="stValid">0</b><span>有效電話</span></div>
+<div class="stat dup"><b id="stDup">0</b><span>重複移除</span></div>
+<div class="stat bad"><b id="stBad">0</b><span>未能處理</span></div>
+</div>
+<div class="tabs no-print" role="tablist">
+<button class="tab on" id="tabClean">✅ 整理後清單（保留首筆）</button>
+<button class="tab" id="tabDup">⚠️ 只睇重複項</button>
+</div>
+<div class="out-list" id="outList"></div>
+<div class="row-btns no-print">
+<button class="big-btn btn-go" id="copyBtn">📋 複製清單</button>
+<button class="big-btn btn-ghost" id="csvBtn">⬇ 下載 CSV</button>
+</div>
+<p class="hint" id="copyHint"></p>
+</div>
+
+<p class="hint">全部喺呢部裝置處理，唔上傳、唔儲存，離線都用得。<br>認唔到嘅行會原樣列喺清單尾，等你人手跟進，唔會靜靜雞丟走。</p>
+</div>
+
+<div class="pk-modal-overlay no-print" id="infoModal">
+<div class="pk-modal-content">
+<h2>📖 說明書</h2>
+<p><strong>點用：</strong>將成份服務名單（Excel 複製出嚟、WhatsApp 名單、CSV 都得）貼入輸入框，撳「🧹 整理名單」。</p>
+<ul>
+<li><strong>格式統一：</strong>自動清走 +852／852／空格／連字號／括號同全形數字，將香港電話統一做 8 位數字。</li>
+<li><strong>去重：</strong>同一個電話出現幾次，只保留第一次出現嗰行；俾人移除嘅重複行會喺「只睇重複項」標明重複咗邊一筆，方便你核對，唔會唔聲唔聲刪走。</li>
+<li><strong>未能處理：</strong>搵唔到有效 8 位香港電話嘅行（例如得 7 位、或者根本冇電話），會原樣列喺清單尾並標示，等你人手跟進。</li>
+<li><strong>匯出：</strong>「複製清單」複製整理後嘅文字（每行：電話＋原本其他文字），可以直接貼返 Excel；「下載 CSV」會出一個帶 BOM 嘅 CSV 檔，Excel 開中文唔會亂碼。</li>
+<li><strong>私隱：</strong>全部本機處理，唔上傳、唔儲存，離線可用。名單有個人資料，整理完記得跟返中心指引存放匯出檔。</li>
+</ul>
+<button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+</div>
+</div>
+
+<script>
+function toggleInfo(show){document.getElementById('infoModal').classList.toggle('show',!!show);}
+document.getElementById('infoModal').addEventListener('click',function(e){if(e.target===this)toggleInfo(false);});
+
+function toHalfWidth(s){return String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});}
+// 喺一行入面搵香港電話：容許 +852/852 前綴、空格、連字號、括號分隔
+var PHONE_RE=/(\+?852[\s\-()]*)?([2-9]\d{3})[\s\-]*(\d{4})/;
+function extractPhone(line){
+ var m=toHalfWidth(line).match(PHONE_RE);
+ if(!m)return null;
+ return {phone:m[2]+m[3],raw:m[0]};
+}
+function processText(text){
+ var lines=String(text||'').split(/\r?\n/);
+ var kept=[],dups=[],bad=[],seen={};
+ var total=0;
+ lines.forEach(function(rawLine,idx){
+  var line=rawLine.trim();
+  if(!line)return;
+  total++;
+  var hit=extractPhone(line);
+  if(!hit){bad.push({line:line,lineNo:idx+1});return;}
+  var rest=toHalfWidth(line).replace(hit.raw,' ').replace(/[()（）]/g,' ').replace(/[\t,，;；]+/g,' ').replace(/\s+/g,' ').trim();
+  var row={phone:hit.phone,rest:rest,line:line,lineNo:idx+1};
+  if(seen[hit.phone]){row.dupOf=seen[hit.phone];dups.push(row);}
+  else{seen[hit.phone]=row;kept.push(row);}
+ });
+ return {total:total,kept:kept,dups:dups,bad:bad};
+}
+function rowText(r){return r.rest?(r.phone+' '+r.rest):r.phone;}
+function csvCell(s){return '"'+String(s).replace(/"/g,'""')+'"';}
+function buildCSV(res){
+ var rows=[['電話','其他資料']];
+ res.kept.forEach(function(r){rows.push([r.phone,r.rest]);});
+ return '\ufeff'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n');
+}
+
+var lastResult=null,view='clean';
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function render(){
+ if(!lastResult)return;
+ var res=lastResult,list=document.getElementById('outList');list.innerHTML='';
+ document.getElementById('stTotal').textContent=res.total;
+ document.getElementById('stValid').textContent=res.kept.length+res.dups.length;
+ document.getElementById('stDup').textContent=res.dups.length;
+ document.getElementById('stBad').textContent=res.bad.length;
+ var rows=[];
+ if(view==='clean'){
+  res.kept.forEach(function(r){rows.push('<div class="out-row"><span class="ph">'+esc(r.phone)+'</span><span>'+esc(r.rest)+'</span></div>');});
+  res.bad.forEach(function(r){rows.push('<div class="out-row"><span class="tag bad">未能處理</span><span>'+esc(r.line)+'</span></div>');});
+  if(!rows.length)rows.push('<div class="empty">冇可顯示嘅行</div>');
+ }else{
+  res.dups.forEach(function(r){rows.push('<div class="out-row"><span class="ph">'+esc(r.phone)+'</span><span>'+esc(r.rest)+'</span><span class="tag">重複（同第 '+r.dupOf.lineNo+' 行）</span></div>');});
+  if(!rows.length)rows.push('<div class="empty">冇重複項，名單好乾淨 👍</div>');
+ }
+ list.innerHTML=rows.join('');
+ document.getElementById('tabClean').classList.toggle('on',view==='clean');
+ document.getElementById('tabDup').classList.toggle('on',view==='dup');
+}
+function run(){
+ lastResult=processText(document.getElementById('input').value);
+ document.getElementById('result').classList.remove('hidden');
+ document.getElementById('copyHint').textContent='';
+ render();
+}
+document.getElementById('goBtn').onclick=run;
+document.getElementById('tabClean').onclick=function(){view='clean';render();};
+document.getElementById('tabDup').onclick=function(){view='dup';render();};
+document.getElementById('clearBtn').onclick=function(){
+ document.getElementById('input').value='';lastResult=null;
+ document.getElementById('result').classList.add('hidden');
+};
+document.getElementById('copyBtn').onclick=function(){
+ if(!lastResult)return;
+ var text=(view==='dup'?lastResult.dups.map(rowText):lastResult.kept.map(rowText)).join('\n');
+ var done=function(){document.getElementById('copyHint').textContent='已複製 '+text.split('\n').filter(Boolean).length+' 行，可以貼去 Excel 或者文件。';};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done();});}
+ else{fallbackCopy(text);done();}
+};
+function fallbackCopy(text){
+ var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');}catch(e){}
+ document.body.removeChild(ta);
+}
+document.getElementById('csvBtn').onclick=function(){
+ if(!lastResult)return;
+ var blob=new Blob([buildCSV(lastResult)],{type:'text/csv;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='phone-list-clean.csv';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+};
+var fileInput=document.getElementById('file');
+document.getElementById('fileBtn').onclick=function(){fileInput.click();};
+fileInput.addEventListener('change',function(){if(fileInput.files[0])readFile(fileInput.files[0]);});
+var drop=document.getElementById('drop');
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)readFile(f);});
+drop.addEventListener('click',function(){fileInput.click();});
+function readFile(f){
+ var r=new FileReader();
+ r.onload=function(){document.getElementById('input').value=String(r.result||'');run();};
+ r.readAsText(f);
+}
+
+window.__phoneCleaner={
+ process:processText,
+ extract:extractPhone,
+ buildCSV:buildCSV,
+ run:run,
+ getResult:function(){return lastResult;}
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+</script>
+</body>
+</html>
