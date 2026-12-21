@@ -34,6 +34,9 @@
         .idx-card .idx-value { font-size:2rem; font-weight:900; color:#0F2A4A; line-height:1.15; margin:4px 0 2px; white-space:nowrap; }
         .idx-card .idx-value small { font-size:1rem; font-weight:700; color:#475569; }
         .idx-card .idx-delta { font-size:.92rem; font-weight:700; color:#334155; }
+        .delta-pill { display:inline-block; border-radius:999px; padding:1px 9px; font-weight:800; }
+        .delta-pill.up { background:#FEF2F2; color:#DC2626; border:1px solid #FECACA; }
+        .delta-pill.down { background:#F0FDF4; color:#16A34A; border:1px solid #BBF7D0; }
         .idx-card .idx-sub { font-size:.8rem; color:#64748B; margin-top:2px; line-height:1.4; }
         .board-note { color:#64748B; font-size:.85rem; margin:4px 0 34px; }
         .flag-verify { display:inline-block; background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; font-size:.72rem; font-weight:700; border-radius:999px; padding:1px 8px; vertical-align:2px; margin-left:6px; }
@@ -87,13 +90,13 @@
             <button class="idx-card" data-target="chart-pop" type="button">
                 <div class="idx-name">15–24 歲人口</div>
                 <div class="idx-value">584,000</div>
-                <div class="idx-delta">▲ +0.2% <span style="color:#64748B; font-weight:500;">對 2024 年底</span></div>
+                <div class="idx-delta"><span class="delta-pill up">▲ +0.2%</span> <span style="color:#64748B; font-weight:500;">對 2024 年底</span></div>
                 <div class="idx-sub">2025 年底・2023 年中曾升至 609,800</div>
             </button>
             <button class="idx-card" data-target="chart-pop" type="button">
                 <div class="idx-name">0–14 歲人口</div>
                 <div class="idx-value">704,100</div>
-                <div class="idx-delta">▼ −2.7% <span style="color:#64748B; font-weight:500;">對 2024 年底</span></div>
+                <div class="idx-delta"><span class="delta-pill down">▼ −2.7%</span> <span style="color:#64748B; font-weight:500;">對 2024 年底</span></div>
                 <div class="idx-sub">2025 年底・兩年半少咗約 7.8 萬</div>
             </button>
             <button class="idx-card" data-target="chart-pop" type="button">
@@ -105,7 +108,7 @@
             <button class="idx-card" data-target="chart-sen" type="button">
                 <div class="idx-name">SEN 學生（公營普通中小學）</div>
                 <div class="idx-value">71,740</div>
-                <div class="idx-delta">▲ +5.7% <span style="color:#64748B; font-weight:500;">對 2024/25 學年</span></div>
+                <div class="idx-delta"><span class="delta-pill up">▲ +5.7%</span> <span style="color:#64748B; font-weight:500;">對 2024/25 學年</span></div>
                 <div class="idx-sub">2025/26 學年・2020/21 學年起累增 26.7%</div>
             </button>
             <button class="idx-card" data-target="chart-mh" type="button">
@@ -117,11 +120,11 @@
             <button class="idx-card" data-target="chart-abuse" type="button">
                 <div class="idx-name">新登記虐兒個案</div>
                 <div class="idx-value">1,354<small> 宗</small></div>
-                <div class="idx-delta">▼ −10.0% <span style="color:#64748B; font-weight:500;">對 2024 年</span></div>
+                <div class="idx-delta"><span class="delta-pill down">▼ −10.0%</span> <span style="color:#64748B; font-weight:500;">對 2024 年</span></div>
                 <div class="idx-sub">2025 年全年・宗數跌唔等於風險跌（見圖註）</div>
             </button>
         </div>
-        <p class="board-note">箭嘴只顯示升跌方向，唔代表好壞；個別指標嘅方向含義，睇返每張圖底嘅註腳。</p>
+        <p class="board-note">紅色＝上升、綠色＝下跌（紅升綠跌，港股慣例）。顏色同箭嘴只顯示升跌方向，唔代表好壞；個別指標升跌代表咩，睇返每張圖底嘅註腳。</p>
 
         <!-- ===== 圖 1：人口 ===== -->
         <section class="chart-section" id="chart-pop">
@@ -323,6 +326,7 @@
         ];
         var popSlider = document.getElementById('popYear');
         function pctTxt(v) { return (v >= 0 ? '▲ +' : '▼ ') + v.toFixed(1) + '%'; }
+        function pctHtml(v) { return '<span class="delta-pill ' + (v >= 0 ? 'up' : 'down') + '">' + pctTxt(v) + '</span>'; }
         function drawPop() {
             var i = parseInt(popSlider.value, 10);
             var y = popYears[i], a = popData[0].values[i], b = popData[1].values[i];
@@ -330,7 +334,7 @@
             lineChart(document.getElementById('popChart'), { labels: popYears.map(function (yy) { return String(yy); }), series: popData, min: 500000, max: 900000, selected: i });
             var txt = '<b>' + y + ' 年中</b>：0–14 歲 <b>' + fmt(a) + '</b> 人；15–24 歲 <b>' + fmt(b) + '</b> 人。';
             if (i > 0) {
-                txt += '按年：0–14 歲 ' + pctTxt((a / popData[0].values[i - 1] - 1) * 100) + '；15–24 歲 ' + pctTxt((b / popData[1].values[i - 1] - 1) * 100) + '。';
+                txt += '按年：0–14 歲 ' + pctHtml((a / popData[0].values[i - 1] - 1) * 100) + '；15–24 歲 ' + pctHtml((b / popData[1].values[i - 1] - 1) * 100) + '。';
             }
             if (y === 2023) txt += '係移民回補最明顯嘅一年。';
             if (y === 2026) txt += '最新年中數字：兒童組跌穿 69 萬，青年組大致止跌。';
