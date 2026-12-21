@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>數據圖 | 配記</title>
+    <meta name="description" content="配記為香港社福同工整理官方關鍵數據：青少年人口、SEN 學生、精神健康與虐兒個案，一版睇晒趨勢，全部標明來源、日期與核實狀態。">
+
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-app.png">
+
+    <script src="components.js?v=8.3" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=7.7">
+
+    <style>
+        /* ===== 指數板 ===== */
+        .ticker-strip { display:flex; align-items:center; gap:10px; background:#0F2A4A; color:#fff; border-radius:14px; padding:10px 16px; margin-bottom:18px; box-shadow:0 8px 24px rgba(15,42,74,.25); }
+        .ticker-strip .live-dot { width:10px; height:10px; border-radius:50%; background:#38BDF8; flex:none; animation:pkPulse 1.6s infinite; }
+        @keyframes pkPulse { 0%{opacity:1} 50%{opacity:.35} 100%{opacity:1} }
+        .ticker-strip .t-title { font-weight:900; font-size:1.05rem; letter-spacing:.5px; }
+        .ticker-strip .t-updated { margin-left:auto; font-size:.85rem; color:#BCD6F5; text-align:right; }
+        .board-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:12px; margin-bottom:10px; }
+        .idx-card { background:#fff; border:1px solid #E2E8F0; border-top:4px solid #1B75BC; border-radius:14px; padding:14px 14px 12px; cursor:pointer; text-align:left; font-family:inherit; width:100%; transition:transform .15s, box-shadow .15s; }
+        .idx-card:hover, .idx-card:focus-visible { transform:translateY(-2px); box-shadow:0 10px 24px rgba(27,117,188,.18); outline:none; }
+        .idx-card .idx-name { font-size:.92rem; font-weight:700; color:#334155; line-height:1.35; min-height:2.4em; }
+        .idx-card .idx-value { font-size:2rem; font-weight:900; color:#0F2A4A; line-height:1.15; margin:4px 0 2px; white-space:nowrap; }
+        .idx-card .idx-value small { font-size:1rem; font-weight:700; color:#475569; }
+        .idx-card .idx-delta { font-size:.92rem; font-weight:700; color:#334155; }
+        .idx-card .idx-sub { font-size:.8rem; color:#64748B; margin-top:2px; line-height:1.4; }
+        .board-note { color:#64748B; font-size:.85rem; margin:4px 0 34px; }
+        .flag-verify { display:inline-block; background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; font-size:.72rem; font-weight:700; border-radius:999px; padding:1px 8px; vertical-align:2px; margin-left:6px; }
+        /* ===== 圖表區 ===== */
+        .chart-section { background:#fff; border:1px solid #E2E8F0; border-radius:18px; padding:22px 20px 18px; margin-bottom:26px; scroll-margin-top:90px; transition:box-shadow .3s; }
+        .chart-section.flash { box-shadow:0 0 0 3px #38BDF8, 0 12px 30px rgba(56,189,248,.25); }
+        .chart-section h2 { font-size:1.35rem; font-weight:900; color:#0F2A4A; margin:0 0 4px; }
+        .chart-insight { color:#1B75BC; font-weight:700; font-size:1rem; margin:0 0 16px; }
+        .chart-box { margin-bottom:18px; }
+        .chart-box h3 { font-size:1rem; font-weight:700; color:#334155; margin:0 0 8px; }
+        .chart-svg { width:100%; height:auto; display:block; }
+        .slider-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:6px 0 10px; }
+        .slider-row label { font-weight:700; color:#334155; font-size:.95rem; }
+        .slider-row input[type=range] { flex:1; min-width:150px; accent-color:#1B75BC; height:32px; }
+        .slider-val { font-weight:900; color:#0F2A4A; font-size:1.05rem; min-width:110px; }
+        .readout { background:#F1F7FD; border:1px solid #D6E7F7; border-radius:12px; padding:12px 14px; font-size:1rem; color:#0F2A4A; margin-bottom:14px; }
+        .readout b { font-size:1.25rem; }
+        .fact-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+        .fact-chip { background:#F8FAFC; border:1px solid #E2E8F0; border-radius:999px; padding:6px 12px; font-size:.88rem; color:#334155; }
+        .fact-chip b { color:#0F2A4A; }
+        .chart-note { color:#64748B; font-size:.85rem; line-height:1.55; margin:6px 0 0; }
+        .chart-source { color:#94A3B8; font-size:.8rem; line-height:1.55; margin-top:10px; border-top:1px dashed #E2E8F0; padding-top:10px; }
+        .chart-source a { color:#1B75BC; }
+        .verify-note { color:#64748B; font-size:.9rem; text-align:center; margin-top:6px; line-height:1.7; }
+        @media (max-width:560px){ .idx-card .idx-value{font-size:1.7rem} .chart-section{padding:18px 14px 14px} }
+    </style>
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <pui-kei-nav></pui-kei-nav>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="page-eyebrow">數據圖</div>
+            <h1 class="brand-title">關鍵數據，一版睇晒</h1>
+            <p class="page-desc">青少年人口、SEN、精神健康同兒童保護嘅官方數字，開會寫計劃之前先睇呢版。</p>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: 60px;">
+
+        <!-- ===== 指數板 ===== -->
+        <div class="ticker-strip" role="status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="t-title">配記數據指數</span>
+            <span class="t-updated">最後更新：2026 年 12 月 21 日<br>㩒任何一格，碌去嗰張圖</span>
+        </div>
+
+        <div class="board-grid" id="idxBoard">
+            <button class="idx-card" data-target="chart-pop" type="button">
+                <div class="idx-name">15–24 歲人口</div>
+                <div class="idx-value">584,000</div>
+                <div class="idx-delta">▲ +0.2% <span style="color:#64748B; font-weight:500;">對 2024 年底</span></div>
+                <div class="idx-sub">2025 年底・2023 年中曾升至 609,800</div>
+            </button>
+            <button class="idx-card" data-target="chart-pop" type="button">
+                <div class="idx-name">0–14 歲人口</div>
+                <div class="idx-value">704,100</div>
+                <div class="idx-delta">▼ −2.7% <span style="color:#64748B; font-weight:500;">對 2024 年底</span></div>
+                <div class="idx-sub">2025 年底・兩年半少咗約 7.8 萬</div>
+            </button>
+            <button class="idx-card" data-target="chart-pop" type="button">
+                <div class="idx-name">人才受養子女獲批（18 歲以下）</div>
+                <div class="idx-value">31,904</div>
+                <div class="idx-delta">2025 年首 8 個月</div>
+                <div class="idx-sub">2023 年至今累計約 14.4 萬・獲批 ≠ 已抵港入學</div>
+            </button>
+            <button class="idx-card" data-target="chart-sen" type="button">
+                <div class="idx-name">SEN 學生（公營普通中小學）</div>
+                <div class="idx-value">7.1<small> 萬+</small></div>
+                <div class="idx-delta">6 年增 26.7%<span class="flag-verify">待核實</span></div>
+                <div class="idx-sub">確實人數同所屬學年待核實</div>
+            </button>
+            <button class="idx-card" data-target="chart-mh" type="button">
+                <div class="idx-name">中學生中至非常嚴重抑鬱</div>
+                <div class="idx-value">25.9<small>%</small></div>
+                <div class="idx-delta">約每 4 人有 1 人</div>
+                <div class="idx-sub">2025 年 8 月調查・受訪中學生 1,802 人</div>
+            </button>
+            <button class="idx-card" data-target="chart-abuse" type="button">
+                <div class="idx-name">新登記虐兒個案</div>
+                <div class="idx-value">1,354<small> 宗</small></div>
+                <div class="idx-delta">▼ −10.0% <span style="color:#64748B; font-weight:500;">對 2024 年</span><span class="flag-verify">待核實</span></div>
+                <div class="idx-sub">2025 年・宗數跌唔等於風險跌（見圖註）</div>
+            </button>
+        </div>
+        <p class="board-note">箭嘴只顯示升跌方向，唔代表好壞；個別指標嘅方向含義，睇返每張圖底嘅註腳。</p>
+
+        <!-- ===== 圖 1：人口 ===== -->
+        <section class="chart-section" id="chart-pop">
+            <h2>青少年人口：移民補一截，兒童續萎縮</h2>
+            <p class="chart-insight">啟示：總量緩跌、組成大變——新來港兒童同青年嘅適應、學業銜接同融入支援，先係未來幾年嘅增量需求。</p>
+
+            <div class="chart-box">
+                <h3>各年齡組別人口（人）</h3>
+                <div id="popChart"></div>
+                <div class="slider-row">
+                    <label for="popYear">年份</label>
+                    <input type="range" id="popYear" min="0" max="2" step="1" value="2" aria-label="選擇年份">
+                    <span class="slider-val" id="popYearVal">2025 年底</span>
+                </div>
+                <div class="readout" id="popReadout"></div>
+            </div>
+
+            <div class="chart-box">
+                <h3>每年出生 vs 人才受養子女獲批（人）</h3>
+                <div id="flowChart"></div>
+                <p class="chart-note">⚠️ 口徑警告：受養子女數字係「獲批簽證／入境許可」，唔等於已抵港、更唔等於已入學；政府冇公布當中兒童嘅實際入學人數。2025 年受養子女數字只計首 8 個月，唔好同全年出生數直接相減。</p>
+            </div>
+
+            <p class="chart-source">來源：政府統計處《香港的女性及男性 — 主要統計數字》2026 年版表 2.1（人口及活產數字）；立法會人力事務委員會文件 CB(1)1411/2025(01)（入境處受養人獲批數字）。前瞻參考：教育局推算在港 6 歲適齡人口 2026 年約 47,000 人，2035 年約 38,300 人（2026 年 3 月口徑）。</p>
+        </section>
+
+        <!-- ===== 圖 2：SEN ===== -->
+        <section class="chart-section" id="chart-sen">
+            <h2>SEN 學生：人數創新高<span class="flag-verify">基線待核實</span></h2>
+            <p class="chart-insight">啟示：SEN 需求持續上升，融合教育、駐校支援同個案容量規劃要預留彈性。</p>
+
+            <div class="readout">公營普通中小學 SEN 學生人數<strong>突破 71,000 人</strong>（約數，6 年增 26.7%）；確實人數、所屬學年同增幅起訖年份<strong>待核實</strong>，逐年趨勢實數待補充，所以下面只做情境推演，唔當實際數據睇。</div>
+
+            <div class="chart-box">
+                <h3>情境推演（唔係官方預測）：如果 SEN 人數按以下年增長率延續</h3>
+                <div class="slider-row">
+                    <label for="senRate">假設年增長率</label>
+                    <input type="range" id="senRate" min="0" max="8" step="0.5" value="4" aria-label="假設年增長率">
+                    <span class="slider-val" id="senRateVal">4.0%</span>
+                </div>
+                <div class="slider-row">
+                    <label for="senYear">推演至</label>
+                    <input type="range" id="senYear" min="2027" max="2030" step="1" value="2030" aria-label="推演年份">
+                    <span class="slider-val" id="senYearVal">2030 年</span>
+                </div>
+                <div class="readout" id="senReadout"></div>
+                <p class="chart-note">推演基線 71,000 人（口徑待核實）；預設增長率 4.0% 來自「6 年增 26.7%」嘅年均複合換算，同屬待核實數字，只作規劃討論起點。</p>
+            </div>
+
+            <div class="fact-chips">
+                <span class="fact-chip">患精神病中學生 <b>1,580 人</b>（急增 1.4 倍）<span class="flag-verify">學年及基期待核實</span></span>
+            </div>
+
+            <p class="chart-source">來源：教育局學生人數統計（經美孚青少年綜合服務中心 2026/27 策略規劃報告引用，原始表冊口徑待核實）。</p>
+        </section>
+
+        <!-- ===== 圖 3：精神健康 ===== -->
+        <section class="chart-section" id="chart-mh">
+            <h2>精神健康：四個中學生，一個達嚴重抑鬱</h2>
+            <p class="chart-insight">啟示：篩查同早期介入要做前置，唔好等到危機先介入；睡眠同時間管理係可以落手嘅日常介入點。</p>
+
+            <div class="chart-box">
+                <h3>中學生狀況指標（%）</h3>
+                <div id="mhChart"></div>
+                <p class="chart-note">抑鬱、焦慮、拖延同不滿數字來自同一項 2025 年 8 月調查（受訪本地中學生 1,802 人）；「兒童睡眠達標」來自另一項 2026 年 4 月公布嘅調查，對象同口徑唔同，唔好直接比較。</p>
+            </div>
+
+            <p class="chart-source">來源：本地中學生調查（2025 年 8 月發表，樣本 1,802 人）；兒童睡眠調查（2026 年 4 月公布）。</p>
+        </section>
+
+        <!-- ===== 圖 4：虐兒 ===== -->
+        <section class="chart-section" id="chart-abuse">
+            <h2>虐兒個案：高危集中喺 6–8 歲</h2>
+            <p class="chart-insight">啟示：家長情緒同育兒支援係預防虐兒嘅第一道防線，服務要早過危機出現。</p>
+
+            <div class="chart-box">
+                <h3>新登記虐兒個案（宗）</h3>
+                <div id="abuseChart"></div>
+                <p class="chart-note">⚠️ 2025 年 1,354 宗屬全年定階段統計、原文未有說明，標待核實。個案宗數受舉報意識、執法同登記口徑影響，升跌唔可以直接解讀為實際風險升跌——2026 年 1 月 20 日《強制舉報虐待兒童條例》生效後，登記數字可能因舉報增加而上升，屬制度變化，唔一定係風險惡化。</p>
+            </div>
+
+            <div class="fact-chips">
+                <span class="fact-chip">最高危年齡 <b>6–8 歲</b></span>
+                <span class="fact-chip"><b>67%</b> 個案涉育兒技巧不足與家長情緒問題</span>
+                <span class="fact-chip">《強制舉報虐待兒童條例》<b>2026 年 1 月 20 日</b>生效，涵蓋 <b>25 類</b>指明專業人員</span>
+            </div>
+
+            <p class="chart-source">來源：社會福利署保護兒童資料系統數字（經美孚青少年綜合服務中心 2026/27 策略規劃報告引用）；年齡及成因分布為社署與防止虐待兒童會資料合併標示；條例資料：勞工及福利局／社會福利署。</p>
+        </section>
+
+        <p class="verify-note">本頁數字全部來自官方或界別機構公布，逐項標明來源同核實狀態；標「待核實」嘅數字，引用前請查返原文。<br>最後核實：2026 年 12 月 21 日・有新公布先更新，唔為更新而更新。</p>
+
+    </main>
+
+    <pui-kei-footer></pui-kei-footer>
+
+    <script>
+    (function () {
+        var NS = 'http://www.w3.org/2000/svg';
+        function el(tag, attrs, text) {
+            var e = document.createElementNS(NS, tag);
+            for (var k in attrs) e.setAttribute(k, attrs[k]);
+            if (text != null) e.textContent = text;
+            return e;
+        }
+        function fmt(n) { return n.toLocaleString('en-US'); }
+
+        /* ---------- 通用分組長條圖 ---------- */
+        function groupedBars(mount, cfg) {
+            // cfg: {labels, series:[{name,color,values,opacity}], max, selected}
+            var W = 660, H = 300, padL = 8, padT = 26, padB = 34;
+            var chartH = H - padT - padB, chartW = W - padL * 2;
+            var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'chart-svg', role: 'img' });
+            var groups = cfg.labels.length, per = cfg.series.length;
+            var groupW = chartW / groups, barW = Math.min(64, (groupW - 36) / per);
+            cfg.series.forEach(function (s, si) {
+                s.values.forEach(function (v, gi) {
+                    var h = Math.max(2, (v / cfg.max) * chartH);
+                    var x = padL + gi * groupW + groupW / 2 - (barW * per) / 2 + si * barW;
+                    var y = padT + chartH - h;
+                    var dim = (cfg.selected != null && gi !== cfg.selected) ? 0.28 : (s.opacity != null ? s.opacity : 1);
+                    svg.appendChild(el('rect', { x: x, y: y, width: barW - 5, height: h, rx: 5, fill: s.color, opacity: dim }));
+                    var t = el('text', { x: x + (barW - 5) / 2, y: y - 6, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': (cfg.selected === gi ? 900 : 700), fill: '#0F2A4A', opacity: (cfg.selected != null && gi !== cfg.selected) ? 0.45 : 1 }, fmt(v));
+                    svg.appendChild(t);
+                });
+            });
+            cfg.labels.forEach(function (lab, gi) {
+                svg.appendChild(el('text', { x: padL + gi * groupW + groupW / 2, y: H - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': (cfg.selected === gi ? 900 : 500), fill: '#334155' }, lab));
+            });
+            svg.appendChild(el('line', { x1: padL, y1: padT + chartH, x2: W - padL, y2: padT + chartH, stroke: '#CBD5E1', 'stroke-width': 1.5 }));
+            // 圖例
+            var lx = padL;
+            cfg.series.forEach(function (s) {
+                svg.appendChild(el('rect', { x: lx, y: 2, width: 13, height: 13, rx: 3, fill: s.color, opacity: s.opacity != null ? s.opacity : 1 }));
+                var lt = el('text', { x: lx + 18, y: 13.5, 'font-size': 13, fill: '#334155', 'font-weight': 600 }, s.name);
+                svg.appendChild(lt);
+                lx += 18 + s.name.length * 13.5 + 26;
+            });
+            mount.innerHTML = '';
+            mount.appendChild(svg);
+        }
+
+        /* ---------- 圖 1A：人口 ---------- */
+        var popLabels = ['2023 年中', '2024 年底', '2025 年底'];
+        var popData = [
+            { name: '0–14 歲', color: '#38BDF8', values: [781700, 723800, 704100] },
+            { name: '15–24 歲', color: '#1B75BC', values: [609800, 583100, 584000] }
+        ];
+        var popReadouts = [
+            '<b>2023 年中</b>：0–14 歲 <b>781,700</b> 人；15–24 歲 <b>609,800</b> 人，按年升 6.7%，係移民回補最明顯嘅一年。',
+            '<b>2024 年底</b>：0–14 歲 <b>723,800</b> 人；15–24 歲 <b>583,100</b> 人，回補效應消退，兩組一齊回落。',
+            '<b>2025 年底</b>：0–14 歲 <b>704,100</b> 人（兩年半累跌約一成）；15–24 歲 <b>584,000</b> 人，止跌微升 0.2%。'
+        ];
+        var popSlider = document.getElementById('popYear');
+        function drawPop() {
+            var i = parseInt(popSlider.value, 10);
+            document.getElementById('popYearVal').textContent = popLabels[i];
+            groupedBars(document.getElementById('popChart'), { labels: popLabels, series: popData, max: 850000, selected: i });
+            document.getElementById('popReadout').innerHTML = popReadouts[i];
+        }
+        popSlider.addEventListener('input', drawPop);
+        drawPop();
+
+        /* ---------- 圖 1B：出生 vs 獲批 ---------- */
+        groupedBars(document.getElementById('flowChart'), {
+            labels: ['2023 年', '2024 年', '2025 年'],
+            series: [
+                { name: '全年活產嬰兒', color: '#F59E0B', values: [33232, 36723, 31053] },
+                { name: '人才受養子女獲批（2025 年為首 8 個月）', color: '#7C3AED', values: [57112, 55261, 31904] }
+            ],
+            max: 62000, selected: null
+        });
+
+        /* ---------- 圖 2：SEN 推演 ---------- */
+        var senRate = document.getElementById('senRate'), senYear = document.getElementById('senYear');
+        function drawSen() {
+            var r = parseFloat(senRate.value), y = parseInt(senYear.value, 10);
+            document.getElementById('senRateVal').textContent = r.toFixed(1) + '%';
+            document.getElementById('senYearVal').textContent = y + ' 年';
+            var v = 71000 * Math.pow(1 + r / 100, y - 2026);
+            document.getElementById('senReadout').innerHTML = '推演結果：<b>' + y + ' 年約 ' + fmt(Math.round(v / 100) * 100) + ' 人</b>（基線 71,000 人 × 年增長 ' + r.toFixed(1) + '%，複合推演至 ' + y + ' 年）。呢個係情境推演，唔係官方預測。';
+        }
+        senRate.addEventListener('input', drawSen);
+        senYear.addEventListener('input', drawSen);
+        drawSen();
+
+        /* ---------- 圖 3：精神健康橫條 ---------- */
+        (function () {
+            var rows = [
+                { name: '時間管理不滿', v: 40.7, label: '40.7%', color: '#1B75BC' },
+                { name: '學業不滿', v: 36.0, label: '36.0%', color: '#1B75BC' },
+                { name: '兒童睡眠達標（另一調查）', v: 32.0, label: '僅 32%', color: '#94A3B8' },
+                { name: '學業拖延', v: 30.0, label: '約 30%', color: '#1B75BC' },
+                { name: '中至非常嚴重抑鬱', v: 25.9, label: '25.9%', color: '#C22744' },
+                { name: '中至非常嚴重焦慮', v: 22.0, label: '22.0%', color: '#C22744' }
+            ];
+            var W = 660, rowH = 40, padL = 168, padR = 74, H = rows.length * rowH + 8;
+            var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'chart-svg', role: 'img' });
+            rows.forEach(function (r, i) {
+                var y = i * rowH + 6, bw = (r.v / 45) * (W - padL - padR);
+                svg.appendChild(el('text', { x: padL - 10, y: y + 21, 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 600, fill: '#334155' }, r.name));
+                svg.appendChild(el('rect', { x: padL, y: y + 4, width: Math.max(3, bw), height: 24, rx: 6, fill: r.color }));
+                svg.appendChild(el('text', { x: padL + bw + 9, y: y + 21, 'font-size': 14.5, 'font-weight': 900, fill: '#0F2A4A' }, r.label));
+            });
+            var m = document.getElementById('mhChart');
+            m.innerHTML = ''; m.appendChild(svg);
+        })();
+
+        /* ---------- 圖 4：虐兒 ---------- */
+        groupedBars(document.getElementById('abuseChart'), {
+            labels: ['2024 年', '2025 年（待核實）'],
+            series: [{ name: '新登記虐兒個案', color: '#B45309', values: [1504, 1354] }],
+            max: 1700, selected: null
+        });
+
+        /* ---------- 指數板跳轉 ---------- */
+        document.querySelectorAll('.idx-card').forEach(function (card) {
+            card.addEventListener('click', function () {
+                var target = document.getElementById(card.getAttribute('data-target'));
+                if (!target) return;
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.classList.add('flash');
+                setTimeout(function () { target.classList.remove('flash'); }, 1600);
+            });
+        });
+
+        window.__dataCharts = { version: 'mvp-1', charts: ['pop', 'flow', 'sen', 'mh', 'abuse'] };
+    })();
+    </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
