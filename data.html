@@ -104,9 +104,9 @@
             </button>
             <button class="idx-card" data-target="chart-sen" type="button">
                 <div class="idx-name">SEN 學生（公營普通中小學）</div>
-                <div class="idx-value">7.1<small> 萬+</small></div>
-                <div class="idx-delta">6 年增 26.7%<span class="flag-verify">待核實</span></div>
-                <div class="idx-sub">確實人數同所屬學年待核實</div>
+                <div class="idx-value">71,740</div>
+                <div class="idx-delta">▲ +5.7% <span style="color:#64748B; font-weight:500;">對 2024/25 學年</span></div>
+                <div class="idx-sub">2025/26 學年・2020/21 學年起累增 26.7%</div>
             </button>
             <button class="idx-card" data-target="chart-mh" type="button">
                 <div class="idx-name">中學生中至非常嚴重抑鬱</div>
@@ -117,8 +117,8 @@
             <button class="idx-card" data-target="chart-abuse" type="button">
                 <div class="idx-name">新登記虐兒個案</div>
                 <div class="idx-value">1,354<small> 宗</small></div>
-                <div class="idx-delta">▼ −10.0% <span style="color:#64748B; font-weight:500;">對 2024 年</span><span class="flag-verify">待核實</span></div>
-                <div class="idx-sub">2025 年・宗數跌唔等於風險跌（見圖註）</div>
+                <div class="idx-delta">▼ −10.0% <span style="color:#64748B; font-weight:500;">對 2024 年</span></div>
+                <div class="idx-sub">2025 年全年・宗數跌唔等於風險跌（見圖註）</div>
             </button>
         </div>
         <p class="board-note">箭嘴只顯示升跌方向，唔代表好壞；個別指標嘅方向含義，睇返每張圖底嘅註腳。</p>
@@ -129,14 +129,15 @@
             <p class="chart-insight">啟示：總量緩跌、組成大變——新來港兒童同青年嘅適應、學業銜接同融入支援，先係未來幾年嘅增量需求。</p>
 
             <div class="chart-box">
-                <h3>各年齡組別人口（人）</h3>
+                <h3>各年齡組別人口趨勢 2016–2026（年中，人）</h3>
                 <div id="popChart"></div>
                 <div class="slider-row">
                     <label for="popYear">年份</label>
-                    <input type="range" id="popYear" min="0" max="2" step="1" value="2" aria-label="選擇年份">
-                    <span class="slider-val" id="popYearVal">2025 年底</span>
+                    <input type="range" id="popYear" min="0" max="10" step="1" value="10" aria-label="選擇年份">
+                    <span class="slider-val" id="popYearVal">2026 年中</span>
                 </div>
                 <div class="readout" id="popReadout"></div>
+                <p class="chart-note">趨勢數字直接引自政府統計處開放數據 API（表 110-01001），2026 年 12 月 21 日擷取後寫入本頁，離線都睇到；最新年底數字（2025 年底：0–14 歲 704,100、15–24 歲 584,000）見頁首指數板。</p>
             </div>
 
             <div class="chart-box">
@@ -145,15 +146,27 @@
                 <p class="chart-note">⚠️ 口徑警告：受養子女數字係「獲批簽證／入境許可」，唔等於已抵港、更唔等於已入學；政府冇公布當中兒童嘅實際入學人數。2025 年受養子女數字只計首 8 個月，唔好同全年出生數直接相減。</p>
             </div>
 
-            <p class="chart-source">來源：政府統計處《香港的女性及男性 — 主要統計數字》2026 年版表 2.1（人口及活產數字）；立法會人力事務委員會文件 CB(1)1411/2025(01)（入境處受養人獲批數字）。前瞻參考：教育局推算在港 6 歲適齡人口 2026 年約 47,000 人，2035 年約 38,300 人（2026 年 3 月口徑）。</p>
+            <div class="chart-box">
+                <h3>活產嬰兒數目趨勢 2016–2025（千人）</h3>
+                <div id="birthChart"></div>
+                <p class="chart-note">數字引自政府統計處開放數據 API 表 115-01011（生命事件），以千人為單位；2023–2025 年實數為 33,232／36,723／31,053 人，同上圖一致。十年間出生數大致減半，係兒童人口萎縮嘅源頭。</p>
+            </div>
+
+            <p class="chart-source">來源：政府統計處開放數據 API 表 110-01001（按性別及年齡組別劃分的人口）及表 115-01011（生命事件・活產嬰兒數目），2026 年 12 月 21 日擷取；年底數字另見《香港的女性及男性 — 主要統計數字》2026 年版表 2.1，兩者一致。受養人獲批數字：立法會人力事務委員會文件 CB(1)1411/2025(01)（入境處數字）。前瞻參考：教育局推算在港 6 歲適齡人口 2026 年約 47,000 人，2035 年約 38,300 人（2026 年 3 月口徑）。</p>
         </section>
 
         <!-- ===== 圖 2：SEN ===== -->
         <section class="chart-section" id="chart-sen">
-            <h2>SEN 學生：人數創新高<span class="flag-verify">基線待核實</span></h2>
+            <h2>SEN 學生：人數創新高</h2>
             <p class="chart-insight">啟示：SEN 需求持續上升，融合教育、駐校支援同個案容量規劃要預留彈性。</p>
 
-            <div class="readout">公營普通中小學 SEN 學生人數<strong>突破 71,000 人</strong>（約數，6 年增 26.7%）；確實人數、所屬學年同增幅起訖年份<strong>待核實</strong>，逐年趨勢實數待補充，所以下面只做情境推演，唔當實際數據睇。</div>
+            <div class="readout">公營普通中小學 SEN 學生人數 <strong>71,740 人</strong>（2025/26 學年），較 2020/21 學年嘅 56,640 人累增 <strong>26.7%</strong>，逐年實數見下圖；再下面嘅情境推演只作規劃討論，唔係官方預測。</div>
+
+            <div class="chart-box">
+                <h3>SEN 學生人數趨勢（學年，人）</h3>
+                <div id="senChart"></div>
+                <p class="chart-note">2025/26 學年分級：小學 33,820 人、中學 37,920 人，中學佔過半。</p>
+            </div>
 
             <div class="chart-box">
                 <h3>情境推演（唔係官方預測）：如果 SEN 人數按以下年增長率延續</h3>
@@ -168,14 +181,14 @@
                     <span class="slider-val" id="senYearVal">2030 年</span>
                 </div>
                 <div class="readout" id="senReadout"></div>
-                <p class="chart-note">推演基線 71,000 人（口徑待核實）；預設增長率 4.0% 來自「6 年增 26.7%」嘅年均複合換算，同屬待核實數字，只作規劃討論起點。</p>
+                <p class="chart-note">推演基線 71,740 人（2025/26 學年實數）；預設增長率 4.0% 來自「2020/21 至 2025/26 學年累增 26.7%」嘅年均複合換算，只作規劃討論起點。</p>
             </div>
 
             <div class="fact-chips">
-                <span class="fact-chip">患精神病中學生 <b>1,580 人</b>（急增 1.4 倍）<span class="flag-verify">學年及基期待核實</span></span>
+                <span class="fact-chip">患精神病中學生 <b>1,580 人</b>（2025/26 學年；2020/21 學年得 660 人，約增 1.4 倍）</span>
             </div>
 
-            <p class="chart-source">來源：教育局學生人數統計（經美孚青少年綜合服務中心 2026/27 策略規劃報告引用，原始表冊口徑待核實）。</p>
+            <p class="chart-source">來源：教育局「在公營普通中學和小學就讀而有特殊教育需要的學生人數」數據集（經資料一線通 data.gov.hk 發布，CSV 原始檔），2026 年 12 月 21 日擷取；數字為有關學年 9 月中情況。</p>
         </section>
 
         <!-- ===== 圖 3：精神健康 ===== -->
@@ -200,7 +213,7 @@
             <div class="chart-box">
                 <h3>新登記虐兒個案（宗）</h3>
                 <div id="abuseChart"></div>
-                <p class="chart-note">⚠️ 2025 年 1,354 宗屬全年定階段統計、原文未有說明，標待核實。個案宗數受舉報意識、執法同登記口徑影響，升跌唔可以直接解讀為實際風險升跌——2026 年 1 月 20 日《強制舉報虐待兒童條例》生效後，登記數字可能因舉報增加而上升，屬制度變化，唔一定係風險惡化。</p>
+                <p class="chart-note">2025 年 1,354 宗為全年數字（社署保護兒童資料系統，經資料一線通發布）。個案宗數受舉報意識、執法同登記口徑影響，升跌唔可以直接解讀為實際風險升跌——2026 年 1 月 20 日《強制舉報虐待兒童條例》生效後，登記數字可能因舉報增加而上升，屬制度變化，唔一定係風險惡化。</p>
             </div>
 
             <div class="fact-chips">
@@ -209,15 +222,18 @@
                 <span class="fact-chip">《強制舉報虐待兒童條例》<b>2026 年 1 月 20 日</b>生效，涵蓋 <b>25 類</b>指明專業人員</span>
             </div>
 
-            <p class="chart-source">來源：社會福利署保護兒童資料系統數字（經美孚青少年綜合服務中心 2026/27 策略規劃報告引用）；年齡及成因分布為社署與防止虐待兒童會資料合併標示；條例資料：勞工及福利局／社會福利署。</p>
+            <p class="chart-source">來源：社會福利署「新登記保護兒童個案統計數字」數據集（保護兒童資料系統，經資料一線通 data.gov.hk 發布，CSV 原始檔），2026 年 12 月 21 日擷取；年齡及成因分布為社署與防止虐待兒童會資料合併標示（經美孚青少年綜合服務中心 2026/27 策略規劃報告引用）；條例資料：勞工及福利局／社會福利署。</p>
         </section>
 
-        <p class="verify-note">本頁數字全部來自官方或界別機構公布，逐項標明來源同核實狀態；標「待核實」嘅數字，引用前請查返原文。<br>最後核實：2026 年 12 月 21 日・有新公布先更新，唔為更新而更新。</p>
+        <p class="verify-note">本頁數字全部來自官方或界別機構公布，逐項標明來源；人口、出生、SEN 同虐兒數字已對照官方原始數據（統計處開放數據 API／資料一線通）逐項核實。<br>最後核實：2026 年 12 月 21 日・有新公布先更新，唔為更新而更新。</p>
 
     </main>
 
     <pui-kei-footer></pui-kei-footer>
 
+    <script type="application/json" id="puikei-api-data">
+{"retrieved":"2026-12-21","sources":{"population":{"provider":"政府統計處開放數據 API","table":"110-01001","title":"按性別及年齡組別劃分的人口","endpoint":"https://www.censtatd.gov.hk/api/get.php?id=110-01001&lang=tc&full_series=1"},"births":{"provider":"政府統計處開放數據 API","table":"115-01011","title":"生命事件","endpoint":"https://www.censtatd.gov.hk/api/get.php?id=115-01011&lang=tc&full_series=1"}},"population":{"basis":"年中人口（包括外籍家庭傭工）","years":[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"age0_14":[830500,838300,847700,852500,835900,807800,774100,781700,750800,714800,688400],"age15_24":[786000,750800,718000,679400,636300,591100,571700,609800,596800,578800,584000]},"births":{"unit":"千人","years":[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"values_k":[60.9,56.5,53.7,52.9,43,37,32.5,33.2,36.7,31.1]}}
+    </script>
     <script>
     (function () {
         var NS = 'http://www.w3.org/2000/svg';
@@ -264,23 +280,61 @@
             mount.appendChild(svg);
         }
 
-        /* ---------- 圖 1A：人口 ---------- */
-        var popLabels = ['2023 年中', '2024 年底', '2025 年底'];
+        /* ---------- 通用趨勢線圖 ---------- */
+        function lineChart(mount, cfg) {
+            var W = 660, H = 300, padL = 16, padR = 16, padT = 30, padB = 34;
+            var chartW = W - padL - padR, chartH = H - padT - padB;
+            var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'chart-svg', role: 'img' });
+            function X(i) { return padL + (cfg.labels.length === 1 ? chartW / 2 : (i / (cfg.labels.length - 1)) * chartW); }
+            function Y(v) { return padT + chartH - ((v - cfg.min) / (cfg.max - cfg.min)) * chartH; }
+            for (var g = 0; g <= 4; g++) {
+                var gv = cfg.min + (cfg.max - cfg.min) * g / 4, gy = Y(gv);
+                svg.appendChild(el('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, stroke: '#E2E8F0', 'stroke-width': 1 }));
+                svg.appendChild(el('text', { x: padL + 2, y: gy - 4, 'font-size': 11, fill: '#94A3B8' }, fmt(Math.round(gv / 1000)) + 'k'));
+            }
+            cfg.series.forEach(function (s) {
+                var pts = s.values.map(function (v, i) { return X(i) + ',' + Y(v); }).join(' ');
+                svg.appendChild(el('polyline', { points: pts, fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+                s.values.forEach(function (v, i) {
+                    var sel = (cfg.selected === i);
+                    svg.appendChild(el('circle', { cx: X(i), cy: Y(v), r: sel ? 6 : 3.5, fill: s.color, stroke: '#fff', 'stroke-width': sel ? 2 : 1 }));
+                    if (sel) svg.appendChild(el('text', { x: X(i), y: Y(v) - 12, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 900, fill: '#0F2A4A' }, fmt(v)));
+                });
+            });
+            cfg.labels.forEach(function (lab, i) {
+                svg.appendChild(el('text', { x: X(i), y: H - 12, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': (cfg.selected === i ? 900 : 500), fill: '#334155' }, lab));
+            });
+            var lx = padL;
+            cfg.series.forEach(function (s) {
+                svg.appendChild(el('rect', { x: lx, y: 2, width: 13, height: 13, rx: 3, fill: s.color }));
+                svg.appendChild(el('text', { x: lx + 18, y: 13.5, 'font-size': 13, fill: '#334155', 'font-weight': 600 }, s.name));
+                lx += 18 + s.name.length * 13.5 + 26;
+            });
+            mount.innerHTML = '';
+            mount.appendChild(svg);
+        }
+
+        /* ---------- 圖 1A：人口（統計處 API 表 110-01001） ---------- */
+        var API = JSON.parse(document.getElementById('puikei-api-data').textContent);
+        var popYears = API.population.years;
         var popData = [
-            { name: '0–14 歲', color: '#38BDF8', values: [781700, 723800, 704100] },
-            { name: '15–24 歲', color: '#1B75BC', values: [609800, 583100, 584000] }
-        ];
-        var popReadouts = [
-            '<b>2023 年中</b>：0–14 歲 <b>781,700</b> 人；15–24 歲 <b>609,800</b> 人，按年升 6.7%，係移民回補最明顯嘅一年。',
-            '<b>2024 年底</b>：0–14 歲 <b>723,800</b> 人；15–24 歲 <b>583,100</b> 人，回補效應消退，兩組一齊回落。',
-            '<b>2025 年底</b>：0–14 歲 <b>704,100</b> 人（兩年半累跌約一成）；15–24 歲 <b>584,000</b> 人，止跌微升 0.2%。'
+            { name: '0–14 歲', color: '#38BDF8', values: API.population.age0_14 },
+            { name: '15–24 歲', color: '#1B75BC', values: API.population.age15_24 }
         ];
         var popSlider = document.getElementById('popYear');
+        function pctTxt(v) { return (v >= 0 ? '▲ +' : '▼ ') + v.toFixed(1) + '%'; }
         function drawPop() {
             var i = parseInt(popSlider.value, 10);
-            document.getElementById('popYearVal').textContent = popLabels[i];
-            groupedBars(document.getElementById('popChart'), { labels: popLabels, series: popData, max: 850000, selected: i });
-            document.getElementById('popReadout').innerHTML = popReadouts[i];
+            var y = popYears[i], a = popData[0].values[i], b = popData[1].values[i];
+            document.getElementById('popYearVal').textContent = y + ' 年中';
+            lineChart(document.getElementById('popChart'), { labels: popYears.map(function (yy) { return String(yy); }), series: popData, min: 500000, max: 900000, selected: i });
+            var txt = '<b>' + y + ' 年中</b>：0–14 歲 <b>' + fmt(a) + '</b> 人；15–24 歲 <b>' + fmt(b) + '</b> 人。';
+            if (i > 0) {
+                txt += '按年：0–14 歲 ' + pctTxt((a / popData[0].values[i - 1] - 1) * 100) + '；15–24 歲 ' + pctTxt((b / popData[1].values[i - 1] - 1) * 100) + '。';
+            }
+            if (y === 2023) txt += '係移民回補最明顯嘅一年。';
+            if (y === 2026) txt += '最新年中數字：兒童組跌穿 69 萬，青年組大致止跌。';
+            document.getElementById('popReadout').innerHTML = txt;
         }
         popSlider.addEventListener('input', drawPop);
         drawPop();
@@ -295,14 +349,28 @@
             max: 62000, selected: null
         });
 
+        /* ---------- 圖 1C：出生趨勢（統計處 API 表 115-01011） ---------- */
+        groupedBars(document.getElementById('birthChart'), {
+            labels: API.births.years.map(function (y) { return y + ' 年'; }),
+            series: [{ name: '活產嬰兒（千人）', color: '#F59E0B', values: API.births.values_k }],
+            max: 70, selected: null
+        });
+
+        /* ---------- 圖 2A：SEN 趨勢（教育局 data.gov.hk 數據集） ---------- */
+        groupedBars(document.getElementById('senChart'), {
+            labels: ['2020/21', '2021/22', '2022/23', '2023/24', '2024/25', '2025/26'],
+            series: [{ name: 'SEN 學生總數', color: '#1B75BC', values: [56640, 58890, 60960, 64220, 67870, 71740] }],
+            max: 80000, selected: null
+        });
+
         /* ---------- 圖 2：SEN 推演 ---------- */
         var senRate = document.getElementById('senRate'), senYear = document.getElementById('senYear');
         function drawSen() {
             var r = parseFloat(senRate.value), y = parseInt(senYear.value, 10);
             document.getElementById('senRateVal').textContent = r.toFixed(1) + '%';
             document.getElementById('senYearVal').textContent = y + ' 年';
-            var v = 71000 * Math.pow(1 + r / 100, y - 2026);
-            document.getElementById('senReadout').innerHTML = '推演結果：<b>' + y + ' 年約 ' + fmt(Math.round(v / 100) * 100) + ' 人</b>（基線 71,000 人 × 年增長 ' + r.toFixed(1) + '%，複合推演至 ' + y + ' 年）。呢個係情境推演，唔係官方預測。';
+            var v = 71740 * Math.pow(1 + r / 100, y - 2026);
+            document.getElementById('senReadout').innerHTML = '推演結果：<b>' + y + ' 年約 ' + fmt(Math.round(v / 100) * 100) + ' 人</b>（基線 71,740 人 × 年增長 ' + r.toFixed(1) + '%，複合推演至 ' + y + ' 年）。呢個係情境推演，唔係官方預測。';
         }
         senRate.addEventListener('input', drawSen);
         senYear.addEventListener('input', drawSen);
@@ -332,8 +400,8 @@
 
         /* ---------- 圖 4：虐兒 ---------- */
         groupedBars(document.getElementById('abuseChart'), {
-            labels: ['2024 年', '2025 年（待核實）'],
-            series: [{ name: '新登記虐兒個案', color: '#B45309', values: [1504, 1354] }],
+            labels: ['2016 年', '2017 年', '2018 年', '2019 年', '2020 年', '2021 年', '2022 年', '2023 年', '2024 年', '2025 年'],
+            series: [{ name: '新登記虐兒個案', color: '#B45309', values: [892, 947, 1064, 1006, 940, 1367, 1439, 1457, 1504, 1354] }],
             max: 1700, selected: null
         });
 
@@ -348,7 +416,7 @@
             });
         });
 
-        window.__dataCharts = { version: 'mvp-1', charts: ['pop', 'flow', 'sen', 'mh', 'abuse'] };
+        window.__dataCharts = { version: 'mvp-2', charts: ['pop', 'flow', 'births', 'senTrend', 'sen', 'mh', 'abuse'], apiTables: ['110-01001', '115-01011'] };
     })();
     </script>
 <script>
