@@ -25,7 +25,9 @@
         @keyframes pkPulse { 0%{opacity:1} 50%{opacity:.35} 100%{opacity:1} }
         .ticker-strip .t-title { font-weight:900; font-size:1.05rem; letter-spacing:.5px; }
         .ticker-strip .t-updated { margin-left:auto; font-size:.85rem; color:#BCD6F5; text-align:right; }
-        .board-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:12px; margin-bottom:10px; }
+        .board-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:10px; }
+        @media (max-width:860px){ .board-grid{grid-template-columns:repeat(2,1fr)} }
+        @media (max-width:480px){ .board-grid{grid-template-columns:1fr} }
         .idx-card { background:#fff; border:1px solid #E2E8F0; border-top:4px solid #1B75BC; border-radius:14px; padding:14px 14px 12px; cursor:pointer; text-align:left; font-family:inherit; width:100%; transition:transform .15s, box-shadow .15s; }
         .idx-card:hover, .idx-card:focus-visible { transform:translateY(-2px); box-shadow:0 10px 24px rgba(27,117,188,.18); outline:none; }
         .idx-card .idx-name { font-size:.92rem; font-weight:700; color:#334155; line-height:1.35; min-height:2.4em; }
