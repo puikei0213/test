@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV 中文亂碼急救器 | 配記</title>
+<meta name="description" content="網上報名表匯出嘅 CSV 喺 Excel 開變亂碼？拖入檔案，本機偵測編碼（UTF-8／Big5／GBK），預覽頭 10 行，一鍵匯出帶 BOM 嘅 UTF-8 CSV，Excel 開中文即刻正常。全部本機處理，零上傳。">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="widget-shell.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#EFF6FF;color:#0F172A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;padding:92px 16px 48px}
+.wrap{max-width:820px;margin:0 auto}
+h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1px}
+.page-sub{color:#475569;margin:0 0 20px;font-size:1.02rem;text-align:center;line-height:1.6}
+.panel{background:#fff;border:2px solid #DBEAFE;border-radius:18px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:1.05rem;margin:0 0 10px;color:#1D4ED8;letter-spacing:1px}
+.drop{border:2px dashed #93C5FD;border-radius:14px;padding:28px 14px;text-align:center;color:#475569;font-size:1.05rem;background:#F8FAFC;cursor:pointer;line-height:1.7}
+.drop.over{background:#DBEAFE;border-color:#2563EB;color:#1D4ED8;font-weight:700}
+.drop b{color:#1D4ED8;font-size:1.15rem}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.big-btn{flex:1;min-width:180px;border:none;padding:16px;border-radius:14px;font-size:1.2rem;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.big-btn:active{transform:scale(.97)}
+.big-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-go{background:linear-gradient(135deg,#1D4ED8,#38BDF8);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.3)}
+.btn-ghost{background:#F1F5F9;color:#334155;border:2px solid #E2E8F0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.stat{flex:1;min-width:110px;background:#fff;border:2px solid #DBEAFE;border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:#1D4ED8;word-break:break-all}
+.stat span{font-size:.9rem;color:#64748B}
+.enc-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.enc-row label{font-weight:800;color:#334155}
+.enc-row select{flex:1;min-width:200px;padding:12px;font-size:1.05rem;border:2px solid #CBD5E1;border-radius:12px;font-family:inherit;color:#0F172A;background:#fff}
+.enc-row select:focus{outline:none;border-color:#2563EB}
+.tbl-wrap{overflow-x:auto;background:#fff;border:2px solid #E2E8F0;border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:.98rem;line-height:1.5}
+th,td{border-bottom:1px solid #F1F5F9;border-right:1px solid #F1F5F9;padding:8px 10px;text-align:left;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+th{background:#EFF6FF;color:#1D4ED8;font-weight:900}
+tr:last-child td{border-bottom:none}
+.hint{color:#64748B;font-size:.95rem;text-align:center;margin-top:16px;line-height:1.7}
+.hidden{display:none!important}
+@media print{.no-print{display:none!important}body{padding-top:16px}}
+</style>
+</head>
+<body>
+<nav class="pk-topbar no-print">
+<a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+<button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+</nav>
+
+<div class="wrap">
+<h1 class="page-title">CSV 中文亂碼急救器</h1>
+<p class="page-sub">報名表匯出嘅 CSV 喺 Excel 開變晒亂碼？拖入檔案，自動偵測編碼<br>一鍵匯出 Excel 開到中文嘅版本，名單唔使離開呢部機</p>
+
+<div class="panel no-print">
+<h2>① 揀 CSV 檔（或者拖入嚟）</h2>
+<div class="drop" id="drop">📂 <b>將 .csv 檔拖嚟呢度，或者撳呢度揀檔</b><br>檔案只會喺呢部機讀，唔會上傳</div>
+<input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" class="hidden">
+<div class="row-btns">
+<button class="big-btn btn-ghost" id="fileBtn">📂 揀檔案</button>
+<button class="big-btn btn-ghost" id="clearBtn">清除</button>
+</div>
+</div>
+
+<div id="result" class="hidden">
+<div class="stats">
+<div class="stat"><b id="stEnc">—</b><span>偵測到嘅編碼</span></div>
+<div class="stat"><b id="stRows">0</b><span>總行數</span></div>
+<div class="stat"><b id="stFile">—</b><span>檔案</span></div>
+</div>
+<div class="panel no-print">
+<h2>② 睇預覽，唔對路就自己揀編碼</h2>
+<div class="enc-row">
+<label for="encSel">來源編碼：</label>
+<select id="encSel">
+<option value="auto">自動偵測</option>
+<option value="utf-8">UTF-8</option>
+<option value="big5">Big5（繁體，舊系統常見）</option>
+<option value="gbk">GBK（簡體）</option>
+<option value="utf-16le">UTF-16 LE（Excel 有時會出呢種）</option>
+<option value="utf-16be">UTF-16 BE</option>
+</select>
+</div>
+<p class="hint" style="text-align:left;margin:0">下面係頭 10 行預覽：中文顯示正常就撳下面匯出；如果仲係亂碼，試下改上面個編碼再睇。</p>
+</div>
+<div class="tbl-wrap"><table id="preview"></table></div>
+<div class="row-btns no-print">
+<button class="big-btn btn-go" id="exportBtn">⬇ 匯出修好嘅 CSV</button>
+</div>
+<p class="hint" id="exportHint"></p>
+</div>
+
+<p class="hint">全部喺呢部裝置處理，唔上傳、唔儲存，離線都用得。<br>匯出嘅檔案會加返 UTF-8 BOM，Excel 雙擊開就識認中文。</p>
+</div>
+
+<div class="pk-modal-overlay no-print" id="infoModal">
+<div class="pk-modal-content">
+<h2>📖 說明書</h2>
+<p><strong>點用：</strong>將亂碼嘅 CSV 檔拖入嚟（或者撳「揀檔案」），睇預覽入面嘅中文正唔正常，正常就撳「匯出修好嘅 CSV」，用新檔案喺 Excel 開。</p>
+<ul>
+<li><strong>點解會亂碼：</strong>唔少網上系統匯出嘅 CSV 冇加 BOM 標記，Excel 雙擊開嗰陣估錯編碼，中文就會變亂碼；亦有舊系統出 Big5 編碼，同樣開唔到。</li>
+<li><strong>自動偵測：</strong>會試讀 UTF-8、Big5、GBK 同 UTF-16，揀最似樣嗰個，預覽俾你核對。</li>
+<li><strong>手動揀編碼：</strong>預覽仲係亂碼嗰陣，喺「來源編碼」逐個試，睇到中文正常為止，唔使改原檔。</li>
+<li><strong>匯出：</strong>新檔案內容同原檔一模一樣，只係轉做 UTF-8 加 BOM，Excel 開中文即刻正常；原檔唔會被改動。</li>
+<li><strong>私隱：</strong>全部本機處理，唔上傳、唔儲存，離線可用。名單有個人資料，匯出後記得跟返中心指引存放。</li>
+</ul>
+<button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+</div>
+</div>
+
+<script>
+function toggleInfo(show){document.getElementById('infoModal').classList.toggle('show',!!show);}
+document.getElementById('infoModal').addEventListener('click',function(e){if(e.target===this)toggleInfo(false);});
+
+var ENCODINGS=['utf-8','big5','gbk','utf-16le','utf-16be'];
+var ENC_LABEL={'utf-8':'UTF-8','utf-8-bom':'UTF-8（連 BOM）','big5':'Big5','gbk':'GBK','utf-16le':'UTF-16 LE','utf-16be':'UTF-16 BE'};
+
+function bomEncoding(bytes){
+ if(bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF)return 'utf-8-bom';
+ if(bytes.length>=2&&bytes[0]===0xFF&&bytes[1]===0xFE)return 'utf-16le';
+ if(bytes.length>=2&&bytes[0]===0xFE&&bytes[1]===0xFF)return 'utf-16be';
+ return null;
+}
+function decodeWith(bytes,enc){
+ var label=enc==='utf-8-bom'?'utf-8':enc;
+ return new TextDecoder(label).decode(bytes);
+}
+function scoreText(text){
+ // 愈多中日韓字愈好；出現 �（解碼失敗字元）就重罰
+ var cjk=0,bad=0,i,ch;
+ for(i=0;i<text.length;i++){
+  ch=text.charCodeAt(i);
+  if(ch===0xFFFD)bad++;
+  else if((ch>=0x4E00&&ch<=0x9FFF)||(ch>=0x3400&&ch<=0x4DBF)||(ch>=0xF900&&ch<=0xFAFF))cjk++;
+ }
+ return cjk-bad*20;
+}
+function detectEncoding(bytes){
+ var bom=bomEncoding(bytes);
+ if(bom)return bom;
+ var best='utf-8',bestScore=-Infinity;
+ ENCODINGS.forEach(function(enc){
+  var text;
+  try{text=new TextDecoder(enc,{fatal:true}).decode(bytes);}
+  catch(e){return;}
+  var s=scoreText(text);
+  if(s>bestScore){bestScore=s;best=enc;}
+ });
+ return best;
+}
+function parseCSV(text){
+ var rows=[],row=[],cell='',inQ=false,i,c;
+ var s=String(text||'').replace(/^\ufeff/,'');
+ for(i=0;i<s.length;i++){
+  c=s[i];
+  if(inQ){
+   if(c==='"'){if(s[i+1]==='"'){cell+='"';i++;}else inQ=false;}
+   else cell+=c;
+  }else if(c==='"'){inQ=true;}
+  else if(c===','){row.push(cell);cell='';}
+  else if(c==='\n'){row.push(cell);cell='';rows.push(row);row=[];}
+  else if(c==='\r'){/* skip, \n 跟住嚟 */}
+  else cell+=c;
+ }
+ if(cell!==''||row.length){row.push(cell);rows.push(row);}
+ return rows.filter(function(r){return !(r.length===1&&r[0]==='');});
+}
+function buildExport(text){
+ return '\ufeff'+String(text||'').replace(/^\ufeff/,'');
+}
+
+var state={bytes:null,name:'',detected:null,text:'',rows:[]};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function refresh(){
+ if(!state.bytes)return;
+ var sel=document.getElementById('encSel').value;
+ var enc=sel==='auto'?state.detected:sel;
+ var text;
+ try{text=decodeWith(state.bytes,enc);}
+ catch(e){text=new TextDecoder(enc==='utf-8-bom'?'utf-8':enc).decode(state.bytes);}
+ state.text=text;
+ state.rows=parseCSV(text);
+ document.getElementById('stEnc').textContent=ENC_LABEL[state.detected]||state.detected;
+ document.getElementById('stRows').textContent=state.rows.length;
+ document.getElementById('stFile').textContent=state.name;
+ var head=state.rows.slice(0,10);
+ var html='';
+ head.forEach(function(r,ri){
+  html+='<tr>'+r.map(function(cell){
+   return ri===0?'<th>'+esc(cell)+'</th>':'<td>'+esc(cell)+'</td>';
+  }).join('')+'</tr>';
+ });
+ if(!head.length)html='<tr><td>（檔案冇內容）</td></tr>';
+ document.getElementById('preview').innerHTML=html;
+ document.getElementById('exportHint').textContent='';
+ document.getElementById('result').classList.remove('hidden');
+}
+function loadBytes(buf,name){
+ state.bytes=new Uint8Array(buf);
+ state.name=name||'';
+ state.detected=detectEncoding(state.bytes);
+ document.getElementById('encSel').value='auto';
+ refresh();
+}
+function readFile(f){
+ var r=new FileReader();
+ r.onload=function(){loadBytes(r.result,f.name);};
+ r.readAsArrayBuffer(f);
+}
+var fileInput=document.getElementById('file');
+document.getElementById('fileBtn').onclick=function(){fileInput.click();};
+fileInput.addEventListener('change',function(){if(fileInput.files[0])readFile(fileInput.files[0]);});
+var drop=document.getElementById('drop');
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)readFile(f);});
+drop.addEventListener('click',function(){fileInput.click();});
+document.getElementById('encSel').addEventListener('change',refresh);
+document.getElementById('clearBtn').onclick=function(){
+ state={bytes:null,name:'',detected:null,text:'',rows:[]};
+ fileInput.value='';
+ document.getElementById('result').classList.add('hidden');
+};
+document.getElementById('exportBtn').onclick=function(){
+ if(!state.bytes)return;
+ var blob=new Blob([buildExport(state.text)],{type:'text/csv;charset=utf-8'});
+ var base=(state.name||'list').replace(/\.csv$/i,'').replace(/\.txt$/i,'');
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=base+'-utf8.csv';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ document.getElementById('exportHint').textContent='已匯出 '+base+'-utf8.csv，用 Excel 開就睇到正常中文。';
+};
+
+window.__csvFixer={
+ detect:detectEncoding,
+ decode:decodeWith,
+ parse:parseCSV,
+ buildExport:buildExport,
+ loadBytes:loadBytes,
+ getState:function(){return state;}
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+</script>
+</body>
+</html>

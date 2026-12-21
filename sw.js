@@ -183,6 +183,8 @@ const CORE = [
   "./widgets/photo-scrubber.html",
   "./widgets/pdf-merge.html",
   "./widgets/now-next-board.html",
+  "./widgets/phone-list-cleaner.html",
+  "./widgets/csv-encoding-fixer.html",
   "./widgets/whatsapp.html",
   "./widgets/whiteboard.html",
   "./widgets/worry-shredder.html",
