@@ -40,7 +40,7 @@ h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1
 .sym{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;font-size:.95rem}
 .hint{color:#64748B;font-size:.95rem;line-height:1.7}
 .chart-wrap{overflow:auto;background:#fff;border:2px solid #E2E8F0;border-radius:14px;padding:10px;text-align:center}
-.chart-wrap svg{max-width:none}
+.chart-wrap svg{max-width:100%;height:auto}
 .row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .row-btns .big-btn{flex:1;min-width:150px}
 .empty-note{color:#94A3B8;text-align:center;padding:26px 10px;line-height:1.8}
@@ -371,50 +371,212 @@ function shapeSVG(p,x,y){
  }
  return s;
 }
-function emoPath(a,b,type){
- var dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy);
- if(len<1)len=1;
- var ux=dx/len,uy=dy/len,trim=SYM/2+4;
- var x1=a.x+ux*trim,y1=a.y+uy*trim,x2=b.x-ux*trim,y2=b.y-uy*trim;
- var px=-uy,py=ux,s='',col='#0F172A';
- function pt(t,off){return (x1+(x2-x1)*t+px*off).toFixed(1)+','+(y1+(y2-y1)*t+py*off).toFixed(1);}
+function segBox(x1,y1,x2,y2,b){
+ // 線段同 AABB 相交測試（slab method）
+ var dx=x2-x1,dy=y2-y1,t0=0,t1=1;
+ var axes=[[x1,dx,b.x1,b.x2],[y1,dy,b.y1,b.y2]];
+ for(var i=0;i<2;i++){
+  var p=axes[i][0],d=axes[i][1],mn=axes[i][2],mx=axes[i][3];
+  if(Math.abs(d)<1e-9){if(p<mn||p>mx)return false;}
+  else{
+   var ta=(mn-p)/d,tb=(mx-p)/d;
+   var lo=Math.min(ta,tb),hi=Math.max(ta,tb);
+   if(lo>t0)t0=lo;if(hi<t1)t1=hi;
+   if(t0>t1)return false;
+  }
+ }
+ return true;
+}
+function pathHits(pts,boxes){
+ for(var i=0;i<pts.length-1;i++)
+  for(var j=0;j<boxes.length;j++)
+   if(segBox(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],boxes[j]))return true;
+ return false;
+}
+function emoObstacles(st,pos,Aid,Bid){
+ // 障礙物：每位成員符號下方成個標籤欄（姓名＋年份，連緩衝）、上方標籤 pill、其他成員嘅符號
+ var obs=[];
+ st.persons.forEach(function(p){
+  var q=pos[p.id];if(!q)return;
+  var nm=displayName(st,p),hw=Math.max(48,nm.length*8.5+8);
+  obs.push({x1:q.x-hw,y1:q.y+34,x2:q.x+hw,y2:q.y+76});
+  if(p.tag){var tw=p.tag.length*15+18;obs.push({x1:q.x-tw/2-3,y1:q.y-63,x2:q.x+tw/2+3,y2:q.y-35});}
+  if(p.id!==Aid&&p.id!==Bid)
+   obs.push({x1:q.x-SYM/2-9,y1:q.y-SYM/2-9,x2:q.x+SYM/2+9,y2:q.y+SYM/2+9});
+ });
+ return obs;
+}
+function emoCandidates(A,B){
+ var half=SYM/2,cands=[];
+ var dx=B.x-A.x,dy=B.y-A.y,len=Math.sqrt(dx*dx+dy*dy)||1;
+ var ux=dx/len,uy=dy/len,trim=half+4;
+ cands.push([[A.x+ux*trim,A.y+uy*trim],[B.x-ux*trim,B.y-uy*trim]]);
+ if(dy>30){
+  [B.x+54,B.x-54,A.x+54,A.x-54].forEach(function(gx){
+   cands.push([[A.x,A.y+half],[A.x,A.y+32],[gx,A.y+32],[gx,B.y-34],[B.x,B.y-34],[B.x,B.y-half]]);
+  });
+  [Math.max(A.x,B.x)+54,Math.min(A.x,B.x)-54].forEach(function(gx){
+   var sxA=gx>A.x?1:-1,sxB=gx>B.x?1:-1;
+   cands.push([[A.x+sxA*half,A.y],[gx,A.y],[gx,B.y],[B.x+sxB*half,B.y]]);
+  });
+  [A.x+54,A.x-54].forEach(function(gx){
+   cands.push([[A.x,A.y+half],[A.x,A.y+32],[gx,A.y+32],[gx,A.y+84],[B.x,A.y+84],[B.x,B.y-34],[B.x,B.y-half]]);
+  });
+ }else if(dy<-30){
+  var rev=emoCandidates(B,A);
+  for(var i=1;i<rev.length;i++)cands.push(rev[i].slice().reverse());
+ }else{
+  var topY=Math.min(A.y,B.y)-72;
+  cands.push([[A.x,A.y-half],[A.x,topY],[B.x,topY],[B.x,B.y-half]]);
+  var botY=Math.max(A.y,B.y)+88;
+  [54,-54].forEach(function(off){
+   cands.push([[A.x,A.y+half],[A.x,A.y+32],[A.x+off,A.y+32],[A.x+off,botY],[B.x+off,botY],[B.x+off,B.y+32],[B.x,B.y+32],[B.x,B.y+half]]);
+  });
+ }
+ return cands;
+}
+function glyphBoxes(st,p,q){
+ // 文字實際字形盒（比標籤欄窄）：姓名／年份字形＋標籤 pill
+ var bs=[];
+ var nm=displayName(st,p),nw=nm.length*16.5+6;
+ bs.push({x1:q.x-nw/2,y1:q.y+37,x2:q.x+nw/2,y2:q.y+54});
+ var yrs=(p.birth||'')+(p.death?'–'+p.death:'');
+ if(yrs){var yw=yrs.length*7.3+6;bs.push({x1:q.x-yw/2,y1:q.y+58,x2:q.x+yw/2,y2:q.y+72});}
+ if(p.tag){var tw=p.tag.length*15+18;bs.push({x1:q.x-tw/2-2,y1:q.y-62,x2:q.x+tw/2+2,y2:q.y-36});}
+ return bs;
+}
+function pointSegDist(px,py,x1,y1,x2,y2){
+ var dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy;
+ var t=l2?((px-x1)*dx+(py-y1)*dy)/l2:0;if(t<0)t=0;if(t>1)t=1;
+ var cx=x1+dx*t,cy=y1+dy*t;
+ return Math.sqrt((px-cx)*(px-cx)+(py-cy)*(py-cy));
+}
+function pointBoxDist(px,py,b){
+ var dx=Math.max(b.x1-px,0,px-b.x2),dy=Math.max(b.y1-py,0,py-b.y2);
+ return Math.sqrt(dx*dx+dy*dy);
+}
+function segBoxDist(x1,y1,x2,y2,b){
+ if(segBox(x1,y1,x2,y2,b))return 0;
+ return Math.min(
+  pointSegDist(b.x1,b.y1,x1,y1,x2,y2),pointSegDist(b.x2,b.y1,x1,y1,x2,y2),
+  pointSegDist(b.x1,b.y2,x1,y1,x2,y2),pointSegDist(b.x2,b.y2,x1,y1,x2,y2),
+  pointBoxDist(x1,y1,b),pointBoxDist(x2,y2,b));
+}
+function emoRoute(st,pos,e){
+ var A=pos[e.a],B=pos[e.b];if(!A||!B)return null;
+ var cands=emoCandidates(A,B),straight=cands[0];
+ // 直線優先：唔撞其他符號、而且同所有字形／標籤保持至少 5px 距離就用直線（最自然）
+ var hard=[],soft=[];
+ st.persons.forEach(function(p){
+  var q=pos[p.id];if(!q)return;
+  glyphBoxes(st,p,q).forEach(function(b){soft.push(b);});
+  if(p.id!==e.a&&p.id!==e.b)
+   hard.push({x1:q.x-SYM/2-1,y1:q.y-SYM/2-1,x2:q.x+SYM/2+1,y2:q.y+SYM/2+1});
+ });
+ if(!pathHits(straight,hard)){
+  var minD=1e9;
+  for(var i=0;i<straight.length-1;i++)for(var j=0;j<soft.length;j++){
+   var d=segBoxDist(straight[i][0],straight[i][1],straight[i+1][0],straight[i+1][1],soft[j]);
+   if(d<minD)minD=d;
+  }
+  if(minD>=5)return straight;
+ }
+ // 直線太貼字或者撞字：改行避開成個標籤欄嘅拐線
+ var obs=emoObstacles(st,pos,e.a,e.b);
+ for(var k=1;k<cands.length;k++)if(!pathHits(cands[k],obs))return cands[k];
+ return straight; // 冇一條完全避到就用返直線（有白色底襯保可讀性）
+}
+function pathD(pts){
+ return 'M'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' L');
+}
+function pathLen(pts){
+ var L=0;
+ for(var i=1;i<pts.length;i++){var dx=pts[i][0]-pts[i-1][0],dy=pts[i][1]-pts[i-1][1];L+=Math.sqrt(dx*dx+dy*dy);}
+ return L;
+}
+function pathPoint(pts,d){
+ var acc=0;
+ for(var i=1;i<pts.length;i++){
+  var x1=pts[i-1][0],y1=pts[i-1][1],x2=pts[i][0],y2=pts[i][1];
+  var dx=x2-x1,dy=y2-y1,seg=Math.sqrt(dx*dx+dy*dy);
+  if(seg>0&&(d<=acc+seg||i===pts.length-1)){
+   var t=(d-acc)/seg;if(t<0)t=0;if(t>1)t=1;
+   return {x:x1+dx*t,y:y1+dy*t,ux:dx/seg,uy:dy/seg};
+  }
+  acc+=seg;
+ }
+ var last=pts[pts.length-1];return {x:last[0],y:last[1],ux:1,uy:0};
+}
+function subPath(pts,d0,d1){
+ var out=[],steps=Math.max(2,Math.ceil((d1-d0)/6));
+ for(var i=0;i<=steps;i++){
+  var p=pathPoint(pts,d0+(d1-d0)*i/steps);
+  out.push([p.x,p.y]);
+ }
+ return out;
+}
+function emoRender(pts,type){
+ var s='',col='#0F172A',d=pathD(pts);
+ // 白色底襯：萬一線條要經過其他線附近，文字同線都保持睇得清
+ s+='<path d="'+d+'" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>';
  if(type==='close'){
   col='#1D4ED8';
-  s+='<polyline points="'+pt(0,5)+' '+pt(1,5)+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
-  s+='<polyline points="'+pt(0,-5)+' '+pt(1,-5)+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+  [-5,5].forEach(function(off){
+   var op=pts.map(function(p,i){
+    var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
+    var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.sqrt(dx*dx+dy*dy)||1;
+    return [p[0]+(-dy/l)*off,p[1]+(dx/l)*off];
+   });
+   s+='<path d="'+pathD(op)+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"/>';
+  });
  }else if(type==='conflict'){
-  col='#DC2626';var pts=[],n=Math.max(4,Math.round(len/16));
-  for(var i=0;i<=n;i++){pts.push(pt(i/n,(i%2===0?0:(i===n?0:7))));}
-  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+  col='#DC2626';
+  var L=pathLen(pts),n=Math.max(4,Math.round(L/13)),zp=[];
+  for(var i=0;i<=n;i++){
+   var pp=pathPoint(pts,L*i/n);
+   var off=(i===0||i===n)?0:(i%2?7:0);
+   zp.push([pp.x+(-pp.uy)*off,pp.y+(pp.ux)*off]);
+  }
+  s+='<path d="'+pathD(zp)+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round"/>';
  }else if(type==='distant'){
   col='#94A3B8';
-  s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>';
+  s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>';
  }else{ // cutoff
-  var gapT=11/len;
-  s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+(x1+(x2-x1)*(0.5-gapT))+'" y2="'+(y1+(y2-y1)*(0.5-gapT))+'" stroke="'+col+'" stroke-width="2.5"/>';
-  s+='<line x1="'+(x1+(x2-x1)*(0.5+gapT))+'" y1="'+(y1+(y2-y1)*(0.5+gapT))+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="2.5"/>';
-  [0.5-gapT,0.5+gapT].forEach(function(t){
-   var cx=x1+(x2-x1)*t,cy=y1+(y2-y1)*t;
-   s+='<line x1="'+(cx+px*8-ux*4)+'" y1="'+(cy+py*8-uy*4)+'" x2="'+(cx-px*8+ux*4)+'" y2="'+(cy-py*8+uy*4)+'" stroke="'+col+'" stroke-width="2.5"/>';
+  var L2=pathLen(pts),mid=L2/2;
+  s+='<path d="'+pathD(subPath(pts,0,Math.max(0,mid-11)))+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+  s+='<path d="'+pathD(subPath(pts,Math.min(L2,mid+11),L2))+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+  [mid-11,mid+11].forEach(function(dd){
+   var cp=pathPoint(pts,dd),px=-cp.uy,py=cp.ux;
+   s+='<line x1="'+(cp.x+px*8-cp.ux*4)+'" y1="'+(cp.y+py*8-cp.uy*4)+'" x2="'+(cp.x-px*8+cp.ux*4)+'" y2="'+(cp.y-py*8+cp.uy*4)+'" stroke="'+col+'" stroke-width="2.5"/>';
   });
  }
  return s;
 }
-function buildSVG(st){
+
+function buildSVG(st,pad){
+ pad=pad||0;
  var L=makeLayout(st),pos=L.pos;
- var W=Math.max(L.width,660); // 保證圖例唔會俾窄圖裁走
+ var W=Math.max(L.width,548); // 548 啱啱夠圖例兩行排晒，唔再夾硬拉闊成幅圖
+ var offX=Math.max(0,(W-L.width)/2); // 內容窄過畫布嗰陣水平置中，唔好成幅圖偏埋左邊
+ var TW=W+pad*2,TH=L.height+pad*2;
  var out=[];
- out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+L.height+'" width="'+W+'" height="'+L.height+'" font-family="sans-serif">');
- out.push('<rect width="'+W+'" height="'+L.height+'" fill="#FFFFFF"/>');
- // 同住虛線框
+ out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+TW+' '+TH+'" width="'+TW+'" height="'+TH+'" font-family="sans-serif">');
+ out.push('<rect width="'+TW+'" height="'+TH+'" fill="#FFFFFF"/>');
+ out.push('<g transform="translate('+(pad+offX)+','+pad+')">');
+ // 同住虛線框：邊距要包埋標籤 pill 同姓名／年份文字；「同住」標籤放框內頂部專用帶，唔貼框邊、唔壓符號
  var coh=st.persons.filter(function(p){return p.cohabit&&pos[p.id];});
  if(coh.length>=2){
-  var minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  var minX=1e9,minTop=1e9,maxX=-1e9,maxBot=-1e9;
   coh.forEach(function(p){var q=pos[p.id];
-   minX=Math.min(minX,q.x-SYM/2-14);maxX=Math.max(maxX,q.x+SYM/2+14);
-   minY=Math.min(minY,q.y-SYM/2-30);maxY=Math.max(maxY,q.y+SYM/2+52);});
-  out.push('<rect x="'+minX+'" y="'+minY+'" width="'+(maxX-minX)+'" height="'+(maxY-minY)+'" rx="18" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="8 6"/>');
-  out.push('<text x="'+(minX+10)+'" y="'+(minY+20)+'" font-size="13" fill="#64748B">同住</text>');
+   var hw=SYM/2+14;
+   if(p.tag){var th=p.tag.length*15/2+17;if(th>hw)hw=th;}
+   var te=p.tag?(q.y-SYM/2-32):(q.y-SYM/2);
+   minX=Math.min(minX,q.x-hw);maxX=Math.max(maxX,q.x+hw);
+   minTop=Math.min(minTop,te-14);maxBot=Math.max(maxBot,q.y+82);});
+  var boxY=minTop-26;
+  out.push('<rect x="'+minX+'" y="'+boxY+'" width="'+(maxX-minX)+'" height="'+(maxBot-boxY)+'" rx="18" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="8 6"/>');
+  out.push('<rect x="'+(minX+6)+'" y="'+(boxY+4)+'" width="36" height="18" fill="#FFFFFF"/>');
+  out.push('<text x="'+(minX+11)+'" y="'+(boxY+18)+'" font-size="13" fill="#64748B">同住</text>');
  }
  // 伴侶線＋子女線
  st.unions.forEach(function(u){
@@ -444,9 +606,11 @@ function buildSVG(st){
    });
   }
  });
- // 情感關係線
+ // 情感關係線：逐條揀一條唔壓住姓名／年份／標籤嘅走線先畫
+ var routes={};
  st.emos.forEach(function(e){
-  var a=pos[e.a],b=pos[e.b];if(a&&b)out.push(emoPath(a,b,e.type));
+  var r=emoRoute(st,pos,e);
+  if(r){routes[e.id]=r;out.push(emoRender(r,e.type));}
  });
  // 成員符號＋標籤
  st.persons.forEach(function(p){
@@ -462,6 +626,8 @@ function buildSVG(st){
   if(p.birth||p.death)yrs=(p.birth||'')+(p.death?'–'+p.death:'');
   if(yrs)out.push('<text x="'+q.x+'" y="'+(q.y+SYM/2+42)+'" text-anchor="middle" font-size="13" fill="#475569">'+esc(yrs)+'</text>');
  });
+ out.push('</g>');
+ out.push('<g transform="translate('+pad+','+pad+')">');
  // 圖例
  var ly=L.height-96;
  out.push('<g font-size="13" fill="#334155">');
@@ -478,9 +644,11 @@ function buildSVG(st){
  out.push('<line x1="'+(PAD+296)+'" y1="'+(ly2-6)+'" x2="'+(PAD+308)+'" y2="'+(ly2-6)+'" stroke="#0F172A" stroke-width="2.5"/><line x1="'+(PAD+320)+'" y1="'+(ly2-6)+'" x2="'+(PAD+328)+'" y2="'+(ly2-6)+'" stroke="#0F172A" stroke-width="2.5"/><text x="'+(PAD+336)+'" y="'+ly2+'">斷裂</text>');
  out.push('<line x1="'+(PAD+396)+'" y1="'+(ly2-6)+'" x2="'+(PAD+428)+'" y2="'+(ly2-6)+'" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4"/><text x="'+(PAD+436)+'" y="'+ly2+'">收養</text>');
  out.push('</g>');
+ out.push('</g>');
  out.push('</svg>');
- return {svg:out.join(''),width:W,height:L.height,layout:L};
+ return {svg:out.join(''),width:TW,height:TH,layout:L,emoRoutes:routes};
 }
+function exportSVG(st){return buildSVG(st,28);} // 匯出專用：四邊留白，貼入 Word 唔貼邊
 function exportJSON(st){
  return JSON.stringify({app:'puikei-genogram',version:1,data:st},null,2);
 }
@@ -541,7 +709,7 @@ function demoState(){
 return {newState:newState,addPerson:addPerson,updatePerson:updatePerson,addUnion:addUnion,
  addChild:addChild,addEmo:addEmo,removePerson:removePerson,removeUnion:removeUnion,
  removeChildEntry:removeChildEntry,removeEmo:removeEmo,personById:personById,unionById:unionById,
- computeGens:computeGens,makeLayout:makeLayout,buildSVG:buildSVG,exportJSON:exportJSON,
+ computeGens:computeGens,makeLayout:makeLayout,buildSVG:buildSVG,exportSVG:exportSVG,exportJSON:exportJSON,
  importJSON:importJSON,demoState:demoState,childHasParents:childHasParents};
 })();
 
@@ -672,16 +840,17 @@ function download(blob,filename){
 }
 $('svgBtn').onclick=function(){
  if(!lastBuilt){alert('未有家系圖可以匯出');return;}
- download(new Blob([lastBuilt.svg],{type:'image/svg+xml;charset=utf-8'}),'genogram.svg');
+ var b=Geno.exportSVG(state); // 匯出專用版：置中＋四邊留白，同 PNG 同一個乾淨版本
+ download(new Blob([b.svg],{type:'image/svg+xml;charset=utf-8'}),'genogram.svg');
  $('exportHint').textContent='已匯出 genogram.svg，可以直接插入 Word。';
 };
 $('pngBtn').onclick=function(){
  if(!lastBuilt){alert('未有家系圖可以匯出');return;}
- var svgStr=lastBuilt.svg,w=lastBuilt.width,h=lastBuilt.height;
+ var b=Geno.exportSVG(state),svgStr=b.svg,w=b.width,h=b.height;
  var url=URL.createObjectURL(new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'}));
  var img=new Image();
  img.onload=function(){
-  var scale=2,c=document.createElement('canvas');
+  var scale=3,c=document.createElement('canvas');
   c.width=w*scale;c.height=h*scale;
   var ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);
   ctx.drawImage(img,0,0,c.width,c.height);
