@@ -27,12 +27,13 @@
 
         .kb-stream { margin-top: 36px; }
         .kb-stream h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 14px; }
-        .kb-card { display: flex; gap: 18px; background: #fff; border: 1px solid #C0C7D2; border-radius: 16px; padding: 16px; text-decoration: none; margin-bottom: 14px; align-items: center; }
-        .kb-card img { width: 150px; height: 112px; object-fit: cover; border-radius: 12px; flex: none; display: block; }
-        .kb-card-date { color: #48607D; font-weight: 600; font-size: 0.88rem; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
-        .kb-card h3 { font-size: 1.12rem; font-weight: 700; color: #0F172A; margin: 4px 0 6px; line-height: 1.45; }
-        .kb-card p { color: #64748B; line-height: 1.65; margin: 0; font-size: 0.95rem; }
-        @media (max-width: 560px) { .kb-card img { width: 104px; height: 92px; } .kb-card p { display: none; } }
+        .kb-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: #fff; border: 1px solid #C0C7D2; border-radius: 22px; overflow: hidden; text-decoration: none; margin-bottom: 22px; }
+        .kb-card img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 260px; }
+        .kb-card > div { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+        .kb-card-date { font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; color: #005C99; }
+        .kb-card h3 { font-size: 1.55rem; font-weight: 900; line-height: 1.4; color: #0F172A; margin: 0; }
+        .kb-card p { color: #475569; line-height: 1.7; margin: 0; flex: 1; }
+        @media (max-width: 760px) { .kb-card { grid-template-columns: 1fr; } .kb-card img { min-height: 200px; } }
         .kb-archive { margin-top: 40px; }
         .kb-archive h2 { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
         .kb-month { font-weight: 900; color: #64748B; margin: 20px 0 10px; }
@@ -43,13 +44,13 @@
         .kb-filters { margin: 26px 0 6px; display: flex; flex-direction: column; gap: 10px; }
         .kb-search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E2E8F0; border-radius: 999px; padding: 10px 18px; }
         .kb-search input { border: none; outline: none; flex: 1; min-width: 0; font-size: 1rem; font-family: inherit; background: transparent; color: #0F172A; }
-        .kb-f-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .kb-f-row { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+        .kb-f-row::-webkit-scrollbar { display: none; }
+        .kb-f-row .kf-btn { flex: none; white-space: nowrap; }
         .kf-btn { border: 1px solid #E2E8F0; background: #fff; color: #475569; border-radius: 999px; padding: 7px 16px; font-size: 0.92rem; font-weight: 700; cursor: pointer; font-family: inherit; }
         .kf-btn.active { background: #1B75BC; border-color: #1B75BC; color: #fff; }
         .kb-browse { margin-top: 26px; }
-        .kb-browse .kb-card { align-items: flex-start; }
         .kb-browse .kb-month:first-child { margin-top: 0; }
-        @media (max-width: 560px) { .kb-browse .kb-card p { display: block; } }
         .kb-row .kb-cat { flex: none; margin-left: auto; }
     </style>
     <link rel="manifest" href="manifest.json">
@@ -72,20 +73,21 @@
             <div class="kb-f-row">
                 <button class="kf-btn active" data-kb-filter="all">全部篇目（<span data-pk-count="knowledge">22</span>）</button>
                 <button class="kf-btn" data-kb-filter="elderly">安老服務（<span data-pk-count="knowledge-cat-elderly">3</span>）</button>
-                <button class="kf-btn" data-kb-filter="family">家庭及兒童福利（<span data-pk-count="knowledge-cat-family">7</span>）</button>
+                <button class="kf-btn" data-kb-filter="family">家庭及兒童福利（<span data-pk-count="knowledge-cat-family">5</span>）</button>
                 <button class="kf-btn" data-kb-filter="youth">青少年服務（<span data-pk-count="knowledge-cat-youth">3</span>）</button>
                 <button class="kf-btn" data-kb-filter="rehab">康復服務（<span data-pk-count="knowledge-cat-rehab">4</span>）</button>
                 <button class="kf-btn" data-kb-filter="medical">醫務社會服務（<span data-pk-count="knowledge-cat-medical">1</span>）</button>
+                <button class="kf-btn" data-kb-filter="community">社區發展（<span data-pk-count="knowledge-cat-community">2</span>）</button>
                 <button class="kf-btn" data-kb-filter="security">社會保障（<span data-pk-count="knowledge-cat-security">3</span>）</button>
                 <button class="kf-btn" data-kb-filter="subsidy">津貼制度（<span data-pk-count="knowledge-cat-subsidy">1</span>）</button>
             </div>
         </div>
         <div id="kbBrowse" class="kb-browse" style="display:none;"></div>
         <p id="kbEmpty" style="display:none; text-align:center; color:#64748B; margin:24px 0;">呢個分類暫時未有篇目。</p>
-        <a class="kb-latest" href="knowledge/2026-12-23-street-sleepers.html" data-kb-cat="family">
+        <a class="kb-latest" href="knowledge/2026-12-23-street-sleepers.html" data-kb-cat="community">
             <img src="images/knowledge-street-sleepers.jpg" alt="露宿者外展是甚麼？一文看懂綜合服務隊、635 個緊急及短期宿位與臨時避寒中心">
             <div class="kb-latest-body">
-                <div class="kb-eyebrow">最新一篇 ・ 12月23日<span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></div>
+                <div class="kb-eyebrow">最新一篇 ・ 12月23日<span class="kb-cat" style="background:#ECFCCB; color:#3F6212;">社區發展</span></div>
                 <h2>露宿者外展是甚麼？一文看懂綜合服務隊、635 個緊急及短期宿位與臨時避寒中心</h2>
                 <p>社署資助三支露宿者綜合服務隊，由救世軍、聖雅各福群會及基督教關懷無家者協會營辦，提供日間及深宵外展探訪、輔導、就業支援、起居照顧、緊急援助金、緊急及短期住宿與轉介。全港共有 635 個緊急及短期宿位，宿舍入住期一般最長六個月；寒冷天氣警告生效期間，民政事務總署開放臨時避寒中心。</p>
                 <span class="kb-read">閱讀全文 →</span>
@@ -93,12 +95,13 @@
         </a>
         <section class="kb-stream">
             <h2>最近篇目</h2>
-            <a class="kb-card" href="knowledge/2026-12-22-ping-wo-fund.html" data-kb-cat="family">
+            <a class="kb-card" href="knowledge/2026-12-22-ping-wo-fund.html" data-kb-cat="community">
                 <img src="images/knowledge-pingwo.jpg" alt="平和基金是甚麼？一文看懂戒賭輔導服務、1834633 熱線與四間輔導中心">
                 <div>
-                    <div class="kb-card-date">2026.12.22<span class="kb-cat" style="background:#DCFCE7; color:#166534; margin-left:8px;">家庭及兒童福利</span></div>
+                    <div class="kb-card-date">2026.12.22<span class="kb-cat" style="background:#ECFCCB; color:#3F6212; margin-left:8px;">社區發展</span></div>
                     <h3>平和基金是甚麼？一文看懂戒賭輔導服務、1834633 熱線與四間輔導中心</h3>
                     <p>平和基金於 2003 年 9 月成立，資助預防及緩減與賭博有關問題的措施，包括研究、公眾教育，以及為受賭博問題困擾人士及其受影響親友而設的輔導、治療和其他支援服務。基金資助四間輔導及治療中心，並設戒賭熱線 1834633；所有服務免費，家人可以單獨求助。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-21-medical-social-work.html" data-kb-cat="medical">
@@ -107,6 +110,7 @@
                     <div class="kb-card-date">2026.12.21<span class="kb-cat" style="background:#CCFBF1; color:#115E59; margin-left:8px;">醫務社會服務</span></div>
                     <h3>醫務社工是甚麼？一文看懂醫務社會服務、社署與醫管局雙軌分工及經濟援助把關</h3>
                     <p>醫務社會服務為病人及其家屬提供適時的心理社會輔導及實質援助，協助他們處理因疾病、創傷或殘疾而引起的問題。服務源於 1939 年的施賑員制度，1960 年代改稱醫務社工；現時全港公立醫院及部分專科門診診所均設有醫務社會服務部，分別由社會福利署及醫院管理局管轄，並負責醫療費用減免與撒瑪利亞基金等經濟援助的評估和轉介。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-20-school-social-work.html" data-kb-cat="youth">
@@ -115,6 +119,7 @@
                     <div class="kb-card-date">2026.12.20<span class="kb-cat" style="background:#E0F2FE; color:#075985; margin-left:8px;">青少年服務</span></div>
                     <h3>學校社工是甚麼？一文看懂學校社會工作服務、一校兩社工與跨專業團隊分工</h3>
                     <p>學校社會工作服務由社會福利署資助非政府機構營辦，在日間中學以駐校方式提供個案工作、小組及活動、諮詢與跨專業協作。中學自 2000/01 學年推行一校一社工，2011 年 9 月增加兩成人手，2019/20 學年起實行一校兩社工並加強督導支援；公營小學則由教育局自 2018/19 學年起逐步推行一校一社工。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-19-sheltered-workshop.html" data-kb-cat="rehab">
@@ -123,6 +128,7 @@
                     <div class="kb-card-date">2026.12.19<span class="kb-cat" style="background:#EDE9FE; color:#5B21B6; margin-left:8px;">康復服務</span></div>
                     <h3>庇護工場與綜合職業康復服務：階梯式訓練，邁向公開就業</h3>
                     <p>庇護工場與綜合職業康復服務中心同為 15 歲或以上殘疾人士而設，經康復服務中央轉介系統轉介。庇護工場提供特別設計的訓練環境與可賺取訓練津貼的工作；綜合職業康復服務中心則以階梯式多元訓練、就業見習與在職試用，協助學員邁向輔助或公開就業。截至 2025 年 3 月底，兩項服務分別提供 5,429 及 5,858 個名額。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-18-dsc.html" data-kb-cat="rehab">
@@ -131,6 +137,7 @@
                     <div class="kb-card-date">2026.12.18<span class="kb-cat" style="background:#EDE9FE; color:#5B21B6; margin-left:8px;">康復服務</span></div>
                     <h3>殘疾人士地區支援中心：一站式社區支援的中樞</h3>
                     <p>殘疾人士地區支援中心為居住在社區的殘疾人士、其家人和照顧者提供一站式服務和支援，強化家居及社區生活技能，協助融入社區。中心 2009 年 1 月由 16 間起步，2022 至 23 年度增至 21 間，服務遍及全港各區，會員費每年 21 元，可直接向中心申請。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-17-eetc.html" data-kb-cat="rehab">
@@ -139,6 +146,7 @@
                     <div class="kb-card-date">2026.12.17<span class="kb-cat" style="background:#EDE9FE; color:#5B21B6; margin-left:8px;">康復服務</span></div>
                     <h3>早期教育及訓練中心：為特殊需要幼兒家庭打好早期介入第一站</h3>
                     <p>早期教育及訓練中心主要為初生至 2 歲的殘疾幼兒提供早期介入服務，特別著重家庭成員的角色；2 歲至 6 歲以下未開始接受小學教育的殘疾幼兒，若沒有同時接受其他康復服務，也可接受服務。2025 至 26 年度全港提供 4,677 個名額，平均輪候時間約 2.8 個月，每年基本費用 148 元。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-16-foster-care.html" data-kb-cat="family">
@@ -147,6 +155,7 @@
                     <div class="kb-card-date">2026.12.16<span class="kb-cat" style="background:#DCFCE7; color:#166534; margin-left:8px;">家庭及兒童福利</span></div>
                     <h3>寄養服務：讓暫時失去父母照顧的兒童繼續家庭生活</h3>
                     <p>寄養服務為初生至 18 歲以下、因特殊家庭情況缺乏父母照顧的兒童提供家庭式住宿照顧，直至與家人團聚、入住領養家庭或可獨立生活；緊急照顧即時短期安置，最長 6 個星期。截至 2026 年 9 月底，全港有 1,142 個寄養家庭，994 名兒童正在接受服務。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-15-icysc.html" data-kb-cat="youth">
@@ -155,6 +164,7 @@
                     <div class="kb-card-date">2026.12.15<span class="kb-cat" style="background:#E0F2FE; color:#075985; margin-left:8px;">青少年服務</span></div>
                     <h3>綜合青少年服務中心與外展社工：走進街角與網絡接住邊緣青少年</h3>
                     <p>全港有 139 間綜合青少年服務中心，主要服務 6 至 24 歲兒童及青少年，提供專業指導和輔導、支援計劃、發展和社交活動、社區參與及轉介；19 支青少年外展社會工作隊主動接觸不大參與傳統活動、容易受不良影響的青少年，另有 5 隊網上青年支援隊接觸邊緣和隱蔽青少年。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
             <a class="kb-card" href="knowledge/2026-12-14-ascp.html" data-kb-cat="youth">
@@ -163,6 +173,7 @@
                     <div class="kb-card-date">2026.12.14<span class="kb-cat" style="background:#E0F2FE; color:#075985; margin-left:8px;">青少年服務</span></div>
                     <h3>課餘託管服務：社區中心與在校託管如何分工</h3>
                     <p>課餘託管服務由非政府機構以自負盈虧及收費模式營辦，為小學生提供功課輔導與社交活動，低收入家庭可申請全免、半費或三分一減免；在校課後託管則讓學童放學後留校接受照顧，2025/26 學年有 207 間小學參與、名額不設上限。</p>
+                    <span class="kb-read">閱讀全文 →</span>
                 </div>
             </a>
         </section>
@@ -265,6 +276,7 @@ if ('serviceWorker' in navigator) {
                     + (d.pillText ? '<span class="kb-cat" style="background:' + esc(d.pillBg) + '; color:' + esc(d.pillColor) + '; margin-left:8px;">' + esc(d.pillText) + '</span>' : '')
                     + '</div><h3>' + esc(d.title) + '</h3>'
                     + (d.excerpt ? '<p>' + esc(d.excerpt) + '</p>' : '')
+                    + '<span class="kb-read">閱讀全文 →</span>'
                     + '</div></a>';
             });
             browse.innerHTML = html;
