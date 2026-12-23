@@ -41,10 +41,15 @@
         .kb-row-title { font-weight: 700; color: #0F172A; }
         .kb-row:hover, .kb-latest:hover, .kb-card:hover { border-color: #1B75BC; }
         .kb-filters { margin: 26px 0 6px; display: flex; flex-direction: column; gap: 10px; }
-        .kb-f-row { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #E2E8F0; }
-        .kf-btn { border: none; background: transparent; color: #64748B; font-weight: 700; padding: 9px 14px; border-radius: 0; cursor: pointer; font-size: 0.98rem; font-family: inherit; }
-        .kf-btn.active { background: transparent; color: #1B75BC; box-shadow: inset 0 -2px 0 #1B75BC; }
-        .kb-latest.kb-hide, .kb-card.kb-hide, .kb-row.kb-hide { display: none; }
+        .kb-search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E2E8F0; border-radius: 999px; padding: 10px 18px; }
+        .kb-search input { border: none; outline: none; flex: 1; min-width: 0; font-size: 1rem; font-family: inherit; background: transparent; color: #0F172A; }
+        .kb-f-row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .kf-btn { border: 1px solid #E2E8F0; background: #fff; color: #475569; border-radius: 999px; padding: 7px 16px; font-size: 0.92rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .kf-btn.active { background: #1B75BC; border-color: #1B75BC; color: #fff; }
+        .kb-browse { margin-top: 26px; }
+        .kb-browse .kb-card { align-items: flex-start; }
+        .kb-browse .kb-month:first-child { margin-top: 0; }
+        @media (max-width: 560px) { .kb-browse .kb-card p { display: block; } }
         .kb-row .kb-cat { flex: none; margin-left: auto; }
     </style>
     <link rel="manifest" href="manifest.json">
@@ -60,6 +65,10 @@
     </header>
     <main class="container" style="padding-bottom: 60px;">
         <div class="kb-filters">
+            <label class="kb-search">
+                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#64748B" stroke-width="2.2" d="M11 5a6 6 0 1 0 3.5 10.9L20 21.4" stroke-linecap="round"/></svg>
+                <input type="search" id="kbSearch" placeholder="搜尋標題或內容關鍵字…" aria-label="搜尋社福知識">
+            </label>
             <div class="kb-f-row">
                 <button class="kf-btn active" data-kb-filter="all">全部篇目（<span data-pk-count="knowledge">22</span>）</button>
                 <button class="kf-btn" data-kb-filter="elderly">安老服務（<span data-pk-count="knowledge-cat-elderly">3</span>）</button>
@@ -71,6 +80,7 @@
                 <button class="kf-btn" data-kb-filter="subsidy">津貼制度（<span data-pk-count="knowledge-cat-subsidy">1</span>）</button>
             </div>
         </div>
+        <div id="kbBrowse" class="kb-browse" style="display:none;"></div>
         <p id="kbEmpty" style="display:none; text-align:center; color:#64748B; margin:24px 0;">呢個分類暫時未有篇目。</p>
         <a class="kb-latest" href="knowledge/2026-12-23-street-sleepers.html" data-kb-cat="family">
             <img src="images/knowledge-street-sleepers.jpg" alt="露宿者外展是甚麼？一文看懂綜合服務隊、635 個緊急及短期宿位與臨時避寒中心">
@@ -159,18 +169,18 @@
         <section class="kb-archive">
             <h2>全部篇目</h2>
             <div class="kb-month">2026 年 12 月</div>
-            <a class="kb-row" href="knowledge/2026-12-13-rcsv.html" data-kb-cat="elderly"><span class="kb-row-date">2026.12.13</span><span class="kb-row-title">長者院舍照顧服務券：錢跟人走的院舍照顧</span><span class="kb-cat" style="background:#FEF3C7; color:#92400E;">安老服務</span></a>
-            <a class="kb-row" href="knowledge/2026-12-12-iccmw.html" data-kb-cat="rehab"><span class="kb-row-date">2026.12.12</span><span class="kb-row-title">精神健康綜合社區中心：個案經理與復元導向如何運作</span><span class="kb-cat" style="background:#EDE9FE; color:#5B21B6;">康復服務</span></a>
-            <a class="kb-row" href="knowledge/2026-12-11-nsccp.html" data-kb-cat="family"><span class="kb-row-date">2026.12.11</span><span class="kb-row-title">鄰里支援幼兒照顧計劃：社區保姆如何運作</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
-            <a class="kb-row" href="knowledge/2026-12-10-community-care-fund.html" data-kb-cat="security"><span class="kb-row-date">2026.12.10</span><span class="kb-row-title">關愛基金：為安全網外的人補位</span><span class="kb-cat" style="background:#FFEDD5; color:#9A3412;">社會保障</span></a>
-            <a class="kb-row" href="knowledge/2026-12-09-cdf.html" data-kb-cat="family"><span class="kb-row-date">2026.12.09</span><span class="kb-row-title">兒童發展基金：儲蓄、師友與個人發展規劃</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
-            <a class="kb-row" href="knowledge/2026-12-08-wfa.html" data-kb-cat="security"><span class="kb-row-date">2026.12.08</span><span class="kb-row-title">在職家庭津貼：工時掛鈎，支援在職貧窮家庭</span><span class="kb-cat" style="background:#FFEDD5; color:#9A3412;">社會保障</span></a>
-            <a class="kb-row" href="knowledge/2026-12-07-ccsv.html" data-kb-cat="elderly"><span class="kb-row-date">2026.12.07</span><span class="kb-row-title">長者社區照顧服務券：錢跟人走的社區照顧</span><span class="kb-cat" style="background:#FEF3C7; color:#92400E;">安老服務</span></a>
-            <a class="kb-row" href="knowledge/2026-12-06-ifsc.html" data-kb-cat="family"><span class="kb-row-date">2026.12.06</span><span class="kb-row-title">綜合家庭服務中心：由分散服務到一站式支援</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
-            <a class="kb-row" href="knowledge/2026-12-06-health-care-voucher.html" data-kb-cat="elderly"><span class="kb-row-date">2026.12.06</span><span class="kb-row-title">長者醫療券：由試驗計劃到恆常資助</span><span class="kb-cat" style="background:#FEF3C7; color:#92400E;">安老服務</span></a>
-            <a class="kb-row" href="knowledge/2026-12-05-cssa-history.html" data-kb-cat="security"><span class="kb-row-date">2026.12.05</span><span class="kb-row-title">綜援點嚟：由實物救濟到自力更生</span><span class="kb-cat" style="background:#FFEDD5; color:#9A3412;">社會保障</span></a>
-            <a class="kb-row" href="knowledge/2026-12-05-lump-sum-grant.html" data-kb-cat="subsidy"><span class="kb-row-date">2026.12.05</span><span class="kb-row-title">整筆撥款：改變社福界廿五年的撥款制度</span><span class="kb-cat" style="background:#E0E7FF; color:#3730A3;">津貼制度</span></a>
-            <a class="kb-row" href="knowledge/2026-12-04-food-bank.html" data-kb-cat="family"><span class="kb-row-date">2026.12.04</span><span class="kb-row-title">食物銀行：短期食物援助服務的前世今生</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
+            <a class="kb-row" href="knowledge/2026-12-13-rcsv.html" data-kb-cat="elderly" data-kb-img="images/knowledge-rcsv.jpg" data-kb-excerpt="經統一評估適合院舍照顧、正在中央輪候冊輪候資助宿位的長者，可獲邀申請院舍券，自由選擇及轉換參與計劃的安老院；2026 年 4 月起護理安老宿位面值每月 17,015 元，護養院宿位 21,982 元。"><span class="kb-row-date">2026.12.13</span><span class="kb-row-title">長者院舍照顧服務券：錢跟人走的院舍照顧</span><span class="kb-cat" style="background:#FEF3C7; color:#92400E;">安老服務</span></a>
+            <a class="kb-row" href="knowledge/2026-12-12-iccmw.html" data-kb-cat="rehab" data-kb-img="images/knowledge-iccmw.jpg" data-kb-excerpt="精神健康綜合社區中心（ICCMW）全港 24 間、覆蓋 18 區，為 15 歲或以上精神復元人士、懷疑有精神健康問題人士、中學生及其家人照顧者提供一站式地區支援，服務免費，可自行申請或經專業人員轉介。"><span class="kb-row-date">2026.12.12</span><span class="kb-row-title">精神健康綜合社區中心：個案經理與復元導向如何運作</span><span class="kb-cat" style="background:#EDE9FE; color:#5B21B6;">康復服務</span></a>
+            <a class="kb-row" href="knowledge/2026-12-11-nsccp.html" data-kb-cat="family" data-kb-img="images/knowledge-nsccp.jpg" data-kb-excerpt="鄰里支援幼兒照顧計劃由社區保姆提供家居照顧，另設中心託管小組：2008 年試行、2011 年常規化，2024 年起保姆獎勵金上調至每小時 40 至 60 元，服務名額增至約 2,000 個，收費每小時 20 至 28 元並設費用減免。"><span class="kb-row-date">2026.12.11</span><span class="kb-row-title">鄰里支援幼兒照顧計劃：社區保姆如何運作</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
+            <a class="kb-row" href="knowledge/2026-12-10-community-care-fund.html" data-kb-cat="security" data-kb-img="images/knowledge-ccf.jpg" data-kb-excerpt="關愛基金於 2011 年成立為慈善信託基金，政府累計注資 215 億元，專為未納入社會安全網、或身在網內仍有特殊需要的人提供援助，並以先導項目試行新措施，成效確立的可納入政府恆常資助，至今已有 15 個項目恆常化。"><span class="kb-row-date">2026.12.10</span><span class="kb-row-title">關愛基金：為安全網外的人補位</span><span class="kb-cat" style="background:#FFEDD5; color:#9A3412;">社會保障</span></a>
+            <a class="kb-row" href="knowledge/2026-12-09-cdf.html" data-kb-cat="family" data-kb-img="images/knowledge-cdf.jpg" data-kb-excerpt="兒童發展基金於 2008 年設立，結合家庭、社區、商界及政府資源，以目標儲蓄、個人發展規劃及師友配對三大元素，資助非政府機構及學校推行三年制項目。學員每月儲蓄 200 元、為期兩年，連同私人或企業配對捐款及政府配對獎勵，總額最高 14,400 元。自 2024 年起，基金對象定位為小三至小六的基層兒童。"><span class="kb-row-date">2026.12.09</span><span class="kb-row-title">兒童發展基金：儲蓄、師友與個人發展規劃</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
+            <a class="kb-row" href="knowledge/2026-12-08-wfa.html" data-kb-cat="security" data-kb-img="images/knowledge-wfa.jpg" data-kb-excerpt="在職家庭津貼計劃（職津）前身為 2016 年推出的低收入在職家庭津貼，2018 年 4 月易名並擴展至一人住戶。計劃以住戶為單位，與工時掛鈎：非單親住戶每月總工時達 144 小時起可申領，全額住戶津貼每月 1,150 元至 1,610 元，每名合資格兒童另有 1,610 元兒童津貼，按入息以全額、四分之三額或半額發放。"><span class="kb-row-date">2026.12.08</span><span class="kb-row-title">在職家庭津貼：工時掛鈎，支援在職貧窮家庭</span><span class="kb-cat" style="background:#FFEDD5; color:#9A3412;">社會保障</span></a>
+            <a class="kb-row" href="knowledge/2026-12-07-ccsv.html" data-kb-cat="elderly" data-kb-img="images/knowledge-ccsv.jpg" data-kb-excerpt="長者社區照顧服務券（社區券）2013 年以試驗計劃推出，2023 年 9 月 1 日起恆常化。合資格長者經統一評估後，由社署按中央輪候冊次序發信邀請申請，可在每月 4,526 元至 10,824 元之間自選面值，向認可服務單位購買中心為本、家居為本、照顧者支援及輔助科技產品租賃服務，並按收入分擔 5% 至 40% 共同付款。"><span class="kb-row-date">2026.12.07</span><span class="kb-row-title">長者社區照顧服務券：錢跟人走的社區照顧</span><span class="kb-cat" style="background:#FEF3C7; color:#92400E;">安老服務</span></a>
+            <a class="kb-row" href="knowledge/2026-12-06-ifsc.html" data-kb-cat="family" data-kb-img="images/knowledge-ifsc.jpg" data-kb-excerpt="綜合家庭服務中心源於 2004 至 2005 年的家庭服務重整，社會福利署整合分散的家庭服務組成一站式中心，每間設家庭資源組、家庭支援組和家庭輔導組，全港按居住地址劃分服務地域範圍，現時共有 65 間中心，另有 2 間位於東涌的綜合服務中心。"><span class="kb-row-date">2026.12.06</span><span class="kb-row-title">綜合家庭服務中心：由分散服務到一站式支援</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
+            <a class="kb-row" href="knowledge/2026-12-06-health-care-voucher.html" data-kb-cat="elderly" data-kb-img="images/knowledge-hcv.jpg" data-kb-excerpt="長者醫療券 2009 年以試驗計劃推出，每年金額由 250 元逐步增至 2,000 元，累積上限提高至 8,000 元，受惠年齡由 70 歲降至 65 歲。配偶共用、獎賞先導計劃與大灣區試點，如何把這項資助由本地津貼推向預防護理與跨境使用。"><span class="kb-row-date">2026.12.06</span><span class="kb-row-title">長者醫療券：由試驗計劃到恆常資助</span><span class="kb-cat" style="background:#FEF3C7; color:#92400E;">安老服務</span></a>
+            <a class="kb-row" href="knowledge/2026-12-05-cssa-history.html" data-kb-cat="security" data-kb-img="images/knowledge-cssa.jpg" data-kb-excerpt="綜援唔係一開始就叫綜援：1948 年福利辦事處嘅熱飯救濟、1971 年公共援助、1993 年易名綜援、1999 年自力更生支援計劃——香港最後安全網嘅制度演變，同每個轉折背後嘅爭議。"><span class="kb-row-date">2026.12.05</span><span class="kb-row-title">綜援點嚟：由實物救濟到自力更生</span><span class="kb-cat" style="background:#FFEDD5; color:#9A3412;">社會保障</span></a>
+            <a class="kb-row" href="knowledge/2026-12-05-lump-sum-grant.html" data-kb-cat="subsidy" data-kb-img="images/knowledge-lsg.jpg" data-kb-excerpt="2001 年推行的整筆撥款津助制度（LSG）：中點薪金撥款、25% 儲備上限、定影員工——點樣運作，又點解會出現同工不同酬與儲備兩難。附 2008、2021 兩次檢討與 2025 年紓緩方案。"><span class="kb-row-date">2026.12.05</span><span class="kb-row-title">整筆撥款：改變社福界廿五年的撥款制度</span><span class="kb-cat" style="background:#E0E7FF; color:#3730A3;">津貼制度</span></a>
+            <a class="kb-row" href="knowledge/2026-12-04-food-bank.html" data-kb-cat="family" data-kb-img="images/knowledge-food-bank.jpg" data-kb-excerpt="由 2003 年聖雅各福群會眾膳坊，到社署短期食物援助服務 2021 年恆常化：8 星期援助、食物券與乾糧 7:3、6 個月凍結期——呢套制度點嚟、點運作。"><span class="kb-row-date">2026.12.04</span><span class="kb-row-title">食物銀行：短期食物援助服務的前世今生</span><span class="kb-cat" style="background:#DCFCE7; color:#166534;">家庭及兒童福利</span></a>
         </section>
     </main>
     <pui-kei-footer></pui-kei-footer>
@@ -183,27 +193,93 @@ if ('serviceWorker' in navigator) {
 </script>
 <script>
     (function () {
-        var items = document.querySelectorAll('.kb-latest, .kb-card, .kb-row');
-        var sections = [document.querySelector('.kb-stream'), document.querySelector('.kb-archive')];
+        var latest = document.querySelector('.kb-latest');
+        var stream = document.querySelector('.kb-stream');
+        var archive = document.querySelector('.kb-archive');
+        var browse = document.getElementById('kbBrowse');
+        var empty = document.getElementById('kbEmpty');
+        var searchInput = document.getElementById('kbSearch');
+        var activeCat = 'all';
+
+        function itemData(el) {
+            var href = el.getAttribute('href') || '';
+            var m = /(\d{4})-(\d{2})-(\d{2})/.exec(href);
+            var pill = el.querySelector('.kb-cat');
+            var titleEl = el.querySelector('h2, h3, .kb-row-title');
+            var img = el.querySelector('img');
+            var p = el.querySelector('p');
+            return {
+                href: href,
+                cat: el.getAttribute('data-kb-cat'),
+                date: m ? (m[1] + '.' + m[2] + '.' + m[3]) : '',
+                month: m ? (m[1] + ' 年 ' + parseInt(m[2], 10) + ' 月') : '',
+                title: titleEl ? titleEl.textContent.trim() : '',
+                img: img ? img.getAttribute('src') : (el.getAttribute('data-kb-img') || ''),
+                excerpt: p ? p.textContent.trim() : (el.getAttribute('data-kb-excerpt') || ''),
+                pillBg: pill ? pill.style.background : '',
+                pillColor: pill ? pill.style.color : '',
+                pillText: pill ? pill.textContent.trim() : ''
+            };
+        }
+        var items = Array.prototype.map.call(
+            document.querySelectorAll('.kb-latest, .kb-card, .kb-row'), itemData);
+
+        function esc(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function render() {
+            var q = searchInput.value.trim().toLowerCase();
+            var browsing = activeCat !== 'all' || q !== '';
+            if (!browsing) {
+                browse.style.display = 'none';
+                browse.innerHTML = '';
+                if (latest) latest.style.display = '';
+                if (stream) stream.style.display = '';
+                if (archive) archive.style.display = '';
+                empty.style.display = 'none';
+                return;
+            }
+            var matched = items.filter(function (d) {
+                if (activeCat !== 'all' && d.cat !== activeCat) return false;
+                if (q && (d.title + ' ' + d.excerpt).toLowerCase().indexOf(q) < 0) return false;
+                return true;
+            });
+            if (latest) latest.style.display = 'none';
+            if (stream) stream.style.display = 'none';
+            if (archive) archive.style.display = 'none';
+            if (!matched.length) {
+                browse.style.display = 'none';
+                browse.innerHTML = '';
+                empty.textContent = q ? '冇符合「' + searchInput.value.trim() + '」嘅篇目，試下其他關鍵字或者分類。' : '呢個分類暫時未有篇目。';
+                empty.style.display = '';
+                return;
+            }
+            empty.style.display = 'none';
+            var html = '', lastMonth = null;
+            matched.forEach(function (d) {
+                if (d.month !== lastMonth) { html += '<div class="kb-month">' + esc(d.month) + '</div>'; lastMonth = d.month; }
+                html += '<a class="kb-card" href="' + esc(d.href) + '">'
+                    + (d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.title) + '">' : '')
+                    + '<div><div class="kb-card-date">' + esc(d.date)
+                    + (d.pillText ? '<span class="kb-cat" style="background:' + esc(d.pillBg) + '; color:' + esc(d.pillColor) + '; margin-left:8px;">' + esc(d.pillText) + '</span>' : '')
+                    + '</div><h3>' + esc(d.title) + '</h3>'
+                    + (d.excerpt ? '<p>' + esc(d.excerpt) + '</p>' : '')
+                    + '</div></a>';
+            });
+            browse.innerHTML = html;
+            browse.style.display = '';
+        }
+
         document.querySelectorAll('.kf-btn').forEach(function (b) {
             b.addEventListener('click', function () {
                 document.querySelectorAll('.kf-btn').forEach(function (x) { x.classList.remove('active'); });
                 b.classList.add('active');
-                var cat = b.getAttribute('data-kb-filter');
-                var shown = 0;
-                items.forEach(function (c) {
-                    var show = cat === 'all' || c.getAttribute('data-kb-cat') === cat;
-                    c.classList.toggle('kb-hide', !show);
-                    if (show) shown++;
-                });
-                sections.forEach(function (s) {
-                    if (!s) return;
-                    var any = s.querySelectorAll('.kb-card:not(.kb-hide), .kb-row:not(.kb-hide)').length > 0;
-                    s.style.display = any ? '' : 'none';
-                });
-                document.getElementById('kbEmpty').style.display = shown === 0 ? '' : 'none';
+                activeCat = b.getAttribute('data-kb-filter');
+                render();
             });
         });
+        searchInput.addEventListener('input', render);
     })();
 </script>
 </body>
