@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>手機影六張相，95 秒生成牙菌斑地圖：港大 PlaqueSAM 如何協助幼稚園做兒童口腔篩查？ | 配記</title>
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" type="image/png" href="../icon.png">
+    <link rel="apple-touch-icon" href="../icon-app.png">
+<script src="../components.js?v=8.3" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../style.css?v=8.2">
+    <style>
+        body { background-color: #F8FAFC; color: #334155; }
+        .article-wrapper { max-width: 900px; margin: 40px auto; background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .article-content { font-size: 1.15rem; line-height: 1.9; text-align: justify; }
+        .article-content h2 { margin-top: 40px; color: #0066FF; border-left: 6px solid #0066FF; padding-left: 15px; font-size: 1.5rem; font-weight: 700; }
+        .highlight-box { background: #F0FDF4; border: 1px solid #BBF7D0; padding: 25px; margin: 30px 0; border-radius: 12px; }
+        .data-point { color: #16A34A; font-weight: 700; font-size: 1.3rem; }
+        .article-tag { display: inline-block; font-size: 0.85rem; padding: 5px 12px; border-radius: 20px; font-weight: 700; margin-bottom: 15px; }
+
+        .article-img { width: 100%; max-width: 100%; height: auto; border-radius: 12px; margin: 25px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+        .reflection-block { background: #F5F3FF; border: 1px solid #DDD6FE; padding: 30px; margin: 40px 0 20px 0; border-radius: 16px; position: relative; }
+        .reflection-title { font-size: 1.25rem; color: #5B21B6; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+
+        .btn-outline { display: inline-block; padding: 10px 25px; border: 2px solid #0066FF; color: #0066FF; text-decoration: none; border-radius: 50px; font-weight: 700; transition: 0.2s; margin-top: 20px; }
+        .btn-outline:hover { background: #0066FF; color: white; }
+        @media (max-width: 600px) { .article-wrapper { padding: 30px 20px; margin: 20px; } h1 { font-size: 1.8rem !important; } }
+    </style>
+    <link rel="manifest" href="../manifest.json">
+</head>
+<body>
+
+    <pui-kei-nav></pui-kei-nav>
+
+    <main class="article-wrapper">
+        <header class="article-header">
+            <span class="article-tag" style="background:#EFE9FB; color:#7C3AED;">數位知識</span>
+            <h1 style="font-size: 2.5rem; margin: 20px 0; color: #1E293B; font-weight: 700; line-height: 1.3;">手機影六張相，95 秒生成牙菌斑地圖：港大 PlaqueSAM 如何協助幼稚園做兒童口腔篩查？</h1>
+            <div style="color:#94A3B8; font-size: 0.95rem;">📅 2026年12月23日 | ✍️ 配記總編輯</div>
+        </header>
+            <img src="../images/photo-tips-33.jpg" alt="手機影六張相，95 秒生成牙菌斑地圖：港大 PlaqueSAM 如何協助幼稚園做兒童口腔篩查？" style="width:100%; border-radius:12px; margin: 0 0 30px; display:block;">
+        <div class="article-content">
+            <p>牙菌斑接近無色，肉眼不易察覺，卻是蛀牙和牙齦炎的主要成因之一。傳統檢查要用牙菌斑顯示劑，味道可能令幼兒不適，孩子亦未必配合。香港大學牙醫學院研究團隊研發的人工智能系統 PlaqueSAM，嘗試把這一步搬到智能手機上：照指示拍攝六張口內照片，系統自動分析並生成報告。研究成果已刊登於國際期刊《npj Digital Medicine》，港大於 2026 年 12 月 20 日公布。</p>
+            <h2>1. 系統點運作：影相、上載、生成牙菌斑地圖</h2>
+            <p>PlaqueSAM 是全自動的端到端系統。使用者按指示以智能手機拍攝並上載六張口內照片後，系統會做三項分析：圖像視角分類；牙齒定位，並按 FDI 牙位標記法編號；以及牙菌斑分割。其後系統生成視覺化的牙菌斑地圖和清晰的文字描述，讓家長、照顧者和牙科專業人員掌握牙菌斑的分佈和整體口腔衛生狀況。系統建基於 Segment Anything Model（SAM），研究團隊設計了多任務學習框架，以專業牙醫標註的大型數據集訓練，並把牙醫分析口內照片的診斷流程融入演算法。整個方案毋須專業設備或化學製劑。</p>
+            <h2>2. 數字要睇清楚：快，但準確率未到九成</h2>
+            <p>性能測試顯示，PlaqueSAM 的敏感度為 76.58%，特異度為 82.47%，準確率為 79.60%。時間方面，傳統臨床檢查每名兒童約需 300 秒，PlaqueSAM 約 95 秒即可生成結果，而且毋須由具專業牙科背景的人員操作，亦不受特定臨床場地限制。這些數字要一起讀：系統的價值在於快速、一致地做大規模初步篩查和溝通，而不是逐次取代牙醫判斷；約八成的準確率意味結果仍可能出錯，有懷疑時應交由牙科專業人員覆核。研究團隊亦強調，PlaqueSAM 並非旨在取代專業牙醫，而是一項輔助篩查及溝通工具，把臨床發現轉化為直觀的視覺化報告和具體建議，協助家長及早識別潛在問題，有需要時尋求專業牙科診治。是次研究由兒童齒科臨床助理教授林珮盈教授和數碼及精密牙科助理教授洪國峰教授領導。</p>
+            <div class="highlight-box">
+                <strong>📌 前線即學即用：幼稚園及兒童服務可做的三件事</strong><br>
+                第一，留意第二階段的參與邀請：研究團隊即將啟動項目第二階段，現正邀請更多幼稚園及相關機構加入，參與機構完成外展檢查後，每位參與學生可獲得專屬的綜合口腔健康篩查報告，有興趣可電郵 pyphoebe@hku.hk 與林珮盈教授聯絡。第二，把報告用在衞生教育上：牙菌斑地圖比口頭提醒更具體，教師和家長可用報告跟孩子一起看哪些牙位刷得未夠，轉化為刷牙習慣的跟進。第三，守住篩查與診斷的分界：向家長解說結果時，講明這是輔助篩查，發現異常應安排正式牙科檢查，不要以應用程式結果代替診斷。
+            </div>
+            <h2>3. 對兒童服務的意義：把檢查帶入熟悉的環境</h2>
+            <p>團隊已開發配套流動應用程式，並把系統應用於幼稚園外展口腔檢查。港大指出，在兒童熟悉的環境中進行評估，有望減輕幼兒的牙科焦慮；長遠而言，家長亦可在日常監測中使用，減少就診的交通時間和相關成本，並有潛力惠及更廣泛的社區和弱勢群體。對前線同工來說，這類工具最值得留意的不是技術本身，而是它示範的服務設計：把專業檢查拆成低門檻的篩查步驟，先在社區找出有需要的孩子，再把專業資源留給真正需要診治的個案。幼稚園、幼兒中心和兒童服務單位正位處這條篩查鏈的最前端。</p>
+            <div class="reflection-block">
+                <div class="reflection-title">💡 深度反思</div>
+                <p style="font-size: 1.05rem; color: #4C1D95;">（1）你所屬單位的兒童健康活動中，有哪些檢查或評估同樣卡在「專業人員不足、逐個做太慢」？哪些部分適合改用先篩查、後轉介的兩層設計？</p>
+                <p style="margin-bottom: 0; font-size: 1.05rem; color: #4C1D95;">（2）當人工智能篩查的準確率約為八成，單位向家長交代結果時，應如何同時傳達「結果有用」和「結果可能出錯」兩個訊息，避免家長過度安心或過度焦慮？</p>
+            </div>
+            <h2>資料來源</h2>
+            <ol>
+                <li><a href="https://lead.hku.hk/tc/article/2026/12/hku-dentistry-develops-plaquesam-an-ai-powered-smartphone-system-for-efficient-dental-plaque-detection-in-preschool-children/" target="_blank" rel="noopener noreferrer">香港大學牙醫學院新聞稿：港大牙醫學院研發 PlaqueSAM</a>（2026 年 12 月 20 日，系統運作方式、性能數字、95 秒與 300 秒比較、流動應用程式與幼稚園外展應用、第二階段邀請及聯絡方法）</li>
+                <li><a href="https://news.mingpao.com/pns/教育/article/20261221/s00011/1797786838676/港大研檢測系統-手機影相可驗幼童牙菌斑" target="_blank" rel="noopener noreferrer">明報：港大研檢測系統，手機影相可驗幼童牙菌斑</a>（2026 年 12 月 21 日，獨立報道，內容與港大公布脗合）</li>
+                <li><a href="https://doi.org/10.1038/s41746-026-03385-9" target="_blank" rel="noopener noreferrer">研究論文：《npj Digital Medicine》</a>（DOI: 10.1038/s41746-026-03385-9）</li>
+            </ol>
+        </div>
+        <div style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #E2E8F0; text-align: center;">
+            <p>你所屬單位有冇試過用篩查工具協助兒童健康活動？歡迎在許願池留言！</p>
+            <a href="../index.html" class="btn-outline">🏠 回到首頁</a>
+        </div>
+    </main>
+
+    <pui-kei-footer></pui-kei-footer>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
