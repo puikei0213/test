@@ -7,6 +7,12 @@
 //   articles-knowledge→ 同上，只計 data-type="knowledge" 嘅卡
 //   articles-tutorial → 同上，只計 data-type="tutorial" 嘅卡
 //   articles-lesson   → articles 總數 − knowledge − tutorial
+//   knowledge         → knowledge.html 入面 .kb-latest/.kb-card/.kb-row 連去
+//                       knowledge/*.html 嘅不重複連結數（即社福知識總篇數）
+//   knowledge-cat-<slug> → knowledge.html 入面 data-kb-cat="<slug>" 嘅篇目數
+//                       （分類 slug 沿用 knowledge-log 分類表：elderly/family/
+//                       youth/rehab/medical/offender/psych/community/
+//                       security/subsidy）
 //                       （置頂卡冇 data-type：佢係 tips-02〈歡迎投稿〉，本身屬活動教案，
 //                         用餘數計先會計得啱；新文章卡一律有 data-type，唔受影響）
 // 來源頁唔係當前頁嗰陣（例如首頁），會 fetch 來源頁嚟數；當前頁就直接數自己，
@@ -46,6 +52,16 @@
             if (!cards.length) return null;
             return distinctInCards(cards);
         },
+        'knowledge': function (doc) {
+            var items = doc.querySelectorAll('.kb-latest[href^="knowledge/"], .kb-card[href^="knowledge/"], .kb-row[href^="knowledge/"]');
+            if (!items.length) return null;
+            var seen = {}, n = 0, i, href;
+            for (i = 0; i < items.length; i++) {
+                href = items[i].getAttribute('href');
+                if (href && !seen[href]) { seen[href] = 1; n++; }
+            }
+            return n || null;
+        },
         'articles-lesson': function (doc) {
             var total = COUNTERS['articles'](doc);
             var k = COUNTERS['articles-knowledge'](doc);
@@ -64,6 +80,18 @@
         'articles-tutorial': 'articles.html',
         'articles-lesson': 'articles.html'
     };
+
+    // 社福知識分類計數：slug 清單同 knowledge-log 分類表一致，
+    // 新分類只要喺 knowledge.html 卡片加 data-kb-cat 並喺呢度加 slug 就自動有數。
+    var KB_CATS = ['elderly', 'family', 'youth', 'rehab', 'medical', 'offender', 'psych', 'community', 'security', 'subsidy'];
+    KB_CATS.forEach(function (slug) {
+        COUNTERS['knowledge-cat-' + slug] = function (doc) {
+            var n = doc.querySelectorAll('[data-kb-cat="' + slug + '"]').length;
+            return n || null;
+        };
+        SOURCE_PAGE['knowledge-cat-' + slug] = 'knowledge.html';
+    });
+    SOURCE_PAGE['knowledge'] = 'knowledge.html';
 
     var docCache = {}; // page -> Promise<Document|null>
     function loadDoc(page) {
