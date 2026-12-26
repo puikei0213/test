@@ -70,12 +70,25 @@ h1.page-title{font-size:2rem;margin:0 0 6px;text-align:center;letter-spacing:2px
 .modal-card h2{margin:0 0 10px;font-size:1.3rem;color:#B91C1C}
 .modal-card p,.modal-card li{line-height:1.75;font-size:1.02rem}
 .modal-card ul{padding-left:1.3em}
+.boom-num{font-size:clamp(5rem,22vw,11rem);font-weight:900;line-height:1.05;color:#fff;text-shadow:0 0 34px rgba(250,204,21,.9),0 8px 0 rgba(0,0,0,.25);animation:boomPop .6s ease}
+.boom.party{animation:strobeBg .9s steps(1) infinite}
+@keyframes strobeBg{0%{background:radial-gradient(circle at 50% 42%,#991B1B 0%,#450A0A 55%,#1C0505 100%)}25%{background:radial-gradient(circle at 50% 42%,#7C2D12 0%,#431407 55%,#1C0A05 100%)}50%{background:radial-gradient(circle at 50% 42%,#854D0E 0%,#422006 55%,#1A1005 100%)}75%{background:radial-gradient(circle at 50% 42%,#9D174D 0%,#500724 55%,#1C0512 100%)}100%{background:radial-gradient(circle at 50% 42%,#991B1B 0%,#450A0A 55%,#1C0505 100%)}}
+.boom.shakeBig{animation:shkBig .5s,strobeBg .9s steps(1) .5s infinite}
+.boom.party:not(.shakeBig){animation:strobeBg .9s steps(1) infinite}
+@keyframes shkBig{0%,100%{transform:translate(0,0)}15%{transform:translate(-14px,6px)}30%{transform:translate(12px,-8px)}45%{transform:translate(-10px,-4px)}60%{transform:translate(9px,7px)}75%{transform:translate(-6px,3px)}90%{transform:translate(4px,-2px)}}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}
+@media (prefers-reduced-motion: reduce){
+.boom.party,.boom.shakeBig{animation:none}
+.boom-num{animation:none}
+.fuse-spark{animation:none}
+}
 </style>
 </head>
 <body>
 <nav class="pk-topbar no-print">
 <a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
 <button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+<button class="pk-nav-btn" id="audioBtn" onclick="toggleAudio()" aria-pressed="true">🔊 音效／音樂：開</button>
 </nav>
 
 <div class="wrap" id="app">
@@ -121,9 +134,12 @@ h1.page-title{font-size:2rem;margin:0 0 6px;text-align:center;letter-spacing:2px
 <p class="hint">全部喺呢部機進行，唔使上網、唔會上傳任何嘢。<br>投影上大螢幕，成組一齊玩最過癮。</p>
 </div>
 
+<canvas id="confettiCanvas" class="hidden"></canvas>
+
 <!-- 爆炸畫面 -->
 <div class="boom hidden" id="boomPanel">
 <div class="boom-emoji">💥</div>
+<div class="boom-num hidden" id="boomNum"></div>
 <h2>砰！中咗啦！</h2>
 <p id="boomTxt">嗌中咗炸彈數字嗰位組員出局！</p>
 <div class="row-btns">
@@ -227,15 +243,26 @@ function startGame(){
   newGame(selectedMax);
   setupPanel.classList.add('hidden');
   boomPanel.classList.add('hidden');
+  boomPanel.classList.remove('party','shakeBig');
+  Confetti.stop();
   gamePanel.classList.remove('hidden');
   setMsg('炸彈已經藏好！組員輪流嗌數啦','');
   render();
+  AudioSys.unlock();
+  AudioSys.startBgm();
 }
 function showBoom(n){
   $('boomTxt').textContent='嗌出 '+n+' 嗰位組員，啱啱嗌中咗炸彈數字 '+n+'！';
+  var bn=$('boomNum');bn.textContent=n;bn.classList.remove('hidden');
   gamePanel.classList.add('hidden');
   boomPanel.classList.remove('hidden');
+  boomPanel.classList.remove('party','shakeBig');void boomPanel.offsetWidth;
+  if(!AudioSys.isReduced())boomPanel.classList.add('party','shakeBig');
   document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');
+  AudioSys.stopBgm();
+  AudioSys.boom();
+  AudioSys.fanfare();
+  Confetti.launch();
 }
 function submitEntry(){
   if(entryStr===''){setMsg('先入一個數字，再撳「確定」','warn');return;}
@@ -244,6 +271,7 @@ function submitEntry(){
   if(!res.ok){
     setMsg('「'+n+'」已經唔喺而家範圍入面，嗌過或者出界啦','warn');
     gamePanel.classList.remove('shake');void gamePanel.offsetWidth;gamePanel.classList.add('shake');
+    AudioSys.buzz();
     entryStr='';renderEntry();return;
   }
   entryStr='';
@@ -252,19 +280,22 @@ function submitEntry(){
   else if(res.dir==='up')setMsg('唔中！炸彈大過 '+n+'，範圍縮到 '+state.lo+' – '+state.hi,'');
   else setMsg('唔中！炸彈細過 '+n+'，範圍縮到 '+state.lo+' – '+state.hi,'');
   render();
+  AudioSys.confirm();
+  AudioSys.sweep(fusePct());
 }
 $('keypad').addEventListener('click',function(e){
   var b=e.target.closest('.key');if(!b||b.disabled)return;
   var k=b.getAttribute('data-k');
-  if(k==='clear'){entryStr='';renderEntry();return;}
+  if(k==='clear'){entryStr='';renderEntry();AudioSys.blip(0.5);return;}
   if(k==='ok'){submitEntry();return;}
   if(entryStr.length>=String(state?state.max:500).length)return;
   entryStr=(entryStr==='0')?k:entryStr+k;
   renderEntry();
+  AudioSys.blip(1);
 });
 document.addEventListener('keydown',function(e){
   if(!state||state.over||gamePanel.classList.contains('hidden'))return;
-  if(/^[0-9]$/.test(e.key)){if(entryStr.length<String(state.max).length){entryStr=(entryStr==='0')?e.key:entryStr+e.key;renderEntry();}}
+  if(/^[0-9]$/.test(e.key)){if(entryStr.length<String(state.max).length){entryStr=(entryStr==='0')?e.key:entryStr+e.key;renderEntry();AudioSys.blip(1);}}
   else if(e.key==='Enter'){submitEntry();}
   else if(e.key==='Backspace'){entryStr=entryStr.slice(0,-1);renderEntry();}
 });
@@ -273,12 +304,205 @@ $('restartBtn').addEventListener('click',startGame);
 $('nextBtn').addEventListener('click',startGame);
 function backToSetup(){
   boomPanel.classList.add('hidden');
+  boomPanel.classList.remove('party','shakeBig');
+  Confetti.stop();
+  AudioSys.stopBgm();
   gamePanel.classList.add('hidden');
   setupPanel.classList.remove('hidden');
   state=null;entryStr='';
 }
 $('backBtn').addEventListener('click',backToSetup);
 $('boomBackBtn').addEventListener('click',backToSetup);
+
+/* ---------- 音效／音樂：全部用 Web Audio 即時合成，唔用任何外部檔案 ---------- */
+var AudioSys=(function(){
+  var ctx=null,master=null,noiseBuf=null;
+  var enabled=true;
+  try{enabled=localStorage.getItem('pk-nb-audio')!=='off';}catch(e){}
+  var reduced=false;
+  try{reduced=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+  function ensure(){
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return false;
+      try{
+        ctx=new AC();
+        master=ctx.createGain();master.gain.value=0.9;master.connect(ctx.destination);
+        var len=ctx.sampleRate;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+        var d=noiseBuf.getChannelData(0);
+        for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+      }catch(e){ctx=null;return false;}
+    }
+    if(ctx.state==='suspended')ctx.resume();
+    return true;
+  }
+  function tone(o){
+    if(!enabled||!ensure())return;
+    try{
+      var t=(typeof o.when==='number')?o.when:ctx.currentTime+(o.delay||0);
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type=o.type||'sine';
+      osc.frequency.setValueAtTime(o.f0,t);
+      if(o.f1)osc.frequency.exponentialRampToValueAtTime(Math.max(20,o.f1),t+o.dur);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(o.vol||0.2,t+(o.a||0.01));
+      g.gain.exponentialRampToValueAtTime(0.0001,t+o.dur);
+      osc.connect(g);g.connect(o.dest||master);
+      osc.start(t);osc.stop(t+o.dur+0.05);
+    }catch(e){}
+  }
+  /* ----- 背景音樂：低音脈衝＋疏落高音，範圍越窄越快越高 ----- */
+  var bgmGain=null,bgmTimer=null,bgmStep=0,bgmNext=0,bgmOn=false;
+  function bgmTick(){
+    if(!bgmOn||!ctx)return;
+    var pct=fusePct();
+    var tension=1-pct/100;
+    var interval=0.46-tension*0.22;
+    var root=98+tension*49;
+    while(bgmNext<ctx.currentTime+0.18){
+      var s=bgmStep,w=bgmNext;
+      var f=root*((s%8===4)?1.5:1);
+      tone({type:'triangle',f0:f,dur:0.16,vol:0.15,when:w,dest:bgmGain});
+      if(s%2===0)tone({type:'sine',f0:f/2,dur:0.2,vol:0.09,when:w,dest:bgmGain});
+      if(s%4===2)tone({type:'sine',f0:root*4*((s%16===10)?1.25:1),dur:0.12,vol:0.045,when:w,dest:bgmGain});
+      bgmNext+=interval;bgmStep++;
+    }
+  }
+  function startBgm(){
+    if(!enabled||bgmOn)return;
+    if(!ensure())return;
+    if(!bgmGain){bgmGain=ctx.createGain();bgmGain.gain.value=0.85;bgmGain.connect(master);}
+    bgmOn=true;bgmStep=0;bgmNext=ctx.currentTime+0.06;
+    bgmTimer=setInterval(bgmTick,40);
+    bgmTick();
+  }
+  function stopBgm(){
+    bgmOn=false;
+    if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}
+  }
+  return {
+    isEnabled:function(){return enabled;},
+    isReduced:function(){return reduced;},
+    isBgmOn:function(){return bgmOn;},
+    unlock:function(){if(enabled)ensure();},
+    startBgm:startBgm,
+    stopBgm:stopBgm,
+    toggle:function(){
+      enabled=!enabled;
+      try{localStorage.setItem('pk-nb-audio',enabled?'on':'off');}catch(e){}
+      if(!enabled)stopBgm();
+      else if(state&&!state.over&&!gamePanel.classList.contains('hidden'))startBgm();
+      return enabled;
+    },
+    blip:function(scale){
+      tone({type:'triangle',f0:720*(scale||1),dur:0.055,vol:0.12});
+    },
+    confirm:function(){
+      tone({type:'sine',f0:660,dur:0.09,vol:0.16});
+      tone({type:'sine',f0:990,dur:0.13,vol:0.16,delay:0.07});
+    },
+    sweep:function(pct){
+      var f0=320+(100-pct)*3.2;
+      tone({type:'sine',f0:f0,f1:f0*1.6,dur:0.28,vol:0.15});
+    },
+    buzz:function(){
+      tone({type:'sawtooth',f0:140,f1:90,dur:0.22,vol:0.18});
+      tone({type:'sawtooth',f0:147,f1:95,dur:0.22,vol:0.12});
+    },
+    boom:function(){
+      if(!enabled||!ensure())return;
+      tone({type:'sine',f0:160,f1:32,dur:0.7,vol:0.55,a:0.005});
+      try{
+        var t=ctx.currentTime;
+        var src=ctx.createBufferSource();src.buffer=noiseBuf;
+        var flt=ctx.createBiquadFilter();flt.type='lowpass';
+        flt.frequency.setValueAtTime(3000,t);
+        flt.frequency.exponentialRampToValueAtTime(120,t+0.5);
+        var g=ctx.createGain();
+        g.gain.setValueAtTime(0.5,t);
+        g.gain.exponentialRampToValueAtTime(0.001,t+0.6);
+        src.connect(flt);flt.connect(g);g.connect(master);
+        src.start(t);src.stop(t+0.65);
+      }catch(e){}
+    },
+    fanfare:function(){
+      var notes=[523.25,659.25,783.99,1046.5];
+      for(var i=0;i<notes.length;i++){
+        tone({type:'triangle',f0:notes[i],dur:(i===notes.length-1)?0.55:0.16,vol:0.2,delay:0.15+i*0.12});
+      }
+      tone({type:'sine',f0:1318.5,dur:0.5,vol:0.1,delay:0.15+notes.length*0.12});
+    }
+  };
+})();
+
+/* ---------- 五彩紙屑 ---------- */
+var Confetti=(function(){
+  var cv=null,cx=null,parts=[],rafId=null,endAt=0;
+  var COLORS=['#FACC15','#38BDF8','#F97316','#34D399','#F472B6','#F8FAFC'];
+  function spawn(n,burst){
+    for(var i=0;i<n;i++){
+      parts.push({
+        x:window.innerWidth/2+(Math.random()-0.5)*window.innerWidth*0.55,
+        y:burst?window.innerHeight*0.42:-20-Math.random()*window.innerHeight*0.3,
+        vx:(Math.random()-0.5)*(burst?15:2),
+        vy:burst?(Math.random()*-11-3):(2+Math.random()*3),
+        w:6+Math.random()*7,h:8+Math.random()*9,
+        rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,
+        color:COLORS[Math.floor(Math.random()*COLORS.length)]
+      });
+    }
+  }
+  function frame(now){
+    if(!cx){rafId=null;return;}
+    cx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.y<cv.height+30;});
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      p.vy+=0.25;p.x+=p.vx;p.y+=p.vy;p.vx*=0.99;p.rot+=p.vr;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);
+      cx.fillStyle=p.color;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      cx.restore();
+    }
+    if(now<endAt){spawn(3,false);rafId=requestAnimationFrame(frame);}
+    else if(parts.length){rafId=requestAnimationFrame(frame);}
+    else stop();
+  }
+  function launch(){
+    if(AudioSys.isReduced())return;
+    cv=$('confettiCanvas');if(!cv)return;
+    cx=cv.getContext('2d');if(!cx)return;
+    cv.width=window.innerWidth;cv.height=window.innerHeight;
+    cv.classList.remove('hidden');
+    parts=[];spawn(120,true);
+    endAt=performance.now()+2600;
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=requestAnimationFrame(frame);
+  }
+  function stop(){
+    if(rafId)cancelAnimationFrame(rafId);
+    rafId=null;parts=[];
+    if(cv&&cx)cx.clearRect(0,0,cv.width,cv.height);
+    if(cv)cv.classList.add('hidden');
+  }
+  return {launch:launch,stop:stop};
+})();
+
+function paintAudioBtn(){
+  var b=$('audioBtn');if(!b)return;
+  var on=AudioSys.isEnabled();
+  b.textContent=on?'🔊 音效／音樂：開':'🔇 音效／音樂：關';
+  b.setAttribute('aria-pressed',on?'true':'false');
+}
+window.toggleAudio=function(){
+  AudioSys.toggle();
+  paintAudioBtn();
+  if(AudioSys.isEnabled())AudioSys.confirm();
+};
+paintAudioBtn();
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)AudioSys.stopBgm();
+  else if(state&&!state.over&&!gamePanel.classList.contains('hidden'))AudioSys.startBgm();
+});
 
 window.toggleInfo=function(show){
   $('infoModal').classList.toggle('hidden',!show);
@@ -289,7 +513,8 @@ window.__numberBomb={
   remaining:remaining,
   fusePct:fusePct,
   getState:function(){return state;},
-  debugSetBomb:function(n){if(state)state.bomb=n;}
+  debugSetBomb:function(n){if(state)state.bomb=n;},
+  audioState:function(){return {enabled:AudioSys.isEnabled(),bgmOn:AudioSys.isBgmOn(),reduced:AudioSys.isReduced()};}
 };
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
 })();
