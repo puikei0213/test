@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「數字炸彈」終極密碼主持板 | 配記</title>
+<meta name="description" content="系統隨機藏起一個炸彈數字，組員輪流嗌數，大螢幕即時縮窄範圍，引線越燒越短，嗌中嗰個出局。主持唔使記密碼，離線可用，零上傳。">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="widget-shell.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0B1226;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;padding:92px 16px 48px}
+.wrap{max-width:900px;margin:0 auto}
+h1.page-title{font-size:2rem;margin:0 0 6px;text-align:center;letter-spacing:2px}
+.page-sub{color:#CBD5E1;margin:0 0 22px;font-size:1.05rem;text-align:center;line-height:1.6}
+.hidden{display:none!important}
+.panel{background:#131E3D;border:2px solid #2B3D6B;border-radius:20px;padding:22px 18px;margin-bottom:16px}
+.range-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:8px 0 18px}
+.range-btn{flex:1;min-width:140px;border:3px solid #33477A;background:#0F1B38;color:#F8FAFC;padding:18px 10px;border-radius:16px;font-size:1.6rem;font-weight:900;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.range-btn small{display:block;font-size:.95rem;font-weight:600;color:#94A3B8;letter-spacing:1px;margin-top:4px}
+.range-btn.sel{border-color:#FACC15;background:#3A2E05;color:#FDE68A}
+.range-btn.sel small{color:#FDE68A}
+.big-btn{border:none;padding:18px;border-radius:16px;font-size:1.45rem;font-weight:900;letter-spacing:3px;cursor:pointer;font-family:inherit;width:100%}
+.big-btn:active{transform:scale(.97)}
+.btn-go{background:linear-gradient(135deg,#DC2626,#F97316);color:#fff;box-shadow:0 12px 30px rgba(220,38,38,.4)}
+.btn-ghost{background:#1E2A4A;color:#E2E8F0;border:2px solid #33477A}
+.btn-next{background:linear-gradient(135deg,#1D4ED8,#38BDF8);color:#fff;box-shadow:0 12px 30px rgba(37,99,235,.35)}
+.range-display{text-align:center;margin:6px 0 2px}
+.range-nums{font-size:clamp(4rem,15vw,8.5rem);font-weight:900;letter-spacing:2px;line-height:1.05;color:#fff;text-shadow:0 6px 30px rgba(56,189,248,.35)}
+.range-nums .dash{color:#38BDF8;padding:0 .08em}
+.range-label{font-size:1.15rem;color:#94A3B8;letter-spacing:3px}
+.remain{text-align:center;font-size:1.25rem;color:#FDE68A;font-weight:800;letter-spacing:2px;margin-top:8px}
+.fuse-zone{margin:26px auto 8px;max-width:760px;padding:0 6px}
+.fuse-track{position:relative;height:26px}
+.fuse-line{position:absolute;top:50%;left:0;height:8px;transform:translateY(-50%);border-radius:99px;background:repeating-linear-gradient(45deg,#B45309 0 10px,#92400E 10px 20px);transition:width .8s ease;box-shadow:0 0 14px rgba(249,115,22,.35)}
+.fuse-bomb{position:absolute;top:50%;right:-6px;transform:translateY(-50%);font-size:3rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.fuse-spark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:2rem;line-height:1;transition:left .8s ease;animation:sparkShake .18s infinite alternate}
+@keyframes sparkShake{from{margin-top:-3px}to{margin-top:3px}}
+.msg{min-height:2.2em;text-align:center;font-size:1.5rem;font-weight:800;letter-spacing:1px;color:#7DD3FC;line-height:1.4;margin:10px 0 4px}
+.msg.warn{color:#FCA5A5}
+.msg.hot{color:#FDE68A}
+.entry{text-align:center;font-size:clamp(3rem,11vw,5.5rem);font-weight:900;letter-spacing:6px;min-height:1.2em;color:#fff}
+.entry .placeholder{color:#475569}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:14px auto 6px}
+.key{border:2px solid #33477A;background:#16244A;color:#fff;font-size:2.1rem;font-weight:900;padding:20px 0;border-radius:16px;cursor:pointer;font-family:inherit}
+.key:active{transform:scale(.95);background:#1E3263}
+.key.fn{font-size:1.35rem;letter-spacing:2px;color:#FCA5A5}
+.key.ok{background:linear-gradient(135deg,#DC2626,#F97316);border-color:#F97316;color:#fff;font-size:1.5rem;letter-spacing:3px}
+.key:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.history{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{background:#16244A;border:2px solid #2B3D6B;color:#CBD5E1;border-radius:999px;padding:6px 14px;font-size:1.05rem;font-weight:700}
+.chip b{color:#fff}
+.chip .up{color:#7DD3FC}.chip .down{color:#FDBA74}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row-btns .big-btn{flex:1;min-width:180px;font-size:1.15rem;padding:14px;letter-spacing:2px}
+.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.boom{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#7F1D1D 0%,#450A0A 55%,#1C0505 100%);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.boom .boom-emoji{font-size:clamp(6rem,26vw,13rem);line-height:1;animation:boomPop .6s ease}
+@keyframes boomPop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.boom h2{font-size:clamp(2.6rem,9vw,5rem);margin:10px 0 4px;letter-spacing:4px;color:#FDE68A}
+.boom p{font-size:clamp(1.3rem,4.5vw,2rem);color:#FECACA;margin:6px 0 26px;line-height:1.5}
+.boom .big-btn{max-width:420px}
+.boom .row-btns{width:100%;max-width:640px}
+.flash{animation:flashBg .5s}
+@keyframes flashBg{0%{background:#7F1D1D}100%{background:#0B1226}}
+.hint{color:#94A3B8;font-size:.98rem;text-align:center;margin-top:18px;line-height:1.7}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.78);z-index:70;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-card{background:#fff;color:#0F172A;border-radius:18px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:24px}
+.modal-card h2{margin:0 0 10px;font-size:1.3rem;color:#B91C1C}
+.modal-card p,.modal-card li{line-height:1.75;font-size:1.02rem}
+.modal-card ul{padding-left:1.3em}
+</style>
+</head>
+<body>
+<nav class="pk-topbar no-print">
+<a href="../index.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>返回首頁</a>
+<button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+</nav>
+
+<div class="wrap" id="app">
+<h1 class="page-title">💣 數字炸彈主持板</h1>
+<p class="page-sub">系統隨機藏起一個炸彈數字，組員輪流嗌數<br>範圍會越縮越窄，引線越燒越短，嗌中嗰個就出局！</p>
+
+<!-- 設定畫面 -->
+<div class="panel" id="setupPanel">
+<h2 style="margin:0 0 6px;font-size:1.2rem;letter-spacing:2px;color:#FDE68A">① 揀數字範圍</h2>
+<div class="range-btns" id="rangeBtns">
+<button class="range-btn" data-max="50">1 – 50<small>快局・小朋友都啱</small></button>
+<button class="range-btn sel" data-max="100">1 – 100<small>經典玩法</small></button>
+<button class="range-btn" data-max="500">1 – 500<small>長局・大班活動</small></button>
+</div>
+<button class="big-btn btn-go" id="startBtn">開始遊戲 🎬</button>
+<p class="hint">炸彈數字由系統隨機決定，開局之後任何人都唔會見到，<br>直至有人嗌中先會揭曉。主持唔使記密碼，唔會講錯數。</p>
+</div>
+
+<!-- 遊戲畫面 -->
+<div class="panel hidden" id="gamePanel">
+<div class="range-label" style="text-align:center">而家嘅範圍</div>
+<div class="range-display"><div class="range-nums"><span id="loNum">1</span><span class="dash">–</span><span id="hiNum">100</span></div></div>
+<div class="remain" id="remainTxt">仲有 100 個數字</div>
+<div class="fuse-zone"><div class="fuse-track">
+<div class="fuse-line" id="fuseLine" style="width:100%"></div>
+<div class="fuse-spark" id="fuseSpark" style="left:100%">🔥</div>
+<div class="fuse-bomb">💣</div>
+</div></div>
+<div class="msg" id="msg">組員輪流嗌數，主持入數撳「確定」</div>
+<div class="entry" id="entry"><span class="placeholder">＿</span></div>
+<div class="keypad" id="keypad">
+<button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+<button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+<button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+<button class="key fn" data-k="clear">清除</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">確定</button>
+</div>
+<div class="history" id="history"></div>
+<div class="row-btns">
+<button class="big-btn btn-ghost" id="restartBtn">🔄 重新開始（同範圍）</button>
+<button class="big-btn btn-ghost" id="backBtn">↩ 返去揀範圍</button>
+</div>
+</div>
+<p class="hint">全部喺呢部機進行，唔使上網、唔會上傳任何嘢。<br>投影上大螢幕，成組一齊玩最過癮。</p>
+</div>
+
+<!-- 爆炸畫面 -->
+<div class="boom hidden" id="boomPanel">
+<div class="boom-emoji">💥</div>
+<h2>砰！中咗啦！</h2>
+<p id="boomTxt">嗌中咗炸彈數字嗰位組員出局！</p>
+<div class="row-btns">
+<button class="big-btn btn-next" id="nextBtn">▶ 下一局（同範圍）</button>
+<button class="big-btn btn-ghost" id="boomBackBtn">↩ 返去揀範圍</button>
+</div>
+</div>
+
+<!-- 說明書 -->
+<div class="modal hidden" id="infoModal">
+<div class="modal-card">
+<h2>📖 說明書</h2>
+<p><b>玩法（終極密碼）：</b></p>
+<ul>
+<li>主持先揀範圍（1–50／1–100／1–500），撳「開始遊戲」，系統會隨機藏起一個炸彈數字，冇人會知係咩。</li>
+<li>組員輪流嗌一個數字，主持用大鍵盤入數撳「確定」。</li>
+<li>嗌唔中，螢幕會即刻話你知炸彈喺大啲定細啲嗰邊，範圍隨即縮窄，引線亦會燒短一截。</li>
+<li>嗌中炸彈數字嗰位組員出局，可以做個小任務（唱句歌、做個動作）或者由佢開下一局。</li>
+<li>範圍得返一個數字嗰陣，就點都要嗌中，緊張感最高。</li>
+</ul>
+<p><b>主持貼士：</b>範圍以外嘅數字入唔到，唔使驚入錯；隨時可以撳「重新開始」換一個新炸彈。成個遊戲只喺呢部機行，唔使上網。</p>
+<button class="big-btn btn-next" onclick="toggleInfo(false)">知道啦</button>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var state=null;
+var selectedMax=100;
+var entryStr='';
+
+function pickBomb(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+function newGame(max){
+  state={min:1,max:max,lo:1,hi:max,bomb:pickBomb(1,max),history:[],over:false,lastCall:null};
+  entryStr='';
+  return state;
+}
+function call(n){
+  if(!state||state.over)return{ok:false,reason:'not-playing'};
+  if(typeof n!=='number'||isNaN(n)||Math.floor(n)!==n)return{ok:false,reason:'not-integer'};
+  if(n<state.lo||n>state.hi)return{ok:false,reason:'out-of-range'};
+  state.lastCall=n;
+  if(n===state.bomb){
+    state.over=true;
+    state.history.push({n:n,hit:true});
+    return{ok:true,hit:true};
+  }
+  var dir;
+  if(n<state.bomb){state.lo=n+1;dir='up';}
+  else{state.hi=n-1;dir='down';}
+  state.history.push({n:n,hit:false,dir:dir});
+  return{ok:true,hit:false,dir:dir,lo:state.lo,hi:state.hi};
+}
+function remaining(){return state?state.hi-state.lo+1:0;}
+function fusePct(){
+  if(!state)return 100;
+  var total=state.max-state.min;
+  if(total<=0)return 0;
+  return Math.max(0,Math.min(100,(state.hi-state.lo)/total*100));
+}
+
+/* ---------- 畫面 ---------- */
+var $=function(id){return document.getElementById(id);};
+var setupPanel=$('setupPanel'),gamePanel=$('gamePanel'),boomPanel=$('boomPanel');
+
+$('rangeBtns').addEventListener('click',function(e){
+  var b=e.target.closest('.range-btn');if(!b)return;
+  selectedMax=parseInt(b.getAttribute('data-max'),10);
+  var all=document.querySelectorAll('.range-btn');
+  for(var i=0;i<all.length;i++)all[i].classList.toggle('sel',all[i]===b);
+});
+
+function render(){
+  $('loNum').textContent=state.lo;
+  $('hiNum').textContent=state.hi;
+  var r=remaining();
+  $('remainTxt').textContent=(r===1)?'得返 1 個數字，避無可避！':'仲有 '+r+' 個數字';
+  var pct=fusePct();
+  $('fuseLine').style.width=pct+'%';
+  $('fuseSpark').style.left=pct+'%';
+  renderEntry();
+  var h=$('history');h.innerHTML='';
+  state.history.forEach(function(it){
+    var c=document.createElement('span');c.className='chip';
+    if(it.hit)c.innerHTML='<b>'+it.n+'</b> 💥';
+    else c.innerHTML='<b>'+it.n+'</b> '+(it.dir==='up'?'<span class="up">↑ 大啲</span>':'<span class="down">↓ 細啲</span>');
+    h.appendChild(c);
+  });
+}
+function renderEntry(){
+  var e=$('entry');
+  e.innerHTML=entryStr?entryStr:'<span class="placeholder">＿</span>';
+}
+function setMsg(txt,cls){
+  var m=$('msg');m.textContent=txt;m.className='msg'+(cls?' '+cls:'');
+}
+function startGame(){
+  newGame(selectedMax);
+  setupPanel.classList.add('hidden');
+  boomPanel.classList.add('hidden');
+  gamePanel.classList.remove('hidden');
+  setMsg('炸彈已經藏好！組員輪流嗌數啦','');
+  render();
+}
+function showBoom(n){
+  $('boomTxt').textContent='嗌出 '+n+' 嗰位組員，啱啱嗌中咗炸彈數字 '+n+'！';
+  gamePanel.classList.add('hidden');
+  boomPanel.classList.remove('hidden');
+  document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');
+}
+function submitEntry(){
+  if(entryStr===''){setMsg('先入一個數字，再撳「確定」','warn');return;}
+  var n=parseInt(entryStr,10);
+  var res=call(n);
+  if(!res.ok){
+    setMsg('「'+n+'」已經唔喺而家範圍入面，嗌過或者出界啦','warn');
+    gamePanel.classList.remove('shake');void gamePanel.offsetWidth;gamePanel.classList.add('shake');
+    entryStr='';renderEntry();return;
+  }
+  entryStr='';
+  if(res.hit){render();showBoom(n);return;}
+  if(state.lo===state.hi)setMsg('唔中！得返最後一個數字 '+state.lo+'，下一位避無可避！','hot');
+  else if(res.dir==='up')setMsg('唔中！炸彈大過 '+n+'，範圍縮到 '+state.lo+' – '+state.hi,'');
+  else setMsg('唔中！炸彈細過 '+n+'，範圍縮到 '+state.lo+' – '+state.hi,'');
+  render();
+}
+$('keypad').addEventListener('click',function(e){
+  var b=e.target.closest('.key');if(!b||b.disabled)return;
+  var k=b.getAttribute('data-k');
+  if(k==='clear'){entryStr='';renderEntry();return;}
+  if(k==='ok'){submitEntry();return;}
+  if(entryStr.length>=String(state?state.max:500).length)return;
+  entryStr=(entryStr==='0')?k:entryStr+k;
+  renderEntry();
+});
+document.addEventListener('keydown',function(e){
+  if(!state||state.over||gamePanel.classList.contains('hidden'))return;
+  if(/^[0-9]$/.test(e.key)){if(entryStr.length<String(state.max).length){entryStr=(entryStr==='0')?e.key:entryStr+e.key;renderEntry();}}
+  else if(e.key==='Enter'){submitEntry();}
+  else if(e.key==='Backspace'){entryStr=entryStr.slice(0,-1);renderEntry();}
+});
+$('startBtn').addEventListener('click',startGame);
+$('restartBtn').addEventListener('click',startGame);
+$('nextBtn').addEventListener('click',startGame);
+function backToSetup(){
+  boomPanel.classList.add('hidden');
+  gamePanel.classList.add('hidden');
+  setupPanel.classList.remove('hidden');
+  state=null;entryStr='';
+}
+$('backBtn').addEventListener('click',backToSetup);
+$('boomBackBtn').addEventListener('click',backToSetup);
+
+window.toggleInfo=function(show){
+  $('infoModal').classList.toggle('hidden',!show);
+};
+window.__numberBomb={
+  newGame:newGame,
+  call:call,
+  remaining:remaining,
+  fusePct:fusePct,
+  getState:function(){return state;},
+  debugSetBomb:function(n){if(state)state.bomb=n;}
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>
