@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>副本浮水印・指定用途標示｜配記小工具</title>
+<meta name="description" content="拖入身份證或入息證明影像，喺自己部機平鋪「副本 COPY — 只供指定用途＋日期」斜角浮水印，匯出燒錄版副本，零上傳。">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#101828">
+<link rel="stylesheet" href="widget-shell.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans TC', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #101828; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 92px 16px 130px; }
+    .wrap { width: 100%; max-width: 760px; display: flex; flex-direction: column; align-items: center; }
+    h1 { font-size: clamp(1.35rem, 5.5vw, 1.9rem); font-weight: 900; text-align: center; line-height: 1.35; }
+    .subtitle { color: #94A3B8; font-size: 0.95rem; margin-top: 8px; text-align: center; line-height: 1.6; }
+    .privacy-note { margin-top: 12px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #BAE6FD; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 999px; text-align: center; }
+    .drop { margin-top: 26px; width: 100%; border: 2px dashed rgba(148,163,184,0.5); border-radius: 20px; padding: 44px 20px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: rgba(255,255,255,0.03); }
+    .drop:hover, .drop.over { border-color: #38BDF8; background: rgba(56,189,248,0.07); }
+    .drop .big { font-size: 1.15rem; font-weight: 900; }
+    .drop .small { color: #94A3B8; font-size: 0.88rem; margin-top: 8px; line-height: 1.6; }
+    input[type=file] { display: none; }
+    .editor { display: none; width: 100%; margin-top: 22px; flex-direction: column; align-items: center; }
+    .editor.on { display: flex; }
+    .canvas-box { width: 100%; display: flex; justify-content: center; }
+    canvas#cv { max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 44px rgba(0,0,0,0.45); background: #0B1120; }
+    .wm-line { margin-top: 14px; font-size: 0.9rem; line-height: 1.65; text-align: center; color: #CBD5E1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); padding: 10px 16px; border-radius: 14px; width: 100%; word-break: break-all; }
+    .wm-line .lbl { color: #94A3B8; font-weight: 700; }
+    .wm-line .txt { color: #FCA5A5; font-weight: 900; }
+    .toolbar { margin-top: 16px; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .tb-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tb-label { font-size: 0.85rem; font-weight: 700; color: #94A3B8; min-width: 64px; }
+    .seg { display: flex; background: rgba(255,255,255,0.07); border-radius: 999px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+    .seg button { border: none; background: transparent; color: #CBD5E1; font-size: 0.92rem; font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
+    .seg button.active { background: linear-gradient(135deg, #1B75BC, #38BDF8); color: #fff; }
+    input[type=range] { flex: 1; min-width: 120px; accent-color: #38BDF8; height: 28px; }
+    .size-val { font-variant-numeric: tabular-nums; font-weight: 700; color: #E2E8F0; min-width: 52px; text-align: right; }
+    input[type=text] { flex: 1; min-width: 180px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 0.95rem; padding: 10px 14px; border-radius: 12px; outline: none; }
+    input[type=text]:focus { border-color: #38BDF8; }
+    input[type=text]::placeholder { color: #64748B; }
+    .date-val { font-weight: 700; color: #E2E8F0; font-variant-numeric: tabular-nums; }
+    .actions { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .btn-sub { border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #E2E8F0; font-size: 0.95rem; font-weight: 700; padding: 12px 22px; border-radius: 999px; cursor: pointer; }
+    .done-note { display: none; margin-top: 14px; color: #6EE7B7; font-weight: 700; font-size: 0.95rem; text-align: center; line-height: 1.6; }
+    .done-note.on { display: block; }
+    .donebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: none; justify-content: center; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: rgba(9, 15, 28, 0.92); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.1); }
+    .donebar.on { display: flex; }
+    .donebar-inner { width: 100%; max-width: 760px; display: flex; align-items: center; gap: 10px; }
+    .btn-done { flex: 1; border: none; background: linear-gradient(135deg, #059669, #34D399); color: #fff; font-size: 1.02rem; font-weight: 900; padding: 14px 10px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 22px rgba(5,150,105,0.45); white-space: nowrap; }
+    .btn-done:disabled { opacity: 0.6; }
+</style>
+</head>
+<body>
+    <nav class="pk-topbar">
+        <a href="../tools.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>小工具</a>
+        <button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+    </nav>
+
+    <div class="wrap">
+        <h1>📄 副本浮水印・指定用途標示</h1>
+        <p class="subtitle">幫身份證、入息證明等文件副本加「副本・只供指定用途」浮水印，<br>副本就算俾人挪用，都追得返當日係為咗邊個用途而俾出。</p>
+        <div class="privacy-note">🔒 全部喺你部機入面處理，文件影像唔會上傳去任何伺服器</div>
+
+        <label class="drop" id="drop">
+            <div class="big">㩒呢度揀一張文件影像，或者拖入嚟</div>
+            <div class="small">支援 JPG / PNG，一次一張；原圖唔會被改動，處理完匯出新檔案</div>
+            <input type="file" id="file" accept="image/jpeg,image/png">
+        </label>
+
+        <section class="editor" id="editor">
+            <div class="canvas-box"><canvas id="cv" width="800" height="600"></canvas></div>
+            <div class="wm-line"><span class="lbl">浮水印文字：</span><span class="txt" id="wmText"></span></div>
+            <div class="toolbar">
+                <div class="tb-row">
+                    <span class="tb-label">用途</span>
+                    <div class="seg" id="purposeSeg">
+                        <button data-purpose="基金／部門申請" class="active">基金／部門申請</button>
+                        <button data-purpose="房屋／醫療資助申請">房屋／醫療資助申請</button>
+                        <button data-purpose="轉介服務">轉介服務</button>
+                        <button data-purpose="內部存檔">內部存檔</button>
+                    </div>
+                </div>
+                <div class="tb-row">
+                    <span class="tb-label">自訂用途</span>
+                    <input type="text" id="customPurpose" maxlength="30" placeholder="唔使揀預設嗰陣，打返自己嘅用途（有填就用呢個）">
+                </div>
+                <div class="tb-row">
+                    <span class="tb-label">日期</span>
+                    <span class="date-val" id="dateVal"></span>
+                    <span style="color:#94A3B8;font-size:0.82rem;">（自動帶入今日，唔使自己打）</span>
+                </div>
+                <div class="tb-row">
+                    <span class="tb-label">字體大小</span>
+                    <input type="range" id="fontSize" min="2" max="9" value="4.5" step="0.5">
+                    <span class="size-val" id="fontSizeVal">4.5%</span>
+                </div>
+                <div class="tb-row">
+                    <span class="tb-label">浮水印密度</span>
+                    <input type="range" id="density" min="1" max="3" value="2" step="0.25">
+                    <span class="size-val" id="densityVal">標準</span>
+                </div>
+                <div class="tb-row">
+                    <span class="tb-label">透明度</span>
+                    <input type="range" id="opacity" min="10" max="60" value="28" step="2">
+                    <span class="size-val" id="opacityVal">28%</span>
+                </div>
+                <div class="tb-row">
+                    <span class="tb-label">匯出格式</span>
+                    <div class="seg" id="formatSeg">
+                        <button data-format="jpg" class="active">JPG</button>
+                        <button data-format="png">PNG</button>
+                    </div>
+                </div>
+            </div>
+            <div class="actions">
+                <button class="btn-sub" id="changeBtn">↩ 換另一張</button>
+            </div>
+            <div class="done-note" id="doneNote"></div>
+        </section>
+    </div>
+
+    <div class="donebar" id="donebar">
+        <div class="donebar-inner">
+            <button class="btn-done" id="doneBtn">✅ 加好浮水印・下載副本</button>
+        </div>
+    </div>
+
+    <div class="pk-modal-overlay" id="infoModal">
+        <div class="pk-modal-content">
+            <h2>📖 說明書</h2>
+            <p><strong>點用：</strong></p>
+            <ul>
+                <li>揀一張身份證、入息證明或其他文件嘅影像（JPG / PNG），畫面即刻會預覽加好浮水印嘅效果。</li>
+                <li>揀返用途預設，或者自己打用途；日期會自動帶入今日。浮水印文字係「副本 COPY — 只供［用途］・［日期］」，會斜角平鋪成張圖。</li>
+                <li>字體大小、密度、透明度隨時調校，預覽即時更新；調到浮水印橫跨成張圖、但唔遮住要核對嘅資料就啱。</li>
+                <li>㩒最底綠色掣下載副本，浮水印會燒錄入影像，拎去交表或者傳俾相關機構都得。</li>
+            </ul>
+            <p><strong>點解要加：</strong></p>
+            <ul>
+                <li>私隱專員公署《身份證號碼及其他身分代號實務守則》列明，紙張形式嘅身份證副本應橫跨影像加上「副本」字眼，並以機密方式保管。</li>
+                <li>寫明指定用途同日期，副本俾人攞去做其他用途嗰陣，一眼就睇得出唔係原本嗰次申請。</li>
+            </ul>
+            <p><strong>私隱承諾：</strong>成個過程只喺你部裝置嘅瀏覽器入面做，唔經任何伺服器，離線都用得。匯出嗰陣影像會重新編碼，原圖入面嘅 EXIF 資料（例如影相位置）唔會跟住副本走。</p>
+            <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+        </div>
+    </div>
+
+<script>
+    function toggleInfo(show) { document.getElementById('infoModal').style.display = show ? 'flex' : 'none'; }
+
+    var cv = document.getElementById('cv');
+    var ctx = cv.getContext('2d');
+    var editor = document.getElementById('editor');
+    var donebar = document.getElementById('donebar');
+    var doneNote = document.getElementById('doneNote');
+    var wmTextEl = document.getElementById('wmText');
+    var srcImg = null;        // 已載入嘅原圖
+    var srcName = 'document'; // 原檔名（唔連副檔名）
+    var outFormat = 'jpg';
+
+    // 今日日期（本機日期）：浮水印用「2026年12月27日」，檔名用 2026-12-27
+    var now = new Date();
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    var dateText = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+    var dateFile = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    document.getElementById('dateVal').textContent = dateText;
+
+    function currentPurpose() {
+        var custom = document.getElementById('customPurpose').value.trim();
+        if (custom) return custom;
+        var active = document.querySelector('#purposeSeg button.active');
+        return active ? active.getAttribute('data-purpose') : '';
+    }
+    function watermarkText() {
+        return '副本 COPY — 只供' + currentPurpose() + '・' + dateText;
+    }
+
+    function render() {
+        if (!srcImg) return;
+        var maxSide = 3000;
+        var scale = Math.min(1, maxSide / Math.max(srcImg.naturalWidth, srcImg.naturalHeight));
+        var w = Math.round(srcImg.naturalWidth * scale);
+        var h = Math.round(srcImg.naturalHeight * scale);
+        cv.width = w; cv.height = h;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(srcImg, 0, 0, w, h);
+
+        var text = watermarkText();
+        wmTextEl.textContent = text;
+
+        var fontPx = Math.max(14, Math.round(w * parseFloat(document.getElementById('fontSize').value) / 100));
+        var density = parseFloat(document.getElementById('density').value); // 1=疏 … 3=密
+        var opacity = parseInt(document.getElementById('opacity').value, 10) / 100;
+
+        ctx.save();
+        ctx.font = '900 ' + fontPx + 'px "Noto Sans TC", -apple-system, sans-serif';
+        ctx.fillStyle = '#B91C1C';
+        ctx.globalAlpha = opacity;
+        ctx.textBaseline = 'middle';
+        var textW = ctx.measureText(text).width;
+        var gapX = textW * (0.55 / density) + fontPx * 0.6;
+        var gapY = fontPx * (4.2 / density);
+        var diag = Math.sqrt(w * w + h * h);
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(-Math.PI / 7); // 約 -25.7° 斜角
+        for (var y = -diag; y <= diag; y += gapY) {
+            var rowShift = (Math.round((y + diag) / gapY) % 2) ? (textW + gapX) / 2 : 0;
+            for (var x = -diag; x <= diag; x += textW + gapX) {
+                ctx.fillText(text, x + rowShift, y);
+            }
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+    }
+
+    function loadFile(file) {
+        if (!file) return;
+        if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+            alert('呢個工具只支援 JPG / PNG 影像，請揀返文件影像。');
+            return;
+        }
+        srcName = file.name.replace(/\.[^.]+$/, '') || 'document';
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function() {
+            srcImg = img;
+            editor.classList.add('on');
+            donebar.classList.add('on');
+            doneNote.classList.remove('on');
+            render();
+            editor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        img.onerror = function() {
+            URL.revokeObjectURL(url);
+            alert('讀唔到呢張影像，試下另一張。');
+        };
+        img.src = url;
+    }
+
+    var drop = document.getElementById('drop');
+    var fileInput = document.getElementById('file');
+    fileInput.addEventListener('change', function() {
+        loadFile(this.files && this.files[0]);
+        this.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function(ev) {
+        drop.addEventListener(ev, function(e) { e.preventDefault(); drop.classList.add('over'); });
+    });
+    ['dragleave', 'drop'].forEach(function(ev) {
+        drop.addEventListener(ev, function(e) { e.preventDefault(); drop.classList.remove('over'); });
+    });
+    drop.addEventListener('drop', function(e) {
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        loadFile(f);
+    });
+
+    document.getElementById('changeBtn').addEventListener('click', function() { fileInput.click(); });
+
+    // 用途預設
+    document.querySelectorAll('#purposeSeg button').forEach(function(b) {
+        b.addEventListener('click', function() {
+            document.querySelectorAll('#purposeSeg button').forEach(function(x) { x.classList.remove('active'); });
+            b.classList.add('active');
+            render();
+        });
+    });
+    document.getElementById('customPurpose').addEventListener('input', render);
+
+    // 匯出格式
+    document.querySelectorAll('#formatSeg button').forEach(function(b) {
+        b.addEventListener('click', function() {
+            document.querySelectorAll('#formatSeg button').forEach(function(x) { x.classList.remove('active'); });
+            b.classList.add('active');
+            outFormat = b.getAttribute('data-format');
+        });
+    });
+
+    // 調校滑桿
+    var densityNames = { '1': '疏', '1.25': '疏', '1.5': '較疏', '1.75': '較疏', '2': '標準', '2.25': '較密', '2.5': '較密', '2.75': '密', '3': '密' };
+    function bindSlider(id, valId, fmt) {
+        var el = document.getElementById(id);
+        el.addEventListener('input', function() {
+            document.getElementById(valId).textContent = fmt(el.value);
+            render();
+        });
+    }
+    bindSlider('fontSize', 'fontSizeVal', function(v) { return v + '%'; });
+    bindSlider('density', 'densityVal', function(v) { return densityNames[v] || v; });
+    bindSlider('opacity', 'opacityVal', function(v) { return v + '%'; });
+
+    // 下載副本（浮水印已燒錄入 canvas，重新編碼 = EXIF 唔跟走）
+    document.getElementById('doneBtn').addEventListener('click', function() {
+        if (!srcImg) return;
+        var type = outFormat === 'png' ? 'image/png' : 'image/jpeg';
+        var ext = outFormat === 'png' ? 'png' : 'jpg';
+        cv.toBlob(function(blob) {
+            if (!blob) return;
+            // 檔名只用英數同連字號（跟返站內其他工具慣例，任何裝置都唔會亂碼或跌名）
+            var safeBase = srcName.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'document';
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = safeBase + '-copy-' + dateFile + '.' + ext;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function() { URL.revokeObjectURL(a.href); }, 4000);
+            doneNote.innerHTML = '✓ 已下載副本：' + a.download + ' — 浮水印已經黐實入影像，拎去交表就得。';
+            doneNote.classList.add('on');
+        }, type, 0.92);
+    });
+</script>
+</body>
+</html>
