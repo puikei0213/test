@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>小組圖卡溝通板｜配記小工具</title>
+<meta name="description" content="㩒大圖卡拼成一句，再用廣東話讀出嚟，俾 SEN 同言語困難組員自己表達想要咩、覺得點、要咩幫忙；可自訂加卡，全部喺本機運作，零上傳。">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#101828">
+<link rel="stylesheet" href="widget-shell.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans TC', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #101828; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 92px 16px 60px; }
+    .wrap { width: 100%; max-width: 860px; display: flex; flex-direction: column; align-items: center; }
+    h1 { font-size: clamp(1.35rem, 5.5vw, 1.9rem); font-weight: 900; text-align: center; line-height: 1.35; }
+    .subtitle { color: #94A3B8; font-size: 0.95rem; margin-top: 8px; text-align: center; line-height: 1.6; }
+    .privacy-note { margin-top: 12px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #BAE6FD; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 999px; text-align: center; }
+
+    .sentence-panel { margin-top: 24px; width: 100%; background: #FFFFFF; border-radius: 20px; padding: 16px; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }
+    .sentence-label { color: #64748B; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; min-height: 64px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; background: #1B75BC; color: #fff; border-radius: 16px; padding: 10px 8px 10px 14px; font-size: 1.2rem; font-weight: 900; line-height: 1.2; }
+    .chip .chip-sym { font-size: 1.5rem; }
+    .chip .chip-del { border: none; background: rgba(255,255,255,0.22); color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 1.05rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .chip .chip-del:active { transform: scale(0.94); }
+    .chips-empty { color: #94A3B8; font-size: 1.05rem; font-weight: 700; }
+    .sentence-actions { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-speak { flex: 1; min-width: 200px; border: none; background: linear-gradient(135deg, #1B75BC, #38BDF8); color: #fff; font-size: 1.25rem; font-weight: 900; padding: 16px 20px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 22px rgba(27,117,188,0.45); }
+    .btn-speak:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
+    .btn-speak:active { transform: scale(0.98); }
+    .btn-clear { border: 2px solid #E2E8F0; background: #fff; color: #334155; font-size: 1.05rem; font-weight: 900; padding: 14px 24px; border-radius: 999px; cursor: pointer; }
+    .btn-clear:disabled { opacity: 0.45; cursor: default; }
+    .btn-clear:active { transform: scale(0.97); }
+    .voice-note { display: none; margin-top: 10px; color: #94A3B8; font-size: 0.82rem; text-align: center; line-height: 1.5; }
+    .voice-note.on { display: block; }
+
+    .tabs { margin-top: 26px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .tab-btn { border: 2px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #CBD5E1; font-size: 1.05rem; font-weight: 900; padding: 12px 22px; border-radius: 999px; cursor: pointer; min-height: 48px; transition: all 0.2s ease; }
+    .tab-btn.active { background: linear-gradient(135deg, #1B75BC, #38BDF8); border-color: transparent; color: #fff; }
+    .tab-btn:active { transform: scale(0.97); }
+
+    .card-grid { margin-top: 18px; width: 100%; display: none; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 12px; }
+    .card-grid.on { display: grid; }
+    .aac-card { position: relative; border: none; border-top: 7px solid #54A0FF; background: #FFFFFF; color: #1E293B; border-radius: 20px; padding: 16px 6px 14px; min-height: 118px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: transform 0.2s ease; }
+    .aac-card:active { transform: scale(0.96); }
+    .aac-card .sym { font-size: 2.6rem; line-height: 1.1; }
+    .aac-card .lbl { font-size: 1.15rem; font-weight: 900; line-height: 1.25; text-align: center; }
+    .aac-card .card-del { position: absolute; top: 6px; right: 6px; border: none; background: #F1F5F9; color: #64748B; width: 32px; height: 32px; border-radius: 50%; font-size: 0.95rem; font-weight: 900; cursor: pointer; line-height: 1; }
+    .aac-card .card-del:active { transform: scale(0.92); }
+    .grid-empty { display: none; margin-top: 18px; color: #94A3B8; font-size: 0.98rem; font-weight: 700; text-align: center; line-height: 1.6; }
+    .grid-empty.on { display: block; }
+
+    .add-panel { display: none; margin-top: 22px; width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 16px; flex-direction: column; gap: 12px; }
+    .add-panel.on { display: flex; }
+    .add-title { font-size: 1rem; font-weight: 900; }
+    .add-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .add-row input[type=text] { flex: 1; min-width: 160px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 1rem; padding: 12px 14px; border-radius: 12px; outline: none; }
+    .add-row input[type=text]:focus { border-color: #38BDF8; }
+    .add-row input[type=text]::placeholder { color: #64748B; }
+    .add-row select { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 1.4rem; padding: 8px 12px; border-radius: 12px; outline: none; min-height: 48px; }
+    .add-row select option { color: #1E293B; }
+    .btn-add { border: none; background: linear-gradient(135deg, #1B75BC, #38BDF8); color: #fff; font-size: 1rem; font-weight: 900; padding: 12px 24px; border-radius: 999px; cursor: pointer; min-height: 48px; }
+    .btn-add:active { transform: scale(0.97); }
+    .add-hint { color: #94A3B8; font-size: 0.85rem; line-height: 1.6; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .aac-card, .tab-btn, .btn-speak, .btn-clear, .btn-add, .chip .chip-del { transition: none; }
+    }
+</style>
+</head>
+<body>
+    <nav class="pk-topbar">
+        <a href="../tools.html" class="pk-nav-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5" fill="#1B75BC"/><rect x="13" y="3" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="3" y="13" width="8" height="8" rx="2.5" fill="#38BDF8"/><rect x="13" y="13" width="8" height="8" rx="2.5" fill="#1B75BC"/></svg>小工具</a>
+        <button class="pk-nav-btn" onclick="toggleInfo(true)"><span class="pk-emoji">📖</span>說明書</button>
+    </nav>
+
+    <div class="wrap">
+        <h1>🗣️ 小組圖卡溝通板</h1>
+        <p class="subtitle">㩒圖卡拼成一句，再讀出嚟，<br>自己講出想要咩、覺得點、要咩幫忙。</p>
+        <div class="privacy-note">🔒 全部喺你部機入面運作，自訂卡只存喺呢部裝置，唔會上傳</div>
+
+        <section class="sentence-panel" aria-label="句子欄">
+            <div class="sentence-label">我想講：</div>
+            <div class="chips" id="chips"><span class="chips-empty" id="chipsEmpty">㩒下面啲圖卡，卡會排入嚟呢度</span></div>
+            <div class="sentence-actions">
+                <button class="btn-speak" id="speakBtn" disabled>🔊 讀出嚟</button>
+                <button class="btn-clear" id="clearBtn" disabled>清空</button>
+            </div>
+            <p class="voice-note" id="voiceNote">呢部裝置暫時未有粵語語音，讀出嚟會用裝置嘅中文語音。</p>
+        </section>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="圖卡分類"></div>
+        <div id="grids"></div>
+        <p class="grid-empty" id="gridEmpty">未有自訂卡。用下面表格加第一張，例如組員鍾意嘅食物或者活動。</p>
+
+        <section class="add-panel" id="addPanel">
+            <div class="add-title">＋ 加自訂卡</div>
+            <div class="add-row">
+                <input type="text" id="customText" maxlength="8" placeholder="卡上面嘅文字，例如：食蘋果" aria-label="自訂卡文字">
+                <select id="customSym" aria-label="自訂卡符號">
+                    <option value="⭐">⭐</option>
+                    <option value="❤️">❤️</option>
+                    <option value="👍">👍</option>
+                    <option value="👎">👎</option>
+                    <option value="🍎">🍎</option>
+                    <option value="🍌">🍌</option>
+                    <option value="🥛">🥛</option>
+                    <option value="🍚">🍚</option>
+                    <option value="🍜">🍜</option>
+                    <option value="🧸">🧸</option>
+                    <option value="⚽">⚽</option>
+                    <option value="🏀">🏀</option>
+                    <option value="📚">📚</option>
+                    <option value="✏️">✏️</option>
+                    <option value="🎈">🎈</option>
+                    <option value="🚗">🚗</option>
+                    <option value="🚌">🚌</option>
+                    <option value="📱">📱</option>
+                    <option value="💻">💻</option>
+                    <option value="🎮">🎮</option>
+                    <option value="☀️">☀️</option>
+                    <option value="🌧️">🌧️</option>
+                    <option value="🐶">🐶</option>
+                    <option value="🐱">🐱</option>
+                </select>
+                <button class="btn-add" id="addBtn">加卡</button>
+            </div>
+            <p class="add-hint">自訂卡會存喺呢部裝置，重新開頁都仲喺度；㩒自訂卡右上角嘅 ✕ 可以刪走。</p>
+        </section>
+    </div>
+
+    <div class="pk-modal-overlay" id="infoModal">
+        <div class="pk-modal-content">
+            <h2>📖 說明書</h2>
+            <p>俾言語表達困難嘅組員用圖卡拼句，再由裝置讀出嚟，等佢可以自己表達。</p>
+            <ul>
+                <li>㩒分類掣（我想要／我覺得／需要幫忙），再㩒圖卡，卡會順序排入頂部句子欄。</li>
+                <li>㩒「🔊 讀出嚟」，裝置會用廣東話讀出成句；冇粵語語音嘅裝置會改用中文語音。</li>
+                <li>句子欄入面每張卡右邊嘅 ✕ 可以逐張刪走，「清空」就一次過清晒。</li>
+                <li>去「自訂」分類可以加自己嘅卡（文字加符號），存喺呢部裝置，重新開頁都仲喺度；自訂卡可以刪，內置卡唔會俾人刪。</li>
+                <li>全程喺本機運作，唔使上網，唔會上傳任何資料。</li>
+            </ul>
+            <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
+        </div>
+    </div>
+
+<script>
+    function toggleInfo(show) { document.getElementById('infoModal').style.display = show ? 'flex' : 'none'; }
+
+    var CATS = [
+        { id: 'want', name: '我想要', color: '#54A0FF', cards: [
+            { s: '🙋', t: '我想要' }, { s: '🥤', t: '飲水' }, { s: '🍪', t: '食嘢' },
+            { s: '🚻', t: '去廁所' }, { s: '😴', t: '休息' }, { s: '🧩', t: '想玩' },
+            { s: '🎨', t: '想畫畫' }, { s: '🎵', t: '想聽歌' }, { s: '🏠', t: '想返屋企' }
+        ]},
+        { id: 'feel', name: '我覺得', color: '#FDCB6E', cards: [
+            { s: '💭', t: '我覺得' }, { s: '😊', t: '開心' }, { s: '😢', t: '唔開心' },
+            { s: '😠', t: '嬲' }, { s: '😨', t: '驚' }, { s: '🥱', t: '攰' }
+        ]},
+        { id: 'help', name: '需要幫忙', color: '#FF6B6B', cards: [
+            { s: '🆘', t: '要幫手' }, { s: '🤒', t: '唔舒服' }, { s: '🤕', t: '頭痛' },
+            { s: '🙏', t: '唔該' }, { s: '✅', t: '係' }, { s: '❌', t: '唔係' },
+            { s: '❓', t: '我唔明' }, { s: '✋', t: '等一等' }
+        ]},
+        { id: 'mine', name: '自訂', color: '#2ECC71', cards: [] }
+    ];
+    var LS_KEY = 'pk-aac-custom-cards-v1';
+    var sentence = [];
+    var activeCat = 'want';
+
+    function loadCustom() {
+        try {
+            var raw = localStorage.getItem(LS_KEY);
+            var arr = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(arr)) return [];
+            return arr.filter(function(c) { return c && typeof c.t === 'string' && typeof c.s === 'string' && c.t.trim(); });
+        } catch (e) { return []; }
+    }
+    function saveCustom() {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(CATS[3].cards)); } catch (e) {}
+    }
+    CATS[3].cards = loadCustom();
+
+    var tabsEl = document.getElementById('tabs');
+    var gridsEl = document.getElementById('grids');
+    var gridEmptyEl = document.getElementById('gridEmpty');
+    var addPanelEl = document.getElementById('addPanel');
+
+    function buildTabs() {
+        tabsEl.innerHTML = '';
+        CATS.forEach(function(cat) {
+            var b = document.createElement('button');
+            b.className = 'tab-btn' + (cat.id === activeCat ? ' active' : '');
+            b.textContent = cat.name;
+            b.setAttribute('role', 'tab');
+            b.setAttribute('data-cat', cat.id);
+            b.addEventListener('click', function() { activeCat = cat.id; buildTabs(); buildGrids(); });
+            tabsEl.appendChild(b);
+        });
+    }
+
+    function makeCard(cat, card, isCustom) {
+        var b = document.createElement('button');
+        b.className = 'aac-card';
+        b.style.borderTopColor = cat.color;
+        b.setAttribute('data-text', card.t);
+        if (!isCustom) b.setAttribute('data-builtin', '1');
+        var sym = document.createElement('span');
+        sym.className = 'sym';
+        sym.textContent = card.s;
+        var lbl = document.createElement('span');
+        lbl.className = 'lbl';
+        lbl.textContent = card.t;
+        b.appendChild(sym);
+        b.appendChild(lbl);
+        b.addEventListener('click', function() {
+            sentence.push({ s: card.s, t: card.t });
+            renderSentence();
+        });
+        if (isCustom) {
+            var del = document.createElement('span');
+            del.className = 'card-del';
+            del.textContent = '✕';
+            del.setAttribute('role', 'button');
+            del.setAttribute('aria-label', '刪除自訂卡 ' + card.t);
+            del.addEventListener('click', function(ev) {
+                ev.stopPropagation();
+                CATS[3].cards = CATS[3].cards.filter(function(c) { return !(c.t === card.t && c.s === card.s); });
+                saveCustom();
+                buildGrids();
+            });
+            b.appendChild(del);
+        }
+        return b;
+    }
+
+    function buildGrids() {
+        gridsEl.innerHTML = '';
+        CATS.forEach(function(cat) {
+            var g = document.createElement('div');
+            g.className = 'card-grid' + (cat.id === activeCat ? ' on' : '');
+            g.setAttribute('data-grid', cat.id);
+            cat.cards.forEach(function(card) { g.appendChild(makeCard(cat, card, cat.id === 'mine')); });
+            gridsEl.appendChild(g);
+        });
+        var isMine = activeCat === 'mine';
+        gridEmptyEl.classList.toggle('on', isMine && CATS[3].cards.length === 0);
+        addPanelEl.classList.toggle('on', isMine);
+    }
+
+    var chipsEl = document.getElementById('chips');
+    var speakBtn = document.getElementById('speakBtn');
+    var clearBtn = document.getElementById('clearBtn');
+
+    function renderSentence() {
+        chipsEl.innerHTML = '';
+        if (sentence.length === 0) {
+            var empty = document.createElement('span');
+            empty.className = 'chips-empty';
+            empty.id = 'chipsEmpty';
+            empty.textContent = '㩒下面啲圖卡，卡會排入嚟呢度';
+            chipsEl.appendChild(empty);
+        } else {
+            sentence.forEach(function(card, idx) {
+                var chip = document.createElement('span');
+                chip.className = 'chip';
+                var sym = document.createElement('span');
+                sym.className = 'chip-sym';
+                sym.textContent = card.s;
+                var txt = document.createElement('span');
+                txt.textContent = card.t;
+                var del = document.createElement('button');
+                del.className = 'chip-del';
+                del.textContent = '✕';
+                del.setAttribute('aria-label', '刪走 ' + card.t);
+                del.addEventListener('click', function() {
+                    sentence.splice(idx, 1);
+                    renderSentence();
+                });
+                chip.appendChild(sym);
+                chip.appendChild(txt);
+                chip.appendChild(del);
+                chipsEl.appendChild(chip);
+            });
+        }
+        speakBtn.disabled = sentence.length === 0;
+        clearBtn.disabled = sentence.length === 0;
+    }
+    function sentenceText() { return sentence.map(function(c) { return c.t; }).join(''); }
+
+    clearBtn.addEventListener('click', function() { sentence = []; renderSentence(); });
+
+    // 朗讀：優先粵語語音，冇就退回 zh-HK
+    function pickVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        var voices = speechSynthesis.getVoices() || [];
+        var i, v;
+        for (i = 0; i < voices.length; i++) { v = voices[i]; if (/^yue/i.test(v.lang || '')) return v; }
+        for (i = 0; i < voices.length; i++) { v = voices[i]; if (/cantonese|粵/i.test(v.name || '')) return v; }
+        for (i = 0; i < voices.length; i++) { v = voices[i]; if ((v.lang || '').toLowerCase() === 'zh-hk') return v; }
+        for (i = 0; i < voices.length; i++) { v = voices[i]; if (/^zh/i.test(v.lang || '')) return v; }
+        return null;
+    }
+    function refreshVoiceNote() {
+        var note = document.getElementById('voiceNote');
+        if (!('speechSynthesis' in window)) { note.classList.add('on'); return; }
+        var voices = speechSynthesis.getVoices() || [];
+        if (voices.length === 0) return; // 未載入完，唔好誤報
+        var hasYue = voices.some(function(v) { return /^yue/i.test(v.lang || '') || /cantonese|粵/i.test(v.name || '') || (v.lang || '').toLowerCase() === 'zh-hk'; });
+        note.classList.toggle('on', !hasYue);
+    }
+    if ('speechSynthesis' in window) {
+        refreshVoiceNote();
+        speechSynthesis.onvoiceschanged = refreshVoiceNote;
+    } else {
+        document.getElementById('voiceNote').classList.add('on');
+    }
+
+    speakBtn.addEventListener('click', function() {
+        if (sentence.length === 0) return;
+        if (!('speechSynthesis' in window)) return;
+        var u = new SpeechSynthesisUtterance(sentenceText());
+        var v = pickVoice();
+        if (v) { u.voice = v; u.lang = v.lang; }
+        else { u.lang = 'zh-HK'; }
+        if (/^yue/i.test(u.lang || '')) u.lang = 'yue-Hant-HK';
+        u.rate = 0.95;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+    });
+
+    // 自訂加卡
+    document.getElementById('addBtn').addEventListener('click', function() {
+        var input = document.getElementById('customText');
+        var t = input.value.trim();
+        if (!t) { input.focus(); return; }
+        var s = document.getElementById('customSym').value;
+        CATS[3].cards.push({ s: s, t: t });
+        saveCustom();
+        input.value = '';
+        buildGrids();
+    });
+
+    buildTabs();
+    buildGrids();
+    renderSentence();
+
+    // ===== Headless 自我測試（只喺網址帶 selftest 參數時運行，正常使用唔會觸發）=====
+    (function() {
+        var q = new URLSearchParams(location.search);
+        if (!q.has('selftest')) return;
+        var mode = q.get('selftest');
+        var errors = [];
+        window.addEventListener('error', function(e) { errors.push(String(e.message || e.type)); });
+        function findCard(text) {
+            var cards = document.querySelectorAll('.aac-card');
+            for (var i = 0; i < cards.length; i++) { if (cards[i].getAttribute('data-text') === text) return cards[i]; }
+            return null;
+        }
+        function chipTexts() {
+            return Array.prototype.map.call(document.querySelectorAll('.chip > span:nth-child(2)'), function(n) { return n.textContent; });
+        }
+        function finish(results) {
+            results.errors = errors;
+            var pre = document.createElement('pre');
+            pre.id = 'selftest-results';
+            pre.textContent = JSON.stringify(results);
+            document.body.appendChild(pre);
+            document.title = 'SELFTEST-DONE';
+        }
+        setTimeout(function() {
+            var R = { mode: mode, pass: {}, notes: {} };
+            try {
+                if (mode === '1') {
+                    R.pass.builtinCount = document.querySelectorAll('.aac-card[data-builtin="1"]').length;
+                    R.pass.builtinOk = R.pass.builtinCount >= 23;
+                    // 拼句
+                    findCard('我想要').click();
+                    findCard('飲水').click();
+                    R.pass.chipsAfterAdd = chipTexts().join('|');
+                    R.pass.addOk = chipTexts().join('') === '我想要飲水';
+                    // 朗讀呼叫
+                    var calls = [];
+                    if ('speechSynthesis' in window) {
+                        SpeechSynthesis.prototype.speak = function(u) { calls.push({ text: u.text, lang: u.lang }); };
+                    }
+                    speakBtn.click();
+                    R.pass.speakCalls = calls;
+                    R.pass.speakOk = calls.length === 1 && calls[0].text === '我想要飲水' && !!calls[0].lang;
+                    // 逐卡刪走
+                    document.querySelector('.chip .chip-del').click();
+                    R.pass.afterDelete = chipTexts().join('');
+                    R.pass.deleteOk = R.pass.afterDelete === '飲水';
+                    // 清空
+                    clearBtn.click();
+                    R.pass.afterClear = document.querySelectorAll('.chip').length;
+                    R.pass.clearOk = R.pass.afterClear === 0 && !!document.getElementById('chipsEmpty');
+                    // 加自訂卡
+                    document.querySelector('.tab-btn[data-cat="mine"]').click();
+                    document.getElementById('customText').value = '食蘋果';
+                    document.getElementById('customSym').value = '🍎';
+                    document.getElementById('addBtn').click();
+                    R.pass.customAdded = !!findCard('食蘋果');
+                    var stored = [];
+                    try { stored = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) {}
+                    R.pass.customStored = stored.length === 1 && stored[0].t === '食蘋果';
+                } else if (mode === '2') {
+                    // 重開後自訂卡仍在
+                    R.pass.customPersisted = !!findCard('食蘋果');
+                    // 刪走自訂卡
+                    var card = findCard('食蘋果');
+                    if (card) card.querySelector('.card-del').click();
+                    R.pass.customDeleted = !findCard('食蘋果');
+                    var stored2 = [];
+                    try { stored2 = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) {}
+                    R.pass.storageCleared = stored2.length === 0;
+                    // 內置卡冇刪除掣
+                    R.pass.builtinNoDelete = !findCard('飲水').querySelector('.card-del');
+                }
+                // 外部請求檢查（只准同源／本機）
+                var res = performance.getEntriesByType('resource').map(function(r) { return r.name; });
+                R.pass.resources = res;
+                R.pass.externalRequests = res.filter(function(u) {
+                    return /^https?:\/\//i.test(u) && u.indexOf(location.host) === -1;
+                });
+                R.pass.noExternal = R.pass.externalRequests.length === 0;
+            } catch (err) {
+                R.fatal = String(err && err.message || err);
+            }
+            finish(R);
+        }, 400);
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 388" width="668" height="388">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0B2447"/><stop offset="1" stop-color="#1B75BC"/>
+  </linearGradient></defs>
+  <rect width="668" height="388" fill="url(#bg)"/>
+  <rect x="10" y="10" width="648" height="368" rx="20" fill="none" stroke="#1B75BC" stroke-width="6"/>
+  <rect x="24" y="24" width="620" height="340" rx="14" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/>
+  <g>
+    <rect x="86" y="58" width="150" height="170" rx="18" fill="#FFFFFF"/>
+    <rect x="86" y="58" width="150" height="14" rx="7" fill="#54A0FF"/>
+    <text x="161" y="152" text-anchor="middle" font-family="sans-serif" font-size="62">🥤</text>
+    <text x="161" y="205" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="#1E293B">飲水</text>
+  </g>
+  <g>
+    <rect x="259" y="58" width="150" height="170" rx="18" fill="#FFFFFF"/>
+    <rect x="259" y="58" width="150" height="14" rx="7" fill="#FDCB6E"/>
+    <text x="334" y="152" text-anchor="middle" font-family="sans-serif" font-size="62">😊</text>
+    <text x="334" y="205" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="#1E293B">開心</text>
+  </g>
+  <g>
+    <rect x="432" y="58" width="150" height="170" rx="18" fill="#FFFFFF"/>
+    <rect x="432" y="58" width="150" height="14" rx="7" fill="#FF6B6B"/>
+    <text x="507" y="152" text-anchor="middle" font-family="sans-serif" font-size="62">🆘</text>
+    <text x="507" y="205" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="900" fill="#1E293B">要幫手</text>
+  </g>
+  <rect x="196" y="252" width="276" height="52" rx="26" fill="#1B75BC"/>
+  <text x="334" y="289" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="900" fill="#FFFFFF">🔊 我想要 ＋ 飲水</text>
+  <text x="334" y="356" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="900" fill="#FFFFFF">小組圖卡溝通板</text>
+</svg>
