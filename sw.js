@@ -1,7 +1,7 @@
 // 配記 service worker — 離線支援（PWA）
 // 策略：頁面/CSS/JS 用 network-first（有網睇最新版，無網用快取）；圖片用 cache-first。
 // 只處理同源 GET 請求；第三方請求（字體、廣告）一律放行唔經手。
-const CACHE = 'puikei-v117';
+const CACHE = 'puikei-v118';
 const CORE = [
   "./",
   "./index.html",
@@ -45,6 +45,7 @@ const CORE = [
   "./articles/tips-37.html",
   "./articles/tips-38.html",
   "./articles/tips-39.html",
+  "./articles/tips-40.html",
   "./privacy.html",
   "./contact.html",
   "./sector.html",
@@ -80,6 +81,7 @@ const CORE = [
   "./knowledge/2026-12-26-fcpsu.html",
   "./knowledge/2026-12-27-ihcs.html",
   "./knowledge/2026-12-28-oala.html",
+  "./knowledge/2026-12-29-probation-cso.html",
   "./images/knowledge-cssa.jpg",
   "./images/knowledge-lsg.jpg",
   "./images/knowledge-food-bank.jpg",
@@ -107,6 +109,7 @@ const CORE = [
   "./images/knowledge-fcpsu.jpg",
   "./images/knowledge-ihcs.jpg",
   "./images/knowledge-oala.jpg",
+  "./images/knowledge-probation.jpg",
   "./images/photo-tips-16.jpg",
   "./images/photo-tips-17.jpg",
   "./images/photo-tips-18.jpg",
@@ -131,6 +134,7 @@ const CORE = [
   "./images/photo-tips-37.jpg",
   "./images/photo-tips-38.jpg",
   "./images/photo-tips-39.jpg",
+  "./images/photo-tips-40.jpg",
   "./images/body-tips-12.jpg",
   "./images/body-tips-13.jpg",
   "./images/body-tips-14.jpg",
