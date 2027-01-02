@@ -45,6 +45,13 @@ h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1
 .row-btns .big-btn{flex:1;min-width:150px}
 .empty-note{color:#94A3B8;text-align:center;padding:26px 10px;line-height:1.8}
 .hidden{display:none!important}
+.mode-bar{display:flex;gap:10px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
+.mode-btn{border:2px solid #BFDBFE;background:#fff;color:#1D4ED8;padding:12px 26px;border-radius:999px;font-size:1.05rem;font-weight:900;letter-spacing:1px;cursor:pointer;font-family:inherit}
+.mode-btn.active{background:linear-gradient(135deg,#1D4ED8,#38BDF8);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(37,99,235,.3)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid #BFDBFE;background:#EFF6FF;color:#1D4ED8;border-radius:999px;padding:9px 16px;font-size:.98rem;font-weight:800;cursor:pointer;font-family:inherit}
+.chip:active{transform:scale(.96)}
+#ecoChartWrap svg .eco-node{cursor:grab}
 @media print{.no-print{display:none!important}body{padding-top:16px}.chart-wrap{border:none;overflow:visible}}
 </style>
 </head>
@@ -56,8 +63,14 @@ h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1
 
 <div class="wrap">
 <h1 class="page-title">家系圖速繪器</h1>
-<p class="page-sub">填表輸入成員同關係，本機自動排出三代家系圖<br>標準符號、關係線齊備，匯出圖片直接貼入個案紀錄，家庭資料唔離開呢部機</p>
+<p class="page-sub">家系圖＋生態圖兩種模式：填表自動排出三代家系圖，或者拖拉砌出案主嘅社區支援網絡圖<br>匯出圖片直接貼入個案紀錄，所有資料唔離開呢部機</p>
 
+<div class="mode-bar no-print">
+<button class="mode-btn active" id="modeGenoBtn">家系圖模式</button>
+<button class="mode-btn" id="modeEcoBtn">生態圖模式</button>
+</div>
+
+<div id="genoUI">
 <div class="panel no-print">
 <h2>① 家庭成員</h2>
 <div class="frow">
@@ -130,8 +143,55 @@ h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1
 </div>
 <p class="hint" id="exportHint"></p>
 </div>
+</div><!-- /genoUI -->
 
-<p class="hint" style="text-align:center">全部喺呢部裝置處理，唔上傳、唔儲存，離線都用得。匯出 JSON 檔自己保管，下次匯入返就可以續改。</p>
+<div id="ecoUI" class="hidden">
+<div class="panel no-print">
+<h2>① 案主與外圍系統</h2>
+<div class="frow">
+<div class="fld grow2"><label for="ecoCenter">中心標籤（案主／家庭）</label><input id="ecoCenter" type="text" placeholder="例如：案主"></div>
+</div>
+<p class="hint" style="margin:12px 0 6px">一鍵加入外圍系統節點：</p>
+<div class="chips" id="ecoChips"></div>
+<div class="frow" style="margin-top:10px">
+<div class="fld grow2"><label for="ecoNodeLabel">自訂節點名稱</label><input id="ecoNodeLabel" type="text" placeholder="例如：區議員辦事處"></div>
+<button class="big-btn btn-go" id="ecoAddNodeBtn">＋ 加入節點</button>
+</div>
+<div class="list" id="ecoNodeList"></div>
+<p class="hint" style="margin:10px 0 0">節點可以直接喺下面幅圖拖拉移位，滑鼠同手指都得。</p>
+</div>
+
+<div class="panel no-print">
+<h2>② 關係線</h2>
+<div class="frow">
+<div class="fld"><label for="ecoEA">節點甲</label><select id="ecoEA"></select></div>
+<div class="fld"><label for="ecoEB">節點乙</label><select id="ecoEB"></select></div>
+<div class="fld"><label for="ecoEType">線型</label><select id="ecoEType"><option value="strong">實線（穩固支援）</option><option value="weak">虛線（薄弱聯繫）</option><option value="stress">鋸齒線（壓力或衝突）</option></select></div>
+<div class="fld"><label for="ecoEArrow">箭嘴（資源流向）</label><select id="ecoEArrow"><option value="none">無箭嘴</option><option value="ab">甲 → 乙</option><option value="ba">乙 → 甲</option><option value="both">雙向</option></select></div>
+<button class="big-btn btn-go" id="ecoAddEdgeBtn">＋ 加入連線</button>
+</div>
+<div class="list" id="ecoEdgeList"></div>
+</div>
+
+<div class="panel">
+<h2 class="no-print">③ 生態圖</h2>
+<div class="chart-wrap" id="ecoChartWrap"></div>
+<div class="row-btns no-print">
+<button class="big-btn btn-go" id="ecoPngBtn">⬇ 匯出 PNG</button>
+<button class="big-btn btn-ghost" id="ecoSvgBtn">⬇ 匯出 SVG</button>
+<button class="big-btn btn-ghost" id="ecoJsonBtn">⬇ 匯出 JSON</button>
+<button class="big-btn btn-ghost" id="ecoImportBtn">⬆ 匯入 JSON</button>
+<input type="file" id="ecoJsonFile" accept=".json,application/json" class="hidden">
+</div>
+<div class="row-btns no-print">
+<button class="big-btn btn-ghost" id="ecoDemoBtn">載入示範</button>
+<button class="big-btn btn-danger" id="ecoClearBtn">清除全部</button>
+</div>
+<p class="hint" id="ecoHint"></p>
+</div>
+</div><!-- /ecoUI -->
+
+<p class="hint" style="text-align:center">全部喺呢部裝置處理，唔上傳，離線都用得。生態圖會自動儲存在本機瀏覽器，下次開返可以續改；匯出 JSON 檔自己保管，匯入返就可以喺另一部裝置續改。</p>
 </div>
 
 <div class="pk-modal-overlay no-print" id="infoModal">
@@ -147,6 +207,13 @@ h1.page-title{font-size:1.7rem;margin:0 0 6px;text-align:center;letter-spacing:1
 <li><strong>匯出：</strong>PNG 同 SVG 可直接貼入 Word 個案紀錄；JSON 係成份圖嘅資料檔，匯入返嚟可以繼續改。全部喺本機產生，唔會上傳。</li>
 <li><strong>第一版範圍：</strong>支援三代核心家庭、單親同一般再婚排法。同一人多次再婚、雙方父母同時入圖、或者四代以上嘅複雜家庭，排版可能會出現長拉線或者要分兩張圖畫，呢版未完全支援。</li>
 <li><strong>私隱：</strong>家庭資料只喺呢部裝置出現，唔上傳、唔儲存；匯出嘅檔案請跟返中心指引存放。</li>
+</ul>
+<p><strong>生態圖模式：</strong>用嚟畫案主同外圍系統（學校、醫院、社福機構、親友等）之間嘅支援網絡，同家系圖分工唔同：家系圖向內睇家庭結構，生態圖向外睇案主現時嘅社區支援同壓力來源。兩種模式嘅資料各自獨立，互不影響。</p>
+<ul>
+<li><strong>做法：</strong>先改好中心標籤（案主／家庭），再一鍵加入外圍節點或者自訂節點名稱；節點可以直接喺圖上拖拉移位。</li>
+<li><strong>關係線：</strong>實線＝穩固支援，虛線＝薄弱聯繫，鋸齒線＝壓力或衝突；箭嘴標示資源流向（無／單向／雙向）。</li>
+<li><strong>儲存：</strong>生態圖會自動儲存在本機瀏覽器（同家系圖資料分開），下次開返可以續改；亦可匯出 JSON 檔備份，匯入返嚟繼續改。</li>
+<li><strong>匯出：</strong>PNG 同 SVG 連圖例，可直接貼入個案評估紀錄。</li>
 </ul>
 <button class="pk-modal-close" onclick="toggleInfo(false)">關閉</button>
 </div>
@@ -713,6 +780,152 @@ return {newState:newState,addPerson:addPerson,updatePerson:updatePerson,addUnion
  importJSON:importJSON,demoState:demoState,childHasParents:childHasParents};
 })();
 
+/* ================= 生態圖核心邏輯（唔掂 DOM，可獨立測試） ================= */
+var Eco=(function(){
+var W=760,CH=500,LEG=88,R=42,CR=54;
+var TYPES=['strong','weak','stress'];
+var ARROWS=['none','ab','ba','both'];
+function newState(){return {center:'案主',nodes:[],edges:[],seq:0};}
+function nid(st,p){st.seq+=1;return p+st.seq;}
+function nodeById(st,id){for(var i=0;i<st.nodes.length;i++)if(st.nodes[i].id===id)return st.nodes[i];return null;}
+function centerXY(){return {x:W/2,y:CH/2};}
+function posOf(st,id){if(id==='center')return centerXY();var n=nodeById(st,id);return n?{x:n.x,y:n.y}:null;}
+function radOf(id){return id==='center'?CR:R;}
+function cleanLabel(s){return String(s==null?'':s).replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'').slice(0,12);}
+function addNode(st,label){
+ label=cleanLabel(label);
+ if(!label)return {error:'請輸入節點名稱'};
+ for(var i=0;i<st.nodes.length;i++)if(st.nodes[i].label===label)return {error:'已經有呢個節點'};
+ var ang=(-90+st.nodes.length*47)*Math.PI/180;
+ var x=W/2+Math.cos(ang)*258,y=CH/2+Math.sin(ang)*172;
+ var node={id:nid(st,'n'),label:label,
+  x:Math.round(Math.max(R+8,Math.min(W-R-8,x))),
+  y:Math.round(Math.max(R+8,Math.min(CH-R-8,y)))};
+ st.nodes.push(node);return {node:node};
+}
+function removeNode(st,id){
+ st.nodes=st.nodes.filter(function(n){return n.id!==id;});
+ st.edges=st.edges.filter(function(e){return e.a!==id&&e.b!==id;});
+}
+function addEdge(st,a,b,type,arrow){
+ if(!a||!b||a===b)return '請揀兩個唔同嘅節點';
+ if(!posOf(st,a)||!posOf(st,b))return '節點唔存在';
+ for(var i=0;i<st.edges.length;i++){var e=st.edges[i];
+  if((e.a===a&&e.b===b)||(e.a===b&&e.b===a))return '呢兩個節點已經有連線，要改線型請先刪除舊線';}
+ st.edges.push({id:nid(st,'e'),a:a,b:b,
+  type:TYPES.indexOf(type)>=0?type:'strong',
+  arrow:ARROWS.indexOf(arrow)>=0?arrow:'none'});
+ return null;
+}
+function removeEdge(st,id){st.edges=st.edges.filter(function(e){return e.id!==id;});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function wrapLabel(s){var out=[];s=String(s||'');while(s.length>3){out.push(s.slice(0,3));s=s.slice(3);}if(s)out.push(s);return out.length?out:[''];}
+function lineGeom(st,e){
+ var A=posOf(st,e.a),B=posOf(st,e.b);if(!A||!B)return null;
+ var dx=B.x-A.x,dy=B.y-A.y,len=Math.sqrt(dx*dx+dy*dy)||1;
+ var ux=dx/len,uy=dy/len;
+ return {x1:A.x+ux*(radOf(e.a)+3),y1:A.y+uy*(radOf(e.a)+3),
+  x2:B.x-ux*(radOf(e.b)+3),y2:B.y-uy*(radOf(e.b)+3),ux:ux,uy:uy};
+}
+function arrowPoly(x,y,ux,uy){
+ var bx=x-ux*15,by=y-uy*15,px=-uy,py=ux;
+ return x+','+y+' '+(bx+px*6.5)+','+(by+py*6.5)+' '+(bx-px*6.5)+','+(by-py*6.5);
+}
+function edgeSVG(st,e){
+ var g=lineGeom(st,e);if(!g)return '';
+ var col=e.type==='stress'?'#DC2626':(e.type==='weak'?'#94A3B8':'#334155');
+ var out=[];
+ if(e.type==='stress'){
+  var dx=g.x2-g.x1,dy=g.y2-g.y1,len=Math.sqrt(dx*dx+dy*dy)||1;
+  var nx=-dy/len,ny=dx/len,seg=13,n=Math.max(2,Math.round(len/seg)),pts=[];
+  for(var i=0;i<=n;i++){var t=i/n,off=(i===0||i===n)?0:((i%2)?7:-7);
+   pts.push((g.x1+dx*t+nx*off).toFixed(1)+','+(g.y1+dy*t+ny*off).toFixed(1));}
+  out.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>');
+ }else{
+  var dash=e.type==='weak'?' stroke-dasharray="7 6"':'';
+  out.push('<line x1="'+g.x1.toFixed(1)+'" y1="'+g.y1.toFixed(1)+'" x2="'+g.x2.toFixed(1)+'" y2="'+g.y2.toFixed(1)+'" stroke="'+col+'" stroke-width="2.5"'+dash+'/>');
+ }
+ if(e.arrow==='ab'||e.arrow==='both')out.push('<polygon points="'+arrowPoly(g.x2,g.y2,g.ux,g.uy)+'" fill="'+col+'"/>');
+ if(e.arrow==='ba'||e.arrow==='both')out.push('<polygon points="'+arrowPoly(g.x1,g.y1,-g.ux,-g.uy)+'" fill="'+col+'"/>');
+ return out.join('');
+}
+function nodeText(x,y,label,fs){
+ var lines=wrapLabel(label),out=[];
+ lines.forEach(function(ln,i){
+  var ly=y+(i-(lines.length-1)/2)*(fs+3)+fs*0.36;
+  out.push('<text x="'+x+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#0F172A">'+esc(ln)+'</text>');});
+ return out.join('');
+}
+function buildSVG(st,pad){
+ pad=pad||0;
+ var TW=W+pad*2,TH=CH+LEG+pad*2,out=[];
+ out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+TW+' '+TH+'" width="'+TW+'" height="'+TH+'" font-family="sans-serif">');
+ out.push('<rect width="'+TW+'" height="'+TH+'" fill="#FFFFFF"/>');
+ out.push('<g transform="translate('+pad+','+pad+')">');
+ st.edges.forEach(function(e){out.push(edgeSVG(st,e));});
+ var c=centerXY();
+ out.push('<g><circle cx="'+c.x+'" cy="'+c.y+'" r="'+CR+'" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/><circle cx="'+c.x+'" cy="'+c.y+'" r="'+(CR-8)+'" fill="none" stroke="#1D4ED8" stroke-width="1.5"/>'+nodeText(c.x,c.y,st.center||'案主',16)+'</g>');
+ st.nodes.forEach(function(n){
+  out.push('<g class="eco-node" data-eco-node="'+n.id+'"><circle cx="'+n.x+'" cy="'+n.y+'" r="'+R+'" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>'+nodeText(n.x,n.y,n.label,15)+'</g>');
+ });
+ var ly=CH+42;
+ out.push('<g font-size="13" fill="#334155">');
+ out.push('<line x1="40" y1="'+(ly-5)+'" x2="76" y2="'+(ly-5)+'" stroke="#334155" stroke-width="2.5"/><text x="84" y="'+ly+'">穩固支援（實線）</text>');
+ out.push('<line x1="232" y1="'+(ly-5)+'" x2="268" y2="'+(ly-5)+'" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="7 6"/><text x="276" y="'+ly+'">薄弱聯繫（虛線）</text>');
+ out.push('<polyline points="424,'+(ly-5)+' 432,'+(ly-12)+' 440,'+(ly-5)+' 448,'+(ly-12)+' 456,'+(ly-5)+'" fill="none" stroke="#DC2626" stroke-width="2.5"/><text x="464" y="'+ly+'">壓力或衝突（鋸齒線）</text>');
+ out.push('<line x1="636" y1="'+(ly-5)+'" x2="664" y2="'+(ly-5)+'" stroke="#334155" stroke-width="2.5"/><polygon points="676,'+(ly-5)+' 663,'+(ly-10.5)+' 663,'+(ly+0.5)+'" fill="#334155"/><text x="684" y="'+ly+'">資源流向</text>');
+ out.push('</g>');
+ out.push('</g>');
+ out.push('</svg>');
+ return {svg:out.join(''),width:TW,height:TH};
+}
+function exportSVG(st){return buildSVG(st,28);} // 匯出專用：四邊留白，同家系圖同一套做法
+function exportJSON(st){
+ return JSON.stringify({app:'puikei-ecomap',version:1,data:st},null,2);
+}
+function importJSON(text){
+ var obj;
+ try{obj=JSON.parse(text);}catch(e){return {error:'檔案唔係有效 JSON'};}
+ var d=(obj&&obj.data)?obj.data:obj;
+ if(!d||!Array.isArray(d.nodes))return {error:'檔案格式唔啱，搵唔到生態圖資料'};
+ var st=newState();
+ st.seq=typeof d.seq==='number'?d.seq:1000;
+ st.center=cleanLabel(d.center)||'案主';
+ (d.nodes||[]).forEach(function(n){
+  var label=cleanLabel(n.label);if(!label)return;
+  var x=Number(n.x),y=Number(n.y);
+  if(!isFinite(x)||!isFinite(y)){var r=addNode(st,label);return;}
+  st.nodes.push({id:String(n.id||('n'+(++st.seq))),label:label,
+   x:Math.round(Math.max(R+8,Math.min(W-R-8,x))),
+   y:Math.round(Math.max(R+8,Math.min(CH-R-8,y)))});
+ });
+ var ids={center:1};st.nodes.forEach(function(n){ids[n.id]=1;});
+ (d.edges||[]).forEach(function(e){
+  var a=String(e.a),b=String(e.b);
+  if(!ids[a]||!ids[b]||a===b)return;
+  st.edges.push({id:String(e.id||('e'+(++st.seq))),a:a,b:b,
+   type:TYPES.indexOf(e.type)>=0?e.type:'strong',
+   arrow:ARROWS.indexOf(e.arrow)>=0?e.arrow:'none'});
+ });
+ return {state:st};
+}
+function demoState(){
+ var st=newState();st.center='案主';
+ var a=addNode(st,'學校').node,b=addNode(st,'醫院／診所').node,c=addNode(st,'社福機構').node,
+     d=addNode(st,'親友').node,e=addNode(st,'僱主').node,f=addNode(st,'鄰居').node;
+ addEdge(st,'center',a.id,'strong','both');
+ addEdge(st,'center',b.id,'weak','ba');
+ addEdge(st,'center',c.id,'strong','ba');
+ addEdge(st,'center',d.id,'strong','both');
+ addEdge(st,'center',e.id,'stress','none');
+ addEdge(st,'center',f.id,'weak','none');
+ return st;
+}
+return {newState:newState,addNode:addNode,removeNode:removeNode,addEdge:addEdge,removeEdge:removeEdge,
+ nodeById:nodeById,posOf:posOf,buildSVG:buildSVG,exportSVG:exportSVG,exportJSON:exportJSON,
+ importJSON:importJSON,demoState:demoState,wrapLabel:wrapLabel};
+})();
+
 /* ================= UI ================= */
 function toggleInfo(show){document.getElementById('infoModal').classList.toggle('show',!!show);}
 if(typeof document!=='undefined'&&document.getElementById){
@@ -885,6 +1098,151 @@ $('clearBtn').onclick=function(){
  if(!confirm('清除全部成員同關係？'))return;
  state=Geno.newState();clearPersonForm();$('showNames').checked=true;render();
 };
+/* ================= 生態圖 UI ================= */
+var ECO_KEY='pk-ecomap-v1'; // 同家系圖資料分開存；家系圖本身唔用 localStorage
+var ecoState=Eco.newState();
+try{var savedEco=localStorage.getItem(ECO_KEY);
+ if(savedEco){var prEco=Eco.importJSON(savedEco);if(prEco.state)ecoState=prEco.state;}
+}catch(e){}
+var mode='geno';
+var lastEcoBuilt=null;
+var PRESET_NODES=['學校','醫院／診所','社福機構','親友','僱主','鄰居','宗教團體','政府部門'];
+var ECO_TYPE_LABEL={strong:'實線・穩固支援',weak:'虛線・薄弱聯繫',stress:'鋸齒線・壓力或衝突'};
+var ECO_ARROW_LABEL={none:'無箭嘴',ab:'甲 → 乙',ba:'乙 → 甲',both:'雙向'};
+$('ecoChips').innerHTML=PRESET_NODES.map(function(t){
+ return '<button class="chip" data-eco-preset="'+escH(t)+'">＋ '+escH(t)+'</button>';}).join('');
+function ecoSave(){try{localStorage.setItem(ECO_KEY,Eco.exportJSON(ecoState));}catch(e){}}
+function ecoName(id){
+ if(id==='center')return '中心（'+(ecoState.center||'案主')+'）';
+ var n=Eco.nodeById(ecoState,id);return n?n.label:'（已刪除）';
+}
+function ecoRefreshSelects(){
+ var items=[{v:'center',t:'中心（'+(ecoState.center||'案主')+'）'}];
+ ecoState.nodes.forEach(function(n){items.push({v:n.id,t:n.label});});
+ fillSelect($('ecoEA'),items,true);fillSelect($('ecoEB'),items,true);
+}
+function ecoRenderLists(){
+ $('ecoNodeList').innerHTML=ecoState.nodes.map(function(n){
+  return '<div class="item"><span class="who">'+escH(n.label)+'</span><span class="sp"></span><button class="mini-btn red" data-eco-del-node="'+n.id+'">刪除</button></div>';
+ }).join('')||'<p class="hint">未有節點。撳上面嘅預設標籤或者自訂加入。</p>';
+ $('ecoEdgeList').innerHTML=ecoState.edges.map(function(e){
+  return '<div class="item"><span class="who">'+escH(ecoName(e.a))+' — '+escH(ecoName(e.b))+'</span><span class="meta">'+ECO_TYPE_LABEL[e.type]+'・'+ECO_ARROW_LABEL[e.arrow]+'</span><span class="sp"></span><button class="mini-btn red" data-eco-del-edge="'+e.id+'">刪除</button></div>';
+ }).join('')||'<p class="hint">未有關係線。</p>';
+}
+function ecoRenderChart(){
+ lastEcoBuilt=Eco.buildSVG(ecoState);
+ $('ecoChartWrap').innerHTML=lastEcoBuilt.svg;
+}
+function ecoRender(){ecoRefreshSelects();ecoRenderLists();ecoRenderChart();}
+$('ecoCenter').addEventListener('change',function(){
+ ecoState.center=this.value.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'').slice(0,12)||'案主';
+ this.value=ecoState.center;ecoSave();ecoRender();
+});
+function ecoAddNode(label){
+ var r=Eco.addNode(ecoState,label);
+ if(r.error){alert(r.error);return;}
+ ecoSave();ecoRender();
+}
+$('ecoAddNodeBtn').onclick=function(){
+ ecoAddNode($('ecoNodeLabel').value);$('ecoNodeLabel').value='';
+};
+document.addEventListener('click',function(e){
+ var t=e.target;
+ function attr(name){return t.getAttribute&&t.getAttribute(name);}
+ var preset=attr('data-eco-preset'),dn=attr('data-eco-del-node'),de=attr('data-eco-del-edge');
+ if(preset){ecoAddNode(preset);return;}
+ if(dn){if(confirm('刪除呢個節點？相關連線會一併刪除。')){Eco.removeNode(ecoState,dn);ecoSave();ecoRender();}return;}
+ if(de){Eco.removeEdge(ecoState,de);ecoSave();ecoRender();return;}
+});
+$('ecoAddEdgeBtn').onclick=function(){
+ var err=Eco.addEdge(ecoState,$('ecoEA').value,$('ecoEB').value,$('ecoEType').value,$('ecoEArrow').value);
+ if(err){alert(err);return;}
+ ecoSave();ecoRender();
+};
+/* 節點拖拉：監聽綁喺 window，拖動期間重畫幅圖都唔會斷線 */
+var ecoDrag=null;
+$('ecoChartWrap').addEventListener('pointerdown',function(e){
+ var g=e.target&&e.target.closest?e.target.closest('[data-eco-node]'):null;
+ if(!g)return;
+ var n=Eco.nodeById(ecoState,g.getAttribute('data-eco-node'));if(!n)return;
+ var svg=$('ecoChartWrap').querySelector('svg');if(!svg||!lastEcoBuilt)return;
+ var r=svg.getBoundingClientRect();
+ ecoDrag={id:n.id,dx:(e.clientX-r.left)*lastEcoBuilt.width/r.width-n.x,
+          dy:(e.clientY-r.top)*lastEcoBuilt.height/r.height-n.y};
+ e.preventDefault();
+});
+window.addEventListener('pointermove',function(e){
+ if(!ecoDrag)return;
+ var svg=$('ecoChartWrap').querySelector('svg');if(!svg||!lastEcoBuilt)return;
+ var r=svg.getBoundingClientRect();
+ var n=Eco.nodeById(ecoState,ecoDrag.id);if(!n)return;
+ n.x=Math.round(Math.max(50,Math.min(710,(e.clientX-r.left)*lastEcoBuilt.width/r.width-ecoDrag.dx)));
+ n.y=Math.round(Math.max(50,Math.min(450,(e.clientY-r.top)*lastEcoBuilt.height/r.height-ecoDrag.dy)));
+ ecoRenderChart();
+});
+window.addEventListener('pointerup',function(){
+ if(ecoDrag){ecoDrag=null;ecoSave();ecoRender();}
+});
+$('ecoSvgBtn').onclick=function(){
+ var b=Eco.exportSVG(ecoState);
+ download(new Blob([b.svg],{type:'image/svg+xml;charset=utf-8'}),'ecomap.svg');
+ $('ecoHint').textContent='已匯出 ecomap.svg，可以直接插入 Word。';
+};
+$('ecoPngBtn').onclick=function(){
+ var b=Eco.exportSVG(ecoState),svgStr=b.svg,w=b.width,h=b.height;
+ var url=URL.createObjectURL(new Blob([svgStr],{type:'image/svg+xml;charset=utf-8'}));
+ var img=new Image();
+ img.onload=function(){
+  var scale=3,c=document.createElement('canvas');
+  c.width=w*scale;c.height=h*scale;
+  var ctx=c.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(img,0,0,c.width,c.height);
+  URL.revokeObjectURL(url);
+  if(c.toBlob){c.toBlob(function(bl){download(bl,'ecomap.png');$('ecoHint').textContent='已匯出 ecomap.png，可以直接貼入 Word。';},'image/png');}
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);alert('PNG 匯出失敗，試下用 SVG 匯出');};
+ img.src=url;
+};
+$('ecoJsonBtn').onclick=function(){
+ download(new Blob([Eco.exportJSON(ecoState)],{type:'application/json;charset=utf-8'}),'ecomap.json');
+ $('ecoHint').textContent='已匯出 ecomap.json，保管好，下次匯入返嚟就可以續改。';
+};
+$('ecoImportBtn').onclick=function(){$('ecoJsonFile').click();};
+$('ecoJsonFile').addEventListener('change',function(){
+ var f=this.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){
+  var res=Eco.importJSON(String(r.result||''));
+  if(res.error){alert(res.error);return;}
+  ecoState=res.state;$('ecoCenter').value=ecoState.center;
+  ecoSave();ecoRender();$('ecoHint').textContent='已匯入 JSON，可以繼續修改。';
+ };
+ r.readAsText(f);this.value='';
+});
+$('ecoDemoBtn').onclick=function(){
+ if(ecoState.nodes.length&&!confirm('載入示範會取代而家嘅生態圖內容，繼續？'))return;
+ ecoState=Eco.demoState();$('ecoCenter').value=ecoState.center;
+ ecoSave();ecoRender();
+};
+$('ecoClearBtn').onclick=function(){
+ if(!confirm('清除全部生態圖節點同連線？'))return;
+ ecoState=Eco.newState();$('ecoCenter').value=ecoState.center;
+ ecoSave();ecoRender();
+};
+function setMode(m){
+ mode=m;
+ $('genoUI').classList.toggle('hidden',m!=='geno');
+ $('ecoUI').classList.toggle('hidden',m!=='eco');
+ $('modeGenoBtn').classList.toggle('active',m==='geno');
+ $('modeEcoBtn').classList.toggle('active',m==='eco');
+ if(m==='eco'){$('ecoCenter').value=ecoState.center;ecoRender();}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('modeGenoBtn').onclick=function(){setMode('geno');};
+$('modeEcoBtn').onclick=function(){setMode('eco');};
+$('ecoCenter').value=ecoState.center;
+ecoRender();
+
 render();
 
 window.__genogramMaker={
@@ -893,7 +1251,15 @@ window.__genogramMaker={
  setState:function(s){state=s;render();},
  buildSVG:function(){return Geno.buildSVG(state);},
  exportJSON:function(){return Geno.exportJSON(state);},
- importJSON:function(t){var r=Geno.importJSON(t);if(r.state){state=r.state;render();}return r;}
+ importJSON:function(t){var r=Geno.importJSON(t);if(r.state){state=r.state;render();}return r;},
+ eco:{core:Eco,
+  getState:function(){return ecoState;},
+  setState:function(s){ecoState=s;ecoSave();ecoRender();},
+  buildSVG:function(){return Eco.buildSVG(ecoState);},
+  exportJSON:function(){return Eco.exportJSON(ecoState);},
+  importJSON:function(t){var r=Eco.importJSON(t);if(r.state){ecoState=r.state;ecoSave();ecoRender();}return r;}},
+ setMode:function(m){setMode(m);},
+ getMode:function(){return mode;}
 };
 if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(function(){});}
 }
